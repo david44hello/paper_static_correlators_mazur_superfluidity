@@ -1,0 +1,554 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Static Correlators Complete Mazur's (1969) Inequality and Cap Superfluidity},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\BKM}{\mathrm{BKM}}
+\newcommand{\Drude}{\mathrm{Drude}}
+\newcommand{\Kubo}{\mathrm{Kubo}}
+\newcommand{\BKT}{\mathrm{BKT}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\HVR}{\mathrm{HVR}}
+\newcommand{\inter}{\mathrm{inter}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\kin}{\mathrm{kin}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\ext}{\mathrm{ext}}
+
+\title[Static Correlators Complete Mazur's Inequality]{Static Correlators Complete Mazur's (1969) Inequality and Cap Superfluidity}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82D55, 81V70}
+\keywords{Mazur's inequality, Bogoliubov--Kubo--Mori inner product, Drude weight, superfluid stiffness, Berezinskii--Kosterlitz--Thouless transition, Mott insulator}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25489973}{December 21, 2026, 13:15 UTC}\footnotemark[1]
+\end{center}
+\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-21, 13:13 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v1}).
+\item \textbf{2026-12-21, 13:15 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25489973}{doi:10.5281/zenodo.25489973} (latest version at \href{https://doi.org/10.5281/zenodo.25489972}{doi:10.5281/zenodo.25489972}).
+\end{itemize}}
+\vspace{0.4\baselineskip}
+
+\begin{abstract}
+We establish an exact, basis-independent, non-perturbative Schur-complement upper bound on both the finite-temperature Kubo Drude weight $D_{\Drude}^{\Kubo}(T)$ and the finite-volume flux curvature (superfluid stiffness) $D_s(T)$ for arbitrary finite-dimensional interacting bosonic, fermionic, or spin Hamiltonians in any spatial dimension $d \ge 1$ and at any temperature $T = \beta^{-1} > 0$ (and its $T \to 0^+$ Gibbs limit):
+\[
+D_s(T) \;\le\; D_{\Drude}^{\Kubo}(T) \;=\; D_s(T) + \bar{C}_{JJ}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}(\beta)^T \mathbf{M}(\beta)^{+} \mathbf{b}(\beta),
+\]
+where $b_\mu(\beta) = V^{-1}\langle i[J_x, \mathcal{O}_\mu]\rangle_\beta$ and $M_{\mu\nu}(\beta) = V^{-1}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]]\rangle_\beta \succeq 0$ depend exclusively on static equal-time equilibrium correlators of any finite family of Hermitian test operators $\{\mathcal{O}_\mu\}$. By Kubo's identity, the Bogoliubov--Kubo--Mori (BKM) inner product on the entire range of the Liouvillian $\mathcal{L}_H = i[H,\cdot]$ collapses identically from an imaginary-time integral to these static equal-time commutators, even without time-reversal symmetry. At fixed finite volume $V$, optimizing over all Hermitian $\mathcal{O}$ achieves exact zero-gap saturation to $D_{\Drude}^{\Kubo}(T)$ at every $T>0$ (and $D_s(0)$ for non-degenerate ground states), completing Mazur's orthogonal projection onto $\ker\mathcal{L}_H$ via its exact dual on $\ran\mathcal{L}_H$ and yielding a two-sided static finite-$T$ Drude bracket whenever $D_s(T)\ge 0$. A transverse wavevector ($q_y \ne 0$) sesquilinear extension transfers the bound to the thermodynamic Meissner limit $D_s^{\TD}(T)$ under finite-range locality hypotheses. Four physical applications unify and tighten earlier variational approaches: (i) smooth continuum coordinate phases on the $H^1$ form domain recover Leggett--Saslow and finite-$T$ two-body pair-backflow bounds with an explicit Schur strictness criterion; (ii) on bipartite Hubbard and Bose--Hubbard lattices, an oriented nearest-neighbor doublon-holon dipole cancels the entire spurious $O(t^2/U)$ Mott background of Hazra--Verma--Randeria to $O(t^4/U^3)$, paired with a no-doublon kinetic ceiling $2\delta t$ and an admissible-temperature 2D BKT ceiling; (iii) odd nested Krylov commutators generate a universal Hankel optical-moment hierarchy converging monotonically under Carleman determinacy; and (iv) Bloch-gauge-invariant Berry-projector generators give a non-perturbative finite-$T$ multiband/Chern-band ceiling canceling $100\%$ of non-interacting interband diamagnetic weight. Exact diagonalization, Lanczos, and continuum simulations across 253 numerical calculations (2D Fermi--Hubbard up to $853{,}776$-dimensional $3\times 4$ tori, 2D Bose--Hubbard and extended-BH supersolids, 1D XXZ and $J_1$--$J_2$ chains, 1D large-$U$ Hubbard rings, and 1D interacting continuum bosons) show zero violations, $28.7\times$--$100.3\times$ tightening over bare kinetic bounds in 2D Mott regimes ($>8\times 10^6\times$ at $U=200$ in 1D), static finite-$T$ XXZ Drude brackets down to $\pm 0.61\%$, and $69.6\%$--$99.7\%$ closure of the strongly interacting Leggett gap.\footnotemark[2]
+\end{abstract}
+\footnotetext[2]{Lean formalization forthcoming.}
+
+\section{Introduction}\label{sec:intro}
+
+The classification of interacting quantum matter into insulators, normal metals, ballistic conductors, and superfluids or superconductors hinges on two zero-frequency electromagnetic response coefficients~\cite{Kohn1964,ShastrySutherland1990,ScalapinoWhiteZhang1992,ScalapinoWhiteZhang1993}: the equilibrium superfluid (Meissner) stiffness $D_s(T)$, measuring the free-energy curvature under a static magnetic flux twist, and the finite-temperature charge or spin Drude weight $D_{\Drude}^{\Kubo}(T)$, governing the weight of the $\pi\delta(\omega)$ ballistic peak in the real part of the optical conductivity $\RePart\sigma_{xx}(\omega,T)$. In two dimensions, $D_s(T)$ directly fixes the Berezinskii--Kosterlitz--Thouless (BKT) transition temperature through the universal Nelson--Kosterlitz jump~\cite{NelsonKosterlitz1977} ($T_{\BKT} = \frac{\pi}{2}D_s(T_{\BKT}^-)$ for charge-$1$ bosons and $T_{\BKT} = \frac{\pi}{8}D_s(T_{\BKT}^-)$ for isotropic charge-$2e$ fermionic superconductors~\cite{EmeryKivelson1995,HazraVermaRanderia2019}).
+
+Rigorous non-perturbative bounds on $D_{\Drude}(T)$ and $D_s(T)$ have developed along several largely separate strands:
+\begin{enumerate}
+\item \textbf{Lower bounds on ballistic transport (Mazur--Suzuki--Prosen).} Mazur~\cite{Mazur1969} and Suzuki~\cite{Suzuki1971} proved that any family of conserved charges $\{Q_a\}$ ($[H, Q_a]=0$) lower-bounds the long-time current-correlation plateau $\bar{C}_{JJ}(T) \ge \mathbf{q}^T \mathbf{C}^+ \mathbf{q}$ via orthogonal projection in the Bogoliubov--Kubo--Mori (BKM) inner product. Extended to quasilocal conservation laws and operator-space stiffness estimates by Zotos, Naef, and Prelov\v{s}ek~\cite{CastellaZotosPrelovsek1995,ZotosNaefPrelovsek1997} (who also analyzed the finite-temperature relation between free-energy curvature, Drude weight, and current fluctuations), Prosen~\cite{Prosen1999,Prosen2011}, and Ilievski and Prosen~\cite{IlievskiProsen2013} (reviewed in Ref.~\cite{Bertini2021}), Mazur's inequality provides sharp lower bounds on ballistic transport---yet does not by itself supply a systematic static upper bound certifying how tight a finite set of conserved charges is, or constraining $D_{\Drude}(T)$ from above in non-integrable systems.
+\item \textbf{Upper bounds on superfluid stiffness and static susceptibilities.} In the continuum at $T=0$, Leggett~\cite{Leggett1970,Leggett1998} and Saslow~\cite{Saslow1976} derived variational upper bounds on the superfluid fraction $f_s$ from one-body phase twists depending solely on the single-particle density $\rho(\mathbf{r})$, while Saslow, Galli, and Reatto~\cite{SaslowGalliReatto2007} formulated two-body phase improvements involving static three-body densities, Dalfovo and Stringari~\cite{DalfovoStringari1992} developed moment-based rigorous bounds on static longitudinal and transverse susceptibilities, and the classical Bogoliubov static susceptibility inequality~\cite{GiulianiVignale2005} lower-bounds static response functions via single-operator commutators (with finite-temperature phase-twist upper bounds on free-energy curvature also developed in Refs.~\cite{Paramekanti1998,Bruno2013}). While one-body bounds are accurate in weakly interacting mean-field supersolids~\cite{Biagioni2024,PerezCruz2025}, they loosen in strongly interacting regimes~\cite{PizzinoGiamarchiYao2025}. On correlated lattices, Hazra, Verma, and Randeria (HVR)~\cite{HazraVermaRanderia2019,VermaHazraRanderia2021} bounded $D_s(T) \le V^{-1}\langle K_{xx}\rangle_\beta$ via the optical $f$-sum rule; however, in strongly correlated Mott insulators ($U \gg t$), $V^{-1}\langle K_{xx}\rangle \simeq \frac{8t^2}{U}\alpha_1$ retains an $O(t^2/U)$ virtual background even when $D_s = 0$ (oriented doublon-holon phase cancellations of this virtual weight were previously studied within variational wavefunction theory by Tamura and Yokoyama~\cite{TamuraYokoyama2015}). Recent flat-band advances have developed either lower bounds from quantum geometry and reduced-density-matrix bootstrap~\cite{PeottaTorma2015,XieBernevig2020,HerzogArbeitman2022,GaoHanKhalaf2026,PrijonHuberHuhtinen2026} or perturbative Schrieffer--Wolff projected diamagnetic ceilings for isolated narrow bands~\cite{MaoChowdhury2023,MaoChowdhury2024}.
+\item \textbf{Variational commutator optimization.} Commutator-based variational removal of energy-off-diagonal operator components has appeared in the Hilbert--Schmidt metric for time-averaged density matrices~\cite{Nebendahl2015} and in variational adiabatic gauge potentials using odd nested-commutator families~\cite{SelsPolkovnikov2017,Claeys2019}.
+\end{enumerate}
+
+In this paper we synthesize and extend these ideas into a unified finite-temperature transport variational principle weighted by the BKM inner product~\cite{Kubo1957}. While the elementary Gram--Schur projection and Bogoliubov susceptibility machinery~\cite{GiulianiVignale2005} are classical, our contribution combines the multi-operator BKM regular-current lower bound with the exact Kubo Drude decomposition $D_{\Drude}^{\Kubo}(T) = D_s(T) + \bar{C}_{JJ}(T)$, establishing exact finite-volume zero-gap duality with Mazur's conserved-charge projection, a fixed-coefficient transverse Meissner limit, structured physical trial families, and large-scale quantitative benchmarks. In the BKM Hilbert space $\mathcal{H}_{\BKM}$, the Liouvillian $\mathcal{L}_H(A) = i[H,A]$ induces the orthogonal decomposition $\mathcal{H}_{\BKM} = \ker\mathcal{L}_H \oplus_{\BKM} \ran\mathcal{L}_H$. While Mazur's inequality projects the current $\delta J_x$ onto $\ker\mathcal{L}_H$ from below, projecting $\delta J_x$ onto the orthogonal complement $\ran\mathcal{L}_H = \{i[H,\mathcal{O}]\}$ yields a variational \emph{lower} bound on the regular optical spectral weight $\chi_{JJ}^{\mathrm{neq}}(T)$ and therefore a variational \emph{upper} bound on $D_{\Drude}^{\Kubo}(T)$ and the finite-volume flux curvature $D_s(T)$. Crucially, whereas the BKM inner product ordinarily requires an imaginary-time integral $\int_0^\beta d\tau$, Kubo's identity collapses every inner product involving $i[H,\mathcal{O}] \in \ran\mathcal{L}_H$ identically into a \emph{purely static equal-time commutator expectation value}. No excited states, real-time evolution, or analytic continuation are required.
+
+The paper is organized as follows. Section~\ref{sec:core_theorems} establishes the exact finite-size response identities, Lemma~\ref{lem:static_collapse} (static BKM collapse), Theorem~\ref{thm:schur} (the universal static Schur-complement bound), Theorem~\ref{thm:duality} (exact finite-volume zero-gap variational duality and the two-sided Mazur bracket), and Theorem~\ref{thm:transverse} (transverse $q_y \ne 0$ Meissner kernel bound and thermodynamic Meissner limit under explicit locality hypotheses). Section~\ref{sec:applications} derives four structural physical applications: smooth continuum Leggett--Saslow unification and finite-$T$ two-body pair-backflow with an explicit infinite-dimensional form-domain proof and Schur strictness criterion (Theorem~\ref{thm:continuum}), interaction-commuting Mott cancellation (Theorem~\ref{thm:mott}) plus a rigorous no-doublon kinetic and admissible-temperature BKT ceiling (Proposition~\ref{prop:uemura}), the Krylov--Hankel optical-moment hierarchy and Carleman convergence at a limiting optical measure (Theorem~\ref{thm:krylov}), and the non-perturbative multiband/Chern-band Berry-projector bound (Theorem~\ref{thm:multiband}). Section~\ref{sec:numerics} presents large-scale exact diagonalization, restarted Lanczos, and continuum verifications across 2D Fermi--Hubbard, 2D Bose--Hubbard and extended Bose--Hubbard supersolids, 1D integrable and non-integrable XXZ and large-$U$ Hubbard chains, and interacting continuum bosons. Section~\ref{sec:verification} summarizes our independent numerical verification, and Section~\ref{sec:discussion} discusses scope, limitations, and open questions.
+
+\section{Exact Kubo--Mori Duality and General Upper Bounds}\label{sec:core_theorems}
+
+\subsection{Exact Response Definitions and Finite-Size Identities}\label{sec:setup}
+
+Consider a self-adjoint quantum many-body Hamiltonian $H(\theta)$ on a finite periodic domain of volume $V$ threaded by a uniform Peierls or Aharonov--Bohm phase twist $\theta$ per unit length along $\hat{\mathbf{e}}_x$ ($\hbar = e = 1$, minimal coupling $\mathbf{p}_j \to \mathbf{p}_j - \theta\hat{\mathbf{e}}_x$ in the continuum and $h(\mathbf{k}) \to h(\mathbf{k}-\theta\hat{\mathbf{e}}_x)$ on lattices):
+\begin{equation}\label{eq:H_expand}
+H(\theta) = H + \theta J_x + \frac{\theta^2}{2} K_{xx} + O(\theta^3), \qquad J_x \equiv \left.\frac{\partial H(\theta)}{\partial \theta}\right|_{\theta=0}, \qquad K_{xx} \equiv \left.\frac{\partial^2 H(\theta)}{\partial \theta^2}\right|_{\theta=0}.
+\end{equation}
+Let $H|n\rangle = E_n|n\rangle$ be an orthonormal eigenbasis, $Z = \Tr(e^{-\beta H})$, $\rho_\beta = e^{-\beta H}/Z$, $p_n = e^{-\beta E_n}/Z$, $\langle A \rangle_\beta = \Tr(\rho_\beta A)$, and $E_{mn} \equiv E_m - E_n$ for inverse temperature $\beta = 1/T > 0$. To accommodate broken time-reversal symmetry (e.g., external magnetic fluxes where finite-size equilibrium persistent currents $\langle J_x\rangle_\beta \ne 0$ can appear), define the centered current operator $\delta J_x \equiv J_x - \langle J_x\rangle_\beta \mathbf{1}$.
+
+Expanding the Helmholtz free energy $F(\theta) = -\beta^{-1}\ln\Tr(e^{-\beta H(\theta)})$ to second order via Duhamel's formula gives the finite-volume flux (helicity) curvature (whose thermodynamic transverse limit in Section~\ref{sec:thm3} defines the equilibrium Meissner superfluid stiffness $D_s^{\TD}(T)$):
+\begin{align}\label{eq:Ds_def}
+D_s(T) \;&\equiv\; \frac{1}{V}\left.\frac{\partial^2 F(\theta)}{\partial\theta^2}\right|_{\theta=0} \nonumber\\
+&=\; \frac{1}{V}\left[\langle K_{xx}\rangle_\beta - \sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 - \beta\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 + \beta\langle J_x\rangle_\beta^2\right].
+\end{align}
+At $T=0$, we define $D_s(0) \equiv \lim_{T\to 0^+} D_s(T)$ and $D_{\Drude}^{\Kubo}(0) \equiv \lim_{T\to 0^+} D_{\Drude}^{\Kubo}(T)$ in the equal-weight ground-state Gibbs limit $\rho_0 = P_0 / d_0$ ($P_0$ the ground-space projector of degeneracy $d_0$). Whenever the ground state is \emph{non-degenerate} ($d_0 = 1$, or more generally when $P_0 J_x P_0 = 0$ and all degenerate ground-state branches share identical second-order curvature $P_0[K_{xx} - 2 J_x Q_0(H-E_0)^{-1}Q_0 J_x]P_0 = c_0 P_0$), the Gibbs limit agrees with the lowest-eigenvalue curvature: $D_s(0) = V^{-1}\partial_\theta^2 E_0(0) = D_{\Drude}^{\Kubo}(0)$. (By contrast, if distinct degenerate ground branches have unequal second-order curvatures---as in $H(\theta)=\operatorname{diag}(0,\theta^2)$ where $P_0 J_x P_0=0$ yet $\lim_{\beta\to\infty} F_\beta''(0) = 1 \ne E_0''(0) = 0$---the thermal limit averages branch curvatures whereas the lowest eigenvalue selects the minimum; and if $P_0 J_x P_0$ has nonzero variance, $\bar{C}_{JJ}(T) \propto \beta \to \infty$ while $D_{\Drude}^{\Kubo}(0)$ remains finite.) Separating the non-degenerate spectral weight from the connected zero-frequency plateau defines
+\begin{align}
+\chi_{JJ}^{\mathrm{neq}}(T) &\;\equiv\; \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 \;=\; \frac{2}{\pi}\int_{0^+}^\infty \RePart\sigma_{xx}^{\reg}(\omega,T)\,d\omega \;\ge\; 0, \label{eq:chi_neq}\\
+\bar{C}_{JJ}(T) &\;\equiv\; \frac{\beta}{V}\left(\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 - \langle J_x\rangle_\beta^2\right) \;=\; \lim_{\tau\to\infty}\frac{1}{\tau}\int_0^\tau \frac{\beta}{V}\langle \delta J_x(t)\,\delta J_x(0)\rangle_\beta\,dt \;\ge\; 0. \label{eq:Cbar_def}
+\end{align}
+By the optical $f$-sum rule~\cite{ShastrySutherland1990,ScalapinoWhiteZhang1993}, the Kubo thermal Drude weight obeys the exact finite-size identity
+\begin{equation}\label{eq:Drude_identity}
+D_{\Drude}^{\Kubo}(T) \;\equiv\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \chi_{JJ}^{\mathrm{neq}}(T) \;=\; D_s(T) + \bar{C}_{JJ}(T).
+\end{equation}
+Because $\bar{C}_{JJ}(T) \ge 0$, the inequality $D_s(T) \le D_{\Drude}^{\Kubo}(T)$ holds unconditionally at every finite volume $V$ and every $T \ge 0$. Moreover, whenever $D_s(T) \ge 0$ (which holds at every smooth global flux minimum $\theta^* = \arg\min_\theta F(\theta)$), $\bar{C}_{JJ}(T) \le D_{\Drude}^{\Kubo}(T)$, with exact equality $\bar{C}_{JJ}(T) = D_{\Drude}^{\Kubo}(T)$ whenever $D_s(T)=0$ at fixed finite volume $V$. (As detailed in Remark~\ref{rem:limit_order} below, transferring this finite-volume identity to the thermodynamic limit requires careful attention to the order of $t\to\infty$ and $V\to\infty$~\cite{RigolShastry2008,IlievskiProsen2013,TakasanOshikawaWatanabe2023}.)
+
+\subsection{Static Collapse of the BKM Inner Product and the Universal Schur-Complement Bound}\label{sec:thm1}
+
+On the space of all operators on the finite-dimensional Hilbert space (or operators in the form domain of $H$), define the sesquilinear Bogoliubov--Kubo--Mori (BKM) inner product~\cite{Kubo1957}:
+\begin{align}\label{eq:BKM_def}
+\langle A, B \rangle_{\BKM} \;&\equiv\; \frac{1}{V}\int_0^\beta d\tau\,\langle e^{\tau H} A^\dagger e^{-\tau H} B\rangle_\beta \nonumber\\
+&=\; \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}(A^\dagger)_{nm} B_{mn} + \frac{\beta}{V}\sum_{E_n = E_m} p_n (A^\dagger)_{nm} B_{mn}.
+\end{align}
+For any Hermitian operators $A^\dagger = A$, $B^\dagger = B$, cyclicity of the trace and the substitution $\tau' = \beta - \tau$ show that $\langle A, B\rangle_{\BKM}^* = \langle A, B\rangle_{\BKM} = \langle B, A\rangle_{\BKM} \in \mathbb{R}$, unconditionally even when time-reversal symmetry is broken. Let $\mathcal{L}_H(A) \equiv i[H, A]$ be the Liouvillian superoperator, which maps Hermitian operators to Hermitian operators and satisfies $\langle \mathcal{L}_H(A), B\rangle_{\BKM} = -\langle A, \mathcal{L}_H(B)\rangle_{\BKM}$, so $\ker\mathcal{L}_H \perp_{\BKM} \ran\mathcal{L}_H$.
+
+\begin{lemma}[Static Collapse of the BKM Inner Product on $\ran\mathcal{L}_H$]\label{lem:static_collapse}
+For any Hermitian operators $\mathcal{O}_\mu, \mathcal{O}_\nu$ ($\mu,\nu \in \{1,\dots,K\}$) and any $\beta > 0$:
+\begin{align}
+\langle i[H,\mathcal{O}_\mu],\, \delta J_x \rangle_{\BKM} &= \langle i[H,\mathcal{O}_\mu],\, J_x \rangle_{\BKM} \;=\; \frac{1}{V}\langle i[J_x, \mathcal{O}_\mu]\rangle_\beta \;\equiv\; b_\mu(\beta) \in \mathbb{R}, \label{eq:b_static}\\
+\langle i[H,\mathcal{O}_\mu],\, i[H,\mathcal{O}_\nu] \rangle_{\BKM} &= \frac{1}{V}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] \rangle_\beta \nonumber\\
+&= \frac{1}{2V}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] + [\mathcal{O}_\nu, [H, \mathcal{O}_\mu]] \rangle_\beta \;\equiv\; M_{\mu\nu}(\beta) \in \mathbb{R}. \label{eq:M_static}
+\end{align}
+The $K \times K$ real symmetric Gram matrix $\mathbf{M}(\beta) = (M_{\mu\nu}(\beta))$ is positive semidefinite ($\mathbf{M}(\beta) \succeq 0$) at every $\beta > 0$ and in the $T \to 0^+$ limit, and $\mathbf{b}(\beta) \in \ran\mathbf{M}(\beta)$ automatically.
+\end{lemma}
+
+\begin{proof}
+Since $(i[H,\mathcal{O}_\mu])_{mn} = i(E_m - E_n)(\mathcal{O}_\mu)_{mn}$ vanishes identically whenever $E_m = E_n$, the degenerate term in Eq.~\eqref{eq:BKM_def} drops out and the energy denominator $E_m - E_n$ cancels identically:
+\begin{align*}
+\langle i[H,\mathcal{O}_\mu], J_x \rangle_{\BKM} &= \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}\big(i(E_n - E_m)(\mathcal{O}_\mu)_{nm}\big)(J_x)_{mn} \\
+&= \frac{i}{V}\sum_{n,m}(p_n - p_m)(J_x)_{nm}(\mathcal{O}_\mu)_{mn} = \frac{1}{V}\langle i[J_x,\mathcal{O}_\mu]\rangle_\beta,
+\end{align*}
+where we swapped dummy indices $n \leftrightarrow m$ and used $(i[H,\mathcal{O}_\mu])^\dagger = i[H,\mathcal{O}_\mu]$. Because $\langle i[H,\mathcal{O}_\mu], \mathbf{1}\rangle_{\BKM} = \frac{\beta}{V}\langle i[H,\mathcal{O}_\mu]\rangle_\beta = 0$, replacing $J_x$ by $\delta J_x$ leaves $b_\mu(\beta)$ invariant. Similarly,
+\[
+\langle i[H,\mathcal{O}_\mu], i[H,\mathcal{O}_\nu]\rangle_{\BKM} = \frac{1}{V}\sum_{n,m} (p_n - p_m)(E_m - E_n)(\mathcal{O}_\mu)_{nm}(\mathcal{O}_\nu)_{mn} = \frac{1}{V}\langle [\mathcal{O}_\mu, [H,\mathcal{O}_\nu]]\rangle_\beta.
+\]
+Real symmetry $M_{\mu\nu} = M_{\nu\mu} \in \mathbb{R}$ follows both from the reality of $\langle A, B\rangle_{\BKM}$ on Hermitian operators and from the Jacobi identity together with $[\rho_\beta, H]=0$: $\langle [\mathcal{O}_\mu,[H,\mathcal{O}_\nu]] - [\mathcal{O}_\nu,[H,\mathcal{O}_\mu]]\rangle_\beta = \langle [H, [\mathcal{O}_\mu,\mathcal{O}_\nu]]\rangle_\beta = 0$. For any $\mathbf{c} \in \mathbb{R}^K$ and $\mathcal{O}_{\mathbf{c}} = \sum_\mu c_\mu \mathcal{O}_\mu$,
+\[
+\mathbf{c}^T \mathbf{M}(\beta) \mathbf{c} = \|i[H,\mathcal{O}_{\mathbf{c}}]\|_{\BKM}^2 = \frac{1}{V}\sum_{n,m}(p_n - p_m)(E_m - E_n)|(\mathcal{O}_{\mathbf{c}})_{nm}|^2 \ge 0,
+\]
+since $(p_n - p_m)(E_m - E_n) \ge 0$ for every pair $(n,m)$. Finally, at $\beta < \infty$ Cauchy--Schwarz in $\mathcal{H}_{\BKM}$ yields $|\mathbf{c}^T\mathbf{b}|^2 \le \chi_{JJ}^{\mathrm{neq}}(\mathbf{c}^T\mathbf{M}\mathbf{c})$, so $\ker\mathbf{M} \subseteq \mathbf{b}^\perp$ and hence $\mathbf{b} \in (\ker\mathbf{M})^\perp = \ran\mathbf{M}$. At $T = 0$ with ground-state projector $P_0$ of degeneracy $d_0$, $\mathbf{c}^T\mathbf{M}(0)\mathbf{c} = \frac{2}{V d_0}\sum_{g\in\mathcal{G}, m\notin\mathcal{G}}(E_m - E_0)|(\mathcal{O}_{\mathbf{c}})_{gm}|^2 = 0$ implies $[P_0, \mathcal{O}_{\mathbf{c}}]=0$, whence $\mathbf{c}^T\mathbf{b}(0) = \frac{i}{V d_0}\Tr(P_0[J_x,\mathcal{O}_{\mathbf{c}}]) = \frac{i}{V d_0}\Tr([\mathcal{O}_{\mathbf{c}},P_0]J_x) = 0$, so $\mathbf{b}(0) \in \ran\mathbf{M}(0)$ even for degenerate ground states.
+\end{proof}
+
+\begin{theorem}[Universal Static Schur-Complement Upper Bound]\label{thm:schur}
+For any finite family of Hermitian test operators $\{\mathcal{O}_\mu\}_{\mu=1}^K$ and any temperature $T = \beta^{-1} \ge 0$,
+\begin{align}\label{eq:thm1_bound}
+D_s(T) \;\le\; D_{\Drude}^{\Kubo}(T) \;&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}(\beta)^T \mathbf{M}(\beta)^{+} \mathbf{b}(\beta) \nonumber\\
+&=\; \inf_{\mathbf{c}\in\mathbb{R}^K}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}\right],
+\end{align}
+where $\mathbf{M}(\beta)^{+}$ denotes the Moore--Penrose pseudoinverse. Enlarging the operator family $\{\mathcal{O}_\mu\}$ monotonically tightens (non-increases) the upper bound.
+\end{theorem}
+
+\begin{proof}
+We provide two independent proofs.
+
+\emph{Proof A (Kubo--Mori orthogonal projection).} Because $i[H,\mathcal{O}_{\mathbf{c}}] \in \ran\mathcal{L}_H \perp_{\BKM} \ker\mathcal{L}_H$, for every $\mathbf{c}\in\mathbb{R}^K$,
+\begin{equation}\label{eq:bkm_square}
+0 \;\le\; \left\| \Pi_{\ran\mathcal{L}_H}\delta J_x - i[H,\mathcal{O}_{\mathbf{c}}] \right\|_{\BKM}^2 \;=\; \chi_{JJ}^{\mathrm{neq}}(T) - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}.
+\end{equation}
+Since $\mathbf{M}(\beta)\succeq 0$ and $\mathbf{b}(\beta)\in\ran\mathbf{M}(\beta)$ by Lemma~\ref{lem:static_collapse}, the quadratic form $2\mathbf{c}^T\mathbf{b} - \mathbf{c}^T\mathbf{M}\mathbf{c}$ attains its global maximum $\mathbf{b}^T\mathbf{M}^{+}\mathbf{b}$ at $\mathbf{c}^* = \mathbf{M}^{+}\mathbf{b}$. Hence $\chi_{JJ}^{\mathrm{neq}}(T) \ge \mathbf{b}^T\mathbf{M}^{+}\mathbf{b}$, and subtracting from $V^{-1}\langle K_{xx}\rangle_\beta$ via Eq.~\eqref{eq:Drude_identity} yields Eq.~\eqref{eq:thm1_bound}. Monotonicity under adding operators follows immediately from enlarging the minimization domain $\mathbb{R}^K \subset \mathbb{R}^{K+1}$.
+
+\emph{Proof B (Peierls--Bogoliubov free-energy concavity for $D_s(T)$).} For any $\mathbf{c}\in\mathbb{R}^K$, apply the unitary transformation $U(\theta) = e^{-i\theta\mathcal{O}_{\mathbf{c}}}$ to $H(\theta)$. Unitary invariance preserves $F(\theta) = -\beta^{-1}\ln\Tr(e^{-\beta U(\theta)^\dagger H(\theta) U(\theta)})$, while the Baker--Campbell--Hausdorff expansion gives
+\[
+U(\theta)^\dagger H(\theta) U(\theta) = H + \theta\big(J_x - i[H,\mathcal{O}_{\mathbf{c}}]\big) + \frac{\theta^2}{2}\Big(K_{xx} - 2i[J_x,\mathcal{O}_{\mathbf{c}}] + [\mathcal{O}_{\mathbf{c}},[H,\mathcal{O}_{\mathbf{c}}]]\Big) + O(\theta^3).
+\]
+By concavity of the Helmholtz free energy $F(H)$ in the Hamiltonian (the Peierls--Bogoliubov inequality $F(A+B) \le F(A) + \langle B\rangle_A$), together with $F'(0) = \langle J_x\rangle_\beta$ and $\langle i[H,\mathcal{O}_{\mathbf{c}}]\rangle_\beta = 0$,
+\[
+F(\theta) - F(0) - \theta F'(0) \;\le\; \frac{\theta^2 V}{2}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}\right] + O(\theta^3).
+\]
+Dividing by $\frac{1}{2}\theta^2 V$ and letting $\theta\to 0$ yields $D_s(T) \le V^{-1}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b} + \mathbf{c}^T\mathbf{M}\mathbf{c}$ directly from free-energy concavity (including when $\langle J_x\rangle_\beta \ne 0$).
+\end{proof}
+
+\subsection{Exact Zero-Gap Variational Duality and the Two-Sided Mazur Bracket}\label{sec:thm2}
+
+\begin{theorem}[Exact Variational Dual of Mazur's Inequality]\label{thm:duality}
+In any finite-dimensional Hilbert space:
+\begin{enumerate}
+\item \textbf{Zero-gap saturation (free of singular divisions within degenerate blocks).} At every $T = \beta^{-1} > 0$,
+\begin{equation}\label{eq:zero_gap}
+\inf_{\mathcal{O} = \mathcal{O}^\dagger}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2 b(\mathcal{O}) + M(\mathcal{O}, \mathcal{O})\right] \;=\; D_{\Drude}^{\Kubo}(T),
+\end{equation}
+attained with zero duality gap by the Hermitian operator $\mathcal{O}_*$ with eigenbasis matrix elements $(\mathcal{O}_*)_{nm} = \frac{i(J_x)_{nm}}{E_m - E_n}$ for $E_n \ne E_m$ and $0$ for $E_n = E_m$. At $T=0$ in the ground-state Gibbs limit $\rho_0 = P_0/d_0$, the same infimum equals $D_{\Drude}^{\Kubo}(0)$ (which coincides with $D_s(0) = V^{-1}E_0''(0)$ whenever the ground state is non-degenerate).
+\item \textbf{Two-sided Mazur $\leftrightarrow$ Dual-Mazur finite-$T$ Drude bracket.} For any family of Hermitian conserved charges $\{Q_a\}_{a=1}^m \subset \ker\mathcal{L}_H$ ($Q_a^\dagger = Q_a$) with centered $\delta Q_a = Q_a - \langle Q_a\rangle_\beta\mathbf{1}$, overlaps $q_a = \frac{\beta}{V}\langle \delta Q_a\,\delta J_x\rangle_\beta$, and real symmetric covariance matrix $C_{ab} = \frac{\beta}{V}\langle \delta Q_a\,\delta Q_b\rangle_\beta$, and any finite Hermitian test family $\{\mathcal{O}_\mu\}_{\mu=1}^K$,
+\begin{equation}\label{eq:split_bracket}
+\mathbf{q}^T \mathbf{C}^{+} \mathbf{q} \;\le\; \bar{C}_{JJ}(T), \qquad D_s(T) \;\le\; D_{\Drude}^{\Kubo}(T) = D_s(T) + \bar{C}_{JJ}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}^T \mathbf{M}^{+} \mathbf{b}.
+\end{equation}
+Whenever $D_s(T) \ge 0$ (automatic at every smooth global flux minimum $\theta^* = \arg\min_\theta F(\theta)$; explicitly excluding finite-size paramagnetic rings with $D_s(T)<0$), these unite into a rigorous finite-volume two-sided static bracket on ballistic transport:
+\begin{equation}\label{eq:two_sided_bracket}
+\mathbf{q}^T \mathbf{C}^{+} \mathbf{q} \;\le\; \bar{C}_{JJ}(T) \;\le\; D_{\Drude}^{\Kubo}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}^T \mathbf{M}^{+} \mathbf{b}.
+\end{equation}
+At fixed finite volume $V$, as $\{Q_a\}$ spans $\ker\mathcal{L}_H$ and $\{\mathcal{O}_\mu\}$ spans $\ran\mathcal{L}_H$ (note that the saturating operator $\mathcal{O}_*$ is generally nonlocal), the lower bound saturates $\bar{C}_{JJ}(T)$ and the upper bound saturates $D_{\Drude}^{\Kubo}(T) = D_s(T) + \bar{C}_{JJ}(T)$ simultaneously, closing the bracket with zero gap at fixed $V$ whenever $D_s(T)=0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $\mathcal{O}_*$ defined above, Hermiticity holds because $\overline{(\mathcal{O}_*)_{mn}} = \frac{-i(J_x)_{nm}}{E_n - E_m} = \frac{i(J_x)_{nm}}{E_m - E_n} = (\mathcal{O}_*)_{nm}$, and $(i[H,\mathcal{O}_*])_{nm} = i(E_n - E_m)\frac{i(J_x)_{nm}}{E_m - E_n} = (J_x)_{nm}$ for $E_n \ne E_m$ while vanishing for $E_n = E_m$. Thus $i[H,\mathcal{O}_*] = \Pi_{\ran\mathcal{L}_H}\delta J_x$, making the nonnegative squared norm in Eq.~\eqref{eq:bkm_square} vanish identically and proving Eq.~\eqref{eq:zero_gap} without any $0/0$ singularity even if $\Pi_{\ran\mathcal{L}_H} J_x = 0$. The lower bound $\mathbf{q}^T\mathbf{C}^{+}\mathbf{q} \le \|\Pi_{\ker\mathcal{L}_H}\delta J_x\|_{\BKM}^2 = \bar{C}_{JJ}(T)$ is Mazur's orthogonal projection onto $\operatorname{span}\{\delta Q_a\}\subseteq \ker\mathcal{L}_H$ (for non-Hermitian conserved charges, the same projection holds with sesquilinear adjoints $\mathbf{q}^\dagger \mathbf{C}^{+} \mathbf{q}$); combining with Eq.~\eqref{eq:Drude_identity} and Theorem~\ref{thm:schur} under $D_s(T)\ge 0$ gives Eq.~\eqref{eq:two_sided_bracket}.
+\end{proof}
+
+\begin{remark}[Finite-volume completeness vs.\ thermodynamic order of limits]\label{rem:limit_order}
+Zero-gap saturation in Theorem~\ref{thm:duality} is strictly a fixed-volume statement and does \emph{not} automatically imply zero-gap saturation in the thermodynamic limit, where the infinite-time ($t\to\infty$) and infinite-volume ($V\to\infty$) limits need not commute~\cite{RigolShastry2008,IlievskiProsen2013,TakasanOshikawaWatanabe2023}. A concrete illustration is a periodic 1D free-fermion ring with a single real on-site impurity: the impurity lifts finite-volume degeneracies so that the finite-volume current plateau vanishes ($\bar{C}_{JJ}(T) = 0$) and $D_s(T)\to 0$ at $T>0$ as $L\to\infty$, whereas low-frequency spectral weight accumulating near $\omega \to 0^+$ recovers the bulk ballistic Drude weight in the thermodynamic limit. Establishing thermodynamic-limit saturation requires separate infinite-volume closure and limit-order hypotheses (cf.\ Theorems~\ref{thm:transverse} and~\ref{thm:krylov}).
+\end{remark}
+
+\subsection{Transverse $q_y \ne 0$ Meissner Kernel and Thermodynamic Limit}\label{sec:thm3}
+
+In the thermodynamic limit, $D_s^{\TD}(T)$ and $D_{\Drude}^{\TD}(T)$ correspond to opposite orders of limits of the connected current-current correlator $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},\omega)$~\cite{ScalapinoWhiteZhang1993}: $D_s^{\TD}(T) = \lim_{q_y\to 0}\lim_{V\to\infty}[V^{-1}\langle K_{xx}\rangle_\beta - \Lambda_{xx}^{\mathrm{conn}}(0,q_y,0)]$, whereas $D_{\Drude}^{\TD}(T)$ takes $\mathbf{q}=\mathbf{0}$ first and $\omega\to 0$. We now show that under finite-range locality hypotheses, our static bound transfers directly to $D_s^{\TD}(T)$.
+
+\begin{theorem}[Transverse Meissner Kernel Bound and Thermodynamic Meissner Limit]\label{thm:transverse}
+Let $\mathbf{q} = (0,q_y,0,\dots) \ne \mathbf{0}$ be any transverse wavevector, $J_x(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} j_x(\mathbf{r})$ ($J_x(\mathbf{q})^\dagger = J_x(-\mathbf{q})$), $\delta J_x(\mathbf{q}) \equiv J_x(\mathbf{q}) - \langle J_x(\mathbf{q})\rangle_\beta \mathbf{1}$, $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) \equiv \langle \delta J_x(\mathbf{q}), \delta J_x(\mathbf{q})\rangle_{\BKM}$, and $\mathcal{O}_\mu(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} o_\mu(\mathbf{r})$ for local Hermitian operators $o_\mu(\mathbf{r})$ of fixed finite support ($\mathcal{O}_\mu(\mathbf{q})^\dagger = \mathcal{O}_\mu(-\mathbf{q})$). Define the complex vector and Hermitian positive-semidefinite matrix
+\begin{equation}\label{eq:bq_Mq}
+b_\mu(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle i[J_x(\mathbf{q}), \mathcal{O}_\mu(-\mathbf{q})]\rangle_\beta \in \mathbb{C}, \qquad M_{\mu\nu}(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle [\mathcal{O}_\mu(-\mathbf{q}), [H, \mathcal{O}_\nu(\mathbf{q})]]\rangle_\beta.
+\end{equation}
+Then:
+\begin{enumerate}
+\item For every finite $V$, every $\mathbf{q}\ne\mathbf{0}$, and every fixed $\mathbf{c}\in\mathbb{C}^K$,
+\begin{align}\label{eq:thm3_finite}
+\frac{1}{V}\langle K_{xx}\rangle_\beta - \Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) \;&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}(\mathbf{q})^\dagger \mathbf{M}(\mathbf{q})^{+} \mathbf{b}(\mathbf{q}) \nonumber\\
+&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - 2\RePart\big(\mathbf{c}^\dagger\mathbf{b}(\mathbf{q})\big) + \mathbf{c}^\dagger\mathbf{M}(\mathbf{q})\mathbf{c}.
+\end{align}
+\item Suppose further that $H$ and $j_x(\mathbf{r})$ are finite-range (or exponentially decaying so that $[H, o_\nu(\mathbf{r})]$ has uniformly summable spatial support), that the thermodynamic limits $V^{-1}\langle K_{xx}\rangle_\beta^{\TD}$, $\mathbf{b}_{\TD}(\mathbf{q})$, $\mathbf{M}_{\TD}(\mathbf{q})$, and $\Lambda_{xx}^{\mathrm{conn},\TD}(\mathbf{q},0)$ exist and are finite, and that $D_s^{\TD}(T) > -\infty$. Taking $V\to\infty$ first and $q_y\to 0$ second at fixed $\mathbf{c}\in\mathbb{R}^K$---bypassing any rank-drop discontinuity of $\mathbf{M}(\mathbf{q})^{+}$ at $\mathbf{q}=\mathbf{0}$---and then optimizing over $\mathbf{c}\in\mathbb{R}^K$ proves
+\begin{equation}\label{eq:thm3_TD}
+D_s^{\TD}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta^{\TD} - \mathbf{b}_{\TD}(\beta)^T \mathbf{M}_{\TD}(\beta)^{+} \mathbf{b}_{\TD}(\beta).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Using the sesquilinear BKM inner product~\eqref{eq:BKM_def}, we have
+\[
+\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) = \|\Pi_{\ker\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2 + \|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2 \ge \|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2.
+\]
+Because $\mathcal{O}_\mu(\mathbf{q})^\dagger = \mathcal{O}_\mu(-\mathbf{q})$ and $\langle i[H,\mathcal{O}_\mu(\mathbf{q})], \mathbf{1}\rangle_{\BKM} = 0$, repeating Lemma~\ref{lem:static_collapse} yields
+\[
+\langle i[H,\mathcal{O}_\mu(\mathbf{q})], \delta J_x(\mathbf{q})\rangle_{\BKM} = b_\mu(\mathbf{q}), \qquad \langle i[H,\mathcal{O}_\mu(\mathbf{q})], i[H,\mathcal{O}_\nu(\mathbf{q})]\rangle_{\BKM} = M_{\mu\nu}(\mathbf{q}) \succeq 0.
+\]
+Expanding $\|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q}) - \sum_\mu c_\mu i[H,\mathcal{O}_\mu(\mathbf{q})]\|_{\BKM}^2 \ge 0$ gives Eq.~\eqref{eq:thm3_finite}. Under the stated finite-range/summable locality hypotheses, $[j_x(\mathbf{r}), o_\mu(\mathbf{r}')]$ and $[o_\mu(\mathbf{r}), [H, o_\nu(\mathbf{r}')]]$ decay summably in $|\mathbf{r}-\mathbf{r}'|$, so $\mathbf{b}_{\TD}(\mathbf{q})$ and $\mathbf{M}_{\TD}(\mathbf{q})$ are continuous at $\mathbf{q}=\mathbf{0}$. Taking $V\to\infty$ then $q_y\to 0$ at fixed $\mathbf{c}\in\mathbb{R}^K$ gives $D_s^{\TD}(T) \le V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - 2\mathbf{c}^T\mathbf{b}_{\TD} + \mathbf{c}^T\mathbf{M}_{\TD}\mathbf{c}$ for all $\mathbf{c}\in\mathbb{R}^K$. Because $D_s^{\TD}(T) > -\infty$, the quadratic form $2\mathbf{c}^T\mathbf{b}_{\TD} - \mathbf{c}^T\mathbf{M}_{\TD}\mathbf{c}$ is bounded above on $\mathbb{R}^K$, which automatically implies $\mathbf{b}_{\TD}\in\ran\mathbf{M}_{\TD}$; optimizing over $\mathbf{c}$ yields Eq.~\eqref{eq:thm3_TD}. (We note that this establishes the thermodynamic Meissner limit $D_s^{\TD}(T)$ directly and does not by itself control the opposite dynamical limit $D_{\Drude}^{\TD}(T)$.)
+\end{proof}
+
+\section{Physical Consequences: Supersolids, Mott Collapse, Krylov Moments, and Flat Bands}\label{sec:applications}
+
+\subsection{Continuum Leggett--Saslow Unification and Two-Body Pair-Backflow}\label{sec:thm4}
+
+Consider $N$ interacting continuum bosons or fermions of mass $m$ on a periodic torus $\mathbb{T}^d$ of volume $V$:
+\[
+H(\theta) = \sum_{j=1}^N \frac{(\mathbf{p}_j - \theta\hat{\mathbf{e}}_x)^2}{2m} + V_{\ext}(\mathbf{r}_1,\dots,\mathbf{r}_N) + \sum_{1 \le j < k \le N} v(\mathbf{r}_j - \mathbf{r}_k),
+\]
+so that $J_x = -\frac{1}{m}\sum_{j=1}^N p_{jx}$, $K_{xx} = \frac{N}{m}$, and the superfluid fraction is $f_s(T) \equiv \frac{mV}{N}D_s(T)$.
+
+\begin{theorem}[Continuum Many-Body Phase Bound and Two-Body Pair-Backflow]\label{thm:continuum}
+Assume that the combined symmetric periodic potential $V_{\mathrm{tot}} \equiv V_{\ext} + V_{\mathrm{int}}$ ($V_{\mathrm{int}} = \sum_{j<k} v(\mathbf{r}_j - \mathbf{r}_k)$) is KLMN relatively form-bounded with combined relative bound $a < 1$ with respect to the free kinetic energy $T_0 = -\frac{1}{2m}\sum_{j=1}^N \Delta_j$ on the periodic bosonic or fermionic Sobolev form domain $\mathcal{Q}(H) = H^1_{\mathrm{sym/asym}}((\mathbb{T}^d)^N)$---that is, $|\langle u, V_{\mathrm{tot}} u\rangle| \le a\langle u, T_0 u\rangle + b\|u\|^2$ for all $u \in \mathcal{Q}(H)$ with some $0 \le a < 1$ and $b \ge 0$ (excluding singular non-semibounded potentials such as supercritical attractive $-c/r^2$ in $d \ge 3$)---so that $H(\theta)$ is lower-semibounded with $\theta$-independent form domain $\mathcal{Q}(H)$, discrete spectrum with compact resolvent, and trace-class Gibbs operator $e^{-\beta H(\theta)}$ for every $\beta > 0$. Then for every smooth, real-valued, permutation-symmetric, periodic function $\Phi \in C^\infty((\mathbb{T}^d)^N; \mathbb{R})$ and every temperature $T = \beta^{-1} > 0$ (and its $T\to 0^+$ limit), $[\Phi, V_{\mathrm{tot}}] \equiv 0$, $b(\Phi) = -\frac{1}{mV}\langle \sum_{j=1}^N \partial_{x_j}\Phi\rangle_\beta$, and $M(\Phi,\Phi) = \frac{1}{mV}\langle \sum_{j=1}^N |\nabla_j\Phi|^2\rangle_\beta$, whence
+\begin{equation}\label{eq:continuum_bound}
+f_s(T) \;\le\; f_{\Drude}^{\Kubo}(T) \;\le\; \frac{1}{N}\left\langle \sum_{j=1}^N \left|\nabla_j\Phi(\mathbf{r}_1,\dots,\mathbf{r}_N) + \hat{\mathbf{e}}_x\right|^2 \right\rangle_\beta.
+\end{equation}
+In particular:
+\begin{enumerate}
+\item Restricting to one-body periodic phases $\Phi_1 = \sum_{j=1}^N \phi_1(\mathbf{r}_j)$ reproduces Saslow's~\cite{Saslow1976} $d$-dimensional elliptic homogenization bound and Leggett's~\cite{Leggett1970,Leggett1998} harmonic-mean ceiling identically at all $T \ge 0$: $f_s(T) \le f_s^{\mathrm{Saslow}}(\rho) \le f_s^{\mathrm{Leggett}}(\rho)$.
+\item Adding a smooth periodic symmetric two-body pair-backflow $\Phi_2 = \frac{1}{2}\sum_{j\ne k}\phi_2(\mathbf{r}_j,\mathbf{r}_k)$ evaluates $b$ and $M$ solely from static equilibrium two-body and three-body densities $\rho^{(2)}, \rho^{(3)}$, embedding the $T=0$ two-body phase formulation of Saslow, Galli, and Reatto~\cite{SaslowGalliReatto2007} into our finite-$T$ BKM Drude upper-bound hierarchy. Over any finite-dimensional one-body trial space $\mathcal{V}_1$ with optimal phase $\Phi_1^* \in \mathcal{V}_1$ (satisfying $M(\Phi_1^*,\Psi_1)=b(\Psi_1)$ for all $\Psi_1\in\mathcal{V}_1$), let $\Pi_{\mathcal{V}_1}\Phi_2 \in \mathcal{V}_1$ be an $M$-orthogonal projection of $\Phi_2$ onto $\mathcal{V}_1$, $s(\Phi_2) \equiv M(\Phi_2 - \Pi_{\mathcal{V}_1}\Phi_2, \Phi_2 - \Pi_{\mathcal{V}_1}\Phi_2) \ge 0$, and $r(\Phi_2) \equiv b(\Phi_2) - M(\Phi_2, \Phi_1^*)$. Optimizing over $\mathcal{V}_1 \oplus \mathbb{R}\Phi_2$ reduces the stiffness bound by $r(\Phi_2)^2 s(\Phi_2)^{+}$ and hence reduces the superfluid-fraction bound~\eqref{eq:continuum_bound} by $\Delta f_s = \frac{mV}{N} r(\Phi_2)^2 s(\Phi_2)^{+}$, tightening strictly if and only if $r(\Phi_2) \ne 0$ (which automatically forces $s(\Phi_2) > 0$ and requires broken translation invariance $V_{\ext}\ne 0$, since $[H,P_x]=0 \implies b(\Phi)\equiv 0$). While over an incomplete finite one-body subspace $\mathcal{V}_1$ a nonzero residual can also recover omitted one-body harmonics via conditional averaging, over the complete one-body Saslow--Leggett optimum $\Phi_1^*$ a nonzero $r(\Phi_2)$ reflects genuine two-body gradient correlations beyond one-body density modulation~\cite{PizzinoGiamarchiYao2025}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To transfer the untwisted KLMN bound to any $\theta \in \mathbb{R}$, note that for every particle $j$ and every $\epsilon > 0$, Young's inequality gives $p_{jx}^2 = ((p_{jx}-\theta)+\theta)^2 \le (1+\epsilon)(p_{jx}-\theta)^2 + (1+\epsilon^{-1})\theta^2$; summing over $j=1,\dots,N$ yields the exact form inequality $T_0 \le (1+\epsilon) T_0(\theta) + \frac{N\theta^2}{2m}(1+\epsilon^{-1})$ on $\mathcal{Q}(H)$. Choosing $\epsilon > 0$ so that $a' \equiv a(1+\epsilon) < 1$ (e.g., $\epsilon = \frac{1-a}{2a}$ when $a>0$, or $a'=0$ when $a=0$) and setting $b'(\theta) \equiv b + a\frac{N\theta^2}{2m}(1+\epsilon^{-1})$ gives
+\[
+(1-a') T_0(\theta) - b'(\theta) \;\le\; H(\theta) \;\le\; (1+a') T_0(\theta) + b'(\theta)
+\]
+on $\mathcal{Q}(H) = H^1_{\mathrm{sym/asym}}((\mathbb{T}^d)^N)$. By the min-max principle and compactness of the embedding $H^1((\mathbb{T}^d)^N) \hookrightarrow L^2((\mathbb{T}^d)^N)$, $H(\theta)$ has compact resolvent with discrete eigenvalues satisfying $E_n(H(\theta)) \ge (1-a')\lambda_n(T_0(\theta)) - b'(\theta)$, where the torus-Laplacian eigenvalues grow as $\lambda_n(T_0(\theta)) \asymp n^{2/(Nd)}$. Consequently $e^{-\beta H(\theta)}$ is trace-class for every $\beta > 0$, and at $\theta=0$ the bound $\langle n|T_0|n\rangle \le (1-a)^{-1}(E_n + b)$ yields $\sum_n p_n \langle n|T_0|n\rangle < \infty$. Because $\Phi \in C^\infty((\mathbb{T}^d)^N;\mathbb{R})$ is periodic and permutation-symmetric, $\nabla_j\Phi \in L^\infty$, so $U(\theta) = e^{-i\theta\Phi}$ is a unitary bijection of $\mathcal{Q}(H)$ onto itself that commutes with $V_{\mathrm{tot}}$ and shifts $\mathbf{p}_j - \theta\hat{\mathbf{e}}_x \mapsto \mathbf{p}_j - \theta(\nabla_j\Phi + \hat{\mathbf{e}}_x)$ identically in the quadratic-form sense:
+\[
+U(\theta)^\dagger H(\theta) U(\theta) = H + \theta\big(J_x - A_\Phi\big) + \frac{\theta^2}{2m}\sum_{j=1}^N |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2,
+\]
+where $A_\Phi \equiv \frac{1}{2m}\sum_j (\mathbf{p}_j\cdot\nabla_j\Phi + \nabla_j\Phi\cdot\mathbf{p}_j)$ satisfies $\langle n|A_\Phi|m\rangle = i(E_n - E_m)\langle n|\Phi|m\rangle$ for all eigenstates $|n\rangle, |m\rangle \in \mathcal{Q}(H)$ (hence $\langle A_\Phi\rangle_\beta = 0$). Applying infinite-dimensional Peierls--Bogoliubov free-energy concavity directly gives $F(\theta) \le F(0) + \theta\langle J_x\rangle_\beta + \frac{\theta^2}{2m}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ for all $\theta \in \mathbb{R}$, proving $f_s(T) \le \frac{1}{N}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ immediately. To establish the sharper $f_{\Drude}^{\Kubo}(T)$ bound in infinite dimensions, note that because $\sum_n p_n \langle n|T_0|n\rangle < \infty$, both $\chi_{JJ}^{\mathrm{neq}}(T)$ and the positive spectral sum $\|A_\Phi\|_{\BKM}^2 = \frac{1}{V}\sum_{E_n\ne E_m}\frac{p_n-p_m}{E_m-E_n}|\langle n|A_\Phi|m\rangle|^2 = \frac{1}{mV}\langle\sum_j |\nabla_j\Phi|^2\rangle_\beta < \infty$ converge absolutely. Monotone convergence over finite spectral truncations $P_{\le E}$ gives $\|\Pi_{\overline{\ran\mathcal{L}_H}}\delta J_x - A_\Phi\|_{\BKM}^2 = \chi_{JJ}^{\mathrm{neq}}(T) - 2b(\Phi) + M(\Phi,\Phi) \ge 0$, where $b(\Phi) = -\frac{1}{mV}\langle\sum_j \partial_{x_j}\Phi\rangle_\beta$; subtracting from $K_{xx}/V = N/(mV)$ and multiplying by $mV/N$ proves Eq.~\eqref{eq:continuum_bound}. For item 2, decomposing $\Phi_2 = \Pi_{\mathcal{V}_1}\Phi_2 + \widetilde{\Phi}_2$ with $\widetilde{\Phi}_2 \perp_M \mathcal{V}_1$ diagonalizes the Gram matrix over $\mathcal{V}_1 \oplus \mathbb{R}\widetilde{\Phi}_2$: the optimality of $\Phi_1^*$ gives $b(\widetilde{\Phi}_2) = b(\Phi_2) - M(\Pi_{\mathcal{V}_1}\Phi_2, \Phi_1^*) = b(\Phi_2) - M(\Phi_2, \Phi_1^*) = r(\Phi_2)$. By Cauchy--Schwarz in $\mathcal{H}_{\BKM}$, $|r(\Phi_2)|^2 \le \chi_{JJ}^{\mathrm{neq}} s(\Phi_2)$, so $s(\Phi_2)=0 \implies r(\Phi_2)=0$, and the additional stiffness reduction is $r(\Phi_2)^2 s(\Phi_2)^+ > 0 \iff r(\Phi_2) \ne 0$ (rescaling by $mV/N$ for $\Delta f_s$).
+\end{proof}
+
+\subsection{Interaction-Commuting Mott Cancellation and Strong-Coupling Doped Estimate}\label{sec:thm5}
+
+Consider the $d$-dimensional Fermi--Hubbard or Bose--Hubbard Hamiltonian on a periodic lattice with nearest-neighbor hopping $t$ and diagonal interactions $H_{\mathrm{int}}(\hat{\mathbf{n}})$:
+\[
+H(\theta) = H_{\kin}(\theta) + H_{\mathrm{int}}(\hat{\mathbf{n}}), \qquad H_{\kin,x}(\theta) = -t\sum_{i,\sigma}\big(e^{-i\theta} c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} + e^{i\theta} c_{i\sigma}^\dagger c_{i+\hat{x},\sigma}\big),
+\]
+with $K_{xx} = -H_{\kin,x}$ and $J_x = it\sum_{i,\sigma}(c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} - \text{h.c.})$ (and analogously for bosons). For pure on-site repulsion $H_{\mathrm{int}} = U\sum_i n_{i\uparrow}n_{i\downarrow}$ at half-filling ($U \gg t$), Hellmann--Feynman ($\langle H_{\kin}\rangle = t\partial_t E_0 = 2E_0$ to leading order) implies that the bare HVR diamagnetic ceiling~\cite{HazraVermaRanderia2019} retains an $O(t^2/U)$ virtual background: $V^{-1}\langle K_{xx}\rangle = \frac{8t^2}{U}\alpha_1 + O(t^4/U^3)$, where $\alpha_1 = \langle\frac{1}{4} - \mathbf{S}_i\cdot\mathbf{S}_{i+\hat{x}}\rangle$.
+
+\begin{theorem}[Interaction-Commuting Operators and Exact $O(t^2/U)$ Mott Cancellation]\label{thm:mott}
+Let $H(\theta) = H_{\kin}(\theta) + H_{\mathrm{int}}(\hat{\mathbf{n}})$ as above.
+\begin{enumerate}
+\item \textbf{Algebraic interaction commutation.} Every diagonal occupation functional $\mathcal{O}_\mu(\hat{\mathbf{n}})$ commutes identically with arbitrary on-site $U$, long-range density-density $V_{ij}$, and disorder $\mu_i$ terms in $H_{\mathrm{int}}(\hat{\mathbf{n}})$. Thus the commutator \emph{operators} $i[J_x, \mathcal{O}_\mu]$ and $[\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] = [\mathcal{O}_\mu, [H_{\kin}, \mathcal{O}_\nu]]$ are algebraically independent of $H_{\mathrm{int}}$ (while their equilibrium expectations $b_\mu(\beta), M_{\mu\nu}(\beta)$ depend on $H_{\mathrm{int}}$ through $\rho_\beta$).
+\item \textbf{Exact $O(t^2/U)$ Mott cancellation on bipartite hypercubic lattices ($L_x \ge 3$).} Define the oriented nearest-neighbor doublon-holon dipole operator (cf.\ Ref.~\cite{TamuraYokoyama2015} for variational wavefunction phase factors)
+\begin{equation}\label{eq:O1_def}
+\mathcal{O}_1 \;\equiv\; \sum_i \big(h_i d_{i+\hat{x}} - d_i h_{i+\hat{x}}\big),
+\end{equation}
+where $d_i = n_{i\uparrow}n_{i\downarrow}$, $h_i = (1-n_{i\uparrow})(1-n_{i\downarrow})$ for spin-$1/2$ fermions, or $d_i = \mathbf{1}_{n_i=n_0+1}$, $h_i = \mathbf{1}_{n_i=n_0-1}$ for bosons at integer filling $n_0$ (requiring $L_x \ge 3$ under periodic boundary conditions so $i+\hat{x} \not\equiv i-\hat{x}$ and $\mathcal{O}_1 \not\equiv 0$, or open boundary conditions for $L_x \ge 2$). For the pure on-site Hubbard or Bose--Hubbard model ($V_{ij}=0, \mu_i=0$) in a non-degenerate half-filled (or integer-filled) Mott ground state at $U \gg t$ on any $d$-dimensional bipartite hypercubic lattice,
+\begin{equation}\label{eq:mott_cancel}
+\frac{1}{V}\langle K_{xx}\rangle \;=\; b_1 \;=\; M_{11} \;=\; \frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle + O\!\left(\frac{t^4}{U^3}\right),
+\end{equation}
+so the single-operator Dual-Mazur ceiling cancels the entire spurious $O(t^2/U)$ Mott background identically:
+\begin{equation}\label{eq:mott_residual}
+D_s(0) \;\le\; \frac{1}{V}\langle K_{xx}\rangle - b_1^2 M_{11}^{+} \;=\; O\!\left(\frac{t^4}{U^3}\right),
+\end{equation}
+using the scalar Moore--Penrose convention $0^2 \cdot 0^{+} \equiv 0$ (where the $O(t^4/U^3)$ estimate holds at fixed finite volume $V$ in the non-degenerate perturbative expansion).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Item 1 follows immediately because any diagonal operator in the occupation basis commutes with $H_{\mathrm{int}}(\hat{\mathbf{n}})$. For item 2, write the strong-coupling ground state as $|\Psi_{\mathrm{GS}}\rangle = |\Psi_0\rangle - U^{-1} P_1 H_{\kin}|\Psi_0\rangle + O(t^2/U^2)$, where $P_0|\Psi_0\rangle = |\Psi_0\rangle$ has uniform filling ($d_i=h_i=0$) and $P_1$ projects onto single nearest-neighbor doublon-holon pairs of energy $U$. Writing $H_{\kin,x} = -t\sum_i(T_{i,x}^+ + T_{i,x}^-)$ with $T_{i,x}^+ = \sum_\sigma c_{i+\hat{x},\sigma}^\dagger c_{i\sigma}$ and $J_x = it\sum_i(T_{i,x}^+ - T_{i,x}^-)$, the forward hop $T_{i,x}^+$ acting on $|\Psi_0\rangle$ creates a holon at $i$ and a doublon at $i+\hat{x}$ ($h_i d_{i+\hat{x}} = 1$). Because $L_x \ge 3$, no wrap-around cancellation occurs, so $\mathcal{O}_1 P_0 = 0$, $\mathcal{O}_1 T_{i,x}^\pm|\Psi_0\rangle = \pm T_{i,x}^\pm|\Psi_0\rangle$, and for every transverse bond $\alpha \ne x$, a transverse dipole in $P_1 H_{\kin,\alpha}|\Psi_0\rangle$ has separation $\pm\hat{\mathbf{e}}_\alpha \ne \pm\hat{\mathbf{e}}_x$, whence $\mathcal{O}_1 P_1 H_{\kin,\alpha}|\Psi_0\rangle = 0$ identically. Evaluating $\langle K_{xx}\rangle$, $b_1 = V^{-1}\langle i[J_x,\mathcal{O}_1]\rangle$, and $M_{11} = V^{-1}\langle[\mathcal{O}_1,[H_{\kin},\mathcal{O}_1]]\rangle$ to $O(t^2/U)$ gives all three equal to $+\frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle$, and on a bipartite lattice $P_1^{\mathrm{nn}} H_{\kin} P_1^{\mathrm{nn}} = 0$ eliminates all $O(t^3/U^2)$ terms, proving Eqs.~\eqref{eq:mott_cancel}--\eqref{eq:mott_residual}.
+\end{proof}
+
+\begin{remark}[Non-bipartite lattices, additional interactions, and higher-order residuals]\label{rem:mott_caveats}
+(a) On non-bipartite lattices with nearest-neighbor triangles along $x$-bonds, $P_1^{\mathrm{nn}} H_{\kin} P_1^{\mathrm{nn}} \ne 0$ enters at $O(t^3/U^2)$. (b) Adding uniform nearest-neighbor repulsion $V_{\mathrm{nn}}$ or weak site-dependent disorder $\mu_i$ preserves the leading-order cancellation by $\mathcal{O}_1$ at $c_1^* = 1$ \emph{provided} the uniformly occupied Mott manifold ($d_i = h_i = 0$) remains the unique atomic ($t=0$) ground manifold (e.g., $V_{\mathrm{nn}} < U/(2z)$ on a hypercubic lattice of coordination $z$, excluding charge-ordered regimes such as $V_{\mathrm{nn}} = 0.75U$ where alternating doublon-holon states have lower atomic energy) and every $x$-bond single-pair excitation gap satisfies $U - V_{\mathrm{nn}} + \mu_{i+\hat{x}} - \mu_i \gg t$ (under those stability hypotheses, each bond's denominator enters $\langle K_{xx}\rangle$, $b_1$, and $M_{11}$ identically; site-resolved local dipoles improve only higher-order or charge-mixed regimes). (c) At $O(t^4/U^3)$, collinear two-body dipoles $\mathcal{O}_r = \sum_i(h_i d_{i+r\hat{x}} - d_i h_{i+r\hat{x}})$ alone leave an $O(t^4/U^3)$ residual because 2D bent paths $|h_{(0,0)} d_{(1,1)}\rangle$ lie outside collinear $r\hat{x}$ support and adjacent 1D two-pair states $|h_1 d_2 h_3 d_4\rangle$ experience cross-pair eigenvalue cancellations; our numerical tests therefore augment $\mathcal{O}_1$ with 2D vector dipoles and Krylov commutators.
+\end{remark}
+
+\begin{proposition}[No-Doublon Kinetic Ceiling and Admissible-Temperature 2D $T_{\BKT}$ Bound]\label{prop:uemura}
+\leavevmode
+\begin{enumerate}
+\item \textbf{Exact no-doublon kinetic ceiling.} On any $d$-dimensional periodic hypercubic lattice of volume $V$, for any state $|\Psi_0\rangle$ in the no-doublon subspace $P_0$ of the spin-$1/2$ Fermi--Hubbard model with $N_h = \delta V$ holes ($\delta \in [0,1]$),
+\begin{equation}\label{eq:nodoublon_kin}
+\frac{1}{V}\langle\Psi_0| P_0 K_{xx} P_0 |\Psi_0\rangle \;\le\; 2\delta t.
+\end{equation}
+For the full interacting Hamiltonian at any filling and $T \ge 0$, Theorem~\ref{thm:schur} yields the unconditional ceiling $D_s(T) \le D_{\Drude}^{\Kubo}(T) \le V^{-1}\langle K_{xx}\rangle_\beta - b_1(\beta)^2 M_{11}(\beta)^{+}$ (with $0^2 \cdot 0^{+} \equiv 0$, cleanly covering zero-doublon eigenstates where $b_1 = M_{11} = 0$).
+\item \textbf{Rigorous admissible-temperature 2D BKT ceiling.} Let $B^{\TD}(T)$ be any thermodynamic-limit upper bound satisfying $D_s^{\TD}(T) \le B^{\TD}(T)$ for all $T > 0$ (Theorem~\ref{thm:transverse}) and bounded above uniformly in $T$ (e.g., by $\|K_{xx}\|/V < \infty$). In an isotropic 2D superfluid or superconductor obeying the Nelson--Kosterlitz jump~\cite{NelsonKosterlitz1977,HazraVermaRanderia2019}, $T_{\BKT} = c_{\mathrm{NK}} D_s^{\TD}(T_{\BKT}^-)$ ($c_{\mathrm{NK}} = \frac{\pi}{8}$ for charge-$2e$ fermions and $c_{\mathrm{NK}} = \frac{\pi}{2}$ for charge-$1$ bosons; assuming $T_{\BKT} > 0$), two separate inequalities follow:
+\begin{align}\label{eq:bkt_sup}
+T_{\BKT} \;&\le\; c_{\mathrm{NK}} \limsup_{T'\to T_{\BKT}^-} B^{\TD}(T'), \nonumber\\
+T_{\BKT} \;&\le\; T_{\BKT}^{\max} \;\equiv\; \sup\!\left(\{0\} \cup \left\{T > 0 \;:\; T \le c_{\mathrm{NK}} \limsup_{T'\to T^-} B^{\TD}(T')\right\}\right) \;<\; \infty
+\end{align}
+(note that $c_{\mathrm{NK}} \limsup_{T'\to T_{\BKT}^-} B^{\TD}(T')$ itself need not be bounded by $T_{\BKT}^{\max}$). Whenever $B^{\TD}(T)$ is continuous and satisfies $T > c_{\mathrm{NK}} B^{\TD}(T)$ for all $T > T^*$ above a unique crossing $T^* = c_{\mathrm{NK}} B^{\TD}(T^*)$, the second inequality of Eq.~\eqref{eq:bkt_sup} reduces to $T_{\BKT} \le T^*$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For item 1, inside the no-doublon subspace $P_0$ every site is either empty ($h_i=1$) or singly occupied ($\sum_\sigma n_{i\sigma} = 1 - h_i$). Writing $A_{i\sigma} \equiv P_0 c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} P_0$, a hop within $P_0$ moves a spin-$\sigma$ electron from $i$ into a hole at $i+\hat{x}$, so $A_{i\sigma} = P_0 (h_i n_{i+\hat{x},\sigma}) A_{i\sigma} (n_{i\sigma} h_{i+\hat{x}}) P_0$ with $\|A_{i\sigma}\| \le 1$. By Cauchy--Schwarz and AM--GM,
+\[
+\langle\Psi_0|A_{i\sigma} + A_{i\sigma}^\dagger|\Psi_0\rangle \;\le\; 2\sqrt{\langle h_i n_{i+\hat{x},\sigma}\rangle \langle h_{i+\hat{x}} n_{i\sigma}\rangle} \;\le\; \langle h_i n_{i+\hat{x},\sigma}\rangle + \langle h_{i+\hat{x}} n_{i\sigma}\rangle.
+\]
+Summing over $\sigma\in\{\uparrow,\downarrow\}$ uses $\sum_\sigma n_{j\sigma} = 1 - h_j \le 1$ inside $P_0$, yielding $\sum_\sigma \langle A_{i\sigma} + A_{i\sigma}^\dagger\rangle \le \langle h_i\rangle + \langle h_{i+\hat{x}}\rangle$. Summing over all $V$ sites and multiplying by $t/V$ proves Eq.~\eqref{eq:nodoublon_kin} (saturated by a single free hole at $k_x=0$). For item 2, $T_{\BKT} = c_{\mathrm{NK}} D_s^{\TD}(T_{\BKT}^-) \le c_{\mathrm{NK}}\limsup_{T'\to T_{\BKT}^-} B^{\TD}(T')$ establishes the first inequality and places $T_{\BKT}$ inside the admissible set of Eq.~\eqref{eq:bkt_sup}, whose supremum $T_{\BKT}^{\max}$ is finite because $B^{\TD}(T)$ is bounded uniformly in $T$.
+\end{proof}
+
+\begin{remark}[Strong-coupling doped and finite-$T$ physical scaling]\label{rem:doped_thermal_scaling}
+At finite doping $\delta > 0$ and large $U \gg t$, the projected kinetic operator $P_0 H_{\kin} P_0 \ne 0$ generates nontrivial $O(t)$ dynamics already inside $P_0$, so odd-order virtual mixing prevents a direct transfer of the half-filled Theorem~\ref{thm:mott} remainder proof to a uniform-in-volume $O(\delta t^2/U)$ bound without a dedicated doped Schrieffer--Wolff analysis. Heuristically, because $\mathcal{O}_1$ still cancels virtual doublon-holon creation on singly occupied bonds not adjacent to holes while Eq.~\eqref{eq:nodoublon_kin} bounds coherent no-doublon motion by $2\delta t$, the exact ceiling $V^{-1}\langle K_{xx}\rangle - b_1^2 M_{11}^+$ tracks Uemura linear-in-$\delta$ scaling~\cite{Uemura1989} numerically (Section~\ref{sec:num_fh}). Likewise, at finite temperature $T > 0$, thermally activated doublons contribute weight governed by the actual many-body charge-excitation gap $\Delta_{\mathrm{charge}} = E_{\text{1-doublon}}^{\min} - E_0$ (which generally differs from bare $U$ due to kinetic bandwidth shifts---typically smaller than $U$ in extended lattices, though individual finite clusters such as the 2-site Hubbard dimer can have an antisymmetric doublon excitation at $(U+\sqrt{U^2+16t^2})/2 > U$), scaling as $O(e^{-\beta\Delta_{\mathrm{charge}}})$ rather than $O(e^{-\beta U})$.
+\end{remark}
+
+\subsection{Universal Krylov--Hankel Optical-Moment Hierarchy}\label{sec:thm6}
+
+While diagonal occupation operators annihilate interband Mott spectral weight, stripping intraband scattering in doped finite-temperature metals and non-integrable spin chains requires non-diagonal test operators. Odd nested commutators of the current operator---analogous to the adiabatic gauge potential expansion of Sels, Polkovnikov, and Claeys et al.~\cite{SelsPolkovnikov2017,Claeys2019} and generalizing moment-based static susceptibility bounds~\cite{DalfovoStringari1992}---yield a completely model-independent BKM-weighted hierarchy.
+
+\begin{theorem}[Krylov--Hankel Optical-Moment Bound and Limiting-Measure Convergence]\label{thm:krylov}
+For any finite-volume lattice Hamiltonian $H$ with finite-dimensional Hilbert space and any integer $K \ge 1$, define the Hermitian Krylov commutators $\mathcal{O}_k \equiv i\,\ad_H^{2k-1}(J_x)$ ($k=1,\dots,K$). Then:
+\begin{equation}\label{eq:krylov_moments}
+b_k(\beta) = -\mu_{2k}(T), \qquad M_{kl}(\beta) = +\mu_{2k+2l}(T),
+\end{equation}
+where $\mu_{2k}(T) \equiv \frac{2}{\pi}\int_{0^+}^\infty \omega^{2k}\RePart\sigma_{xx}^{\reg}(\omega,T)\,d\omega = \frac{1}{V}\langle [J_x, \ad_H^{2k-1}(J_x)]\rangle_\beta \ge 0$ is the $2k$-th even optical-conductivity frequency moment, and $\mathbf{H}_K(T) = (\mu_{2k+2l}(T))_{k,l=1}^K \succeq 0$ is the Hankel moment matrix. Consequently,
+\begin{equation}\label{eq:krylov_bound}
+D_s(T) \;\le\; D_{\Drude}^{\Kubo}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \boldsymbol{\mu}_K(T)^T \mathbf{H}_K(T)^{+} \boldsymbol{\mu}_K(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mu_2(T)^2 \mu_4(T)^{+},
+\end{equation}
+using the scalar Moore--Penrose convention $0^2 \cdot 0^{+} \equiv 0$ (which covers conserved currents $[H, J_x]=0$ where $\mu_{2k}=0$).
+\begin{enumerate}
+\item \textbf{Finite-volume saturation:} At fixed finite volume $V$, the sequence is monotonically non-increasing in $K$ and reaches exact $D_{\Drude}^{\Kubo}(T)$ in finitely many steps (at most the number of distinct nonzero transition frequencies).
+\item \textbf{Limiting-measure Carleman convergence:} Suppose a thermodynamic-limit symmetric regular optical measure $d\rho(\omega) = \frac{1}{\pi}\RePart\sigma_{xx}^{\reg,\TD}(|\omega|, T)\,d\omega$ exists with finite total mass (zeroth moment) $\mu_0^{\TD}(T) \equiv \int_{\mathbb{R}} d\rho(\omega) = \chi_{JJ}^{\mathrm{neq},\TD}(T) \le V^{-1}\langle K_{xx}\rangle_\beta^{\TD}$ and finite limiting even moments $\mu_{2k}^{\TD}(T) = \int_{\mathbb{R}}\omega^{2k}\,d\rho(\omega)$ that are \emph{assumed} to satisfy the factorial growth condition $\mu_{2k}^{\TD}(T) \le C(2k)!\,\omega_0^{2k}$ (motivated by universal operator growth for local lattice operators~\cite{Parker2019,AvdoshkinDymarsky2020}, though taken here as an explicit hypothesis for extensive current moments). Then the Hankel hierarchy evaluated directly on the limiting moments $\{\mu_{2k}^{\TD}(T)\}$ satisfies Carleman's condition $\sum_{k=1}^\infty (\mu_{2k}^{\TD})^{-1/(2k)} = \infty$ and converges monotonically as $K \to \infty$ to $V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - \mu_0^{\TD}(T) \equiv D_{\Drude}^{\Kubo,\TD}(T)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $(\ad_H^{2k-1}(J_x))^\dagger = (-1)^{2k-1}\ad_H^{2k-1}(J_x) = -\ad_H^{2k-1}(J_x)$, each $\mathcal{O}_k$ is Hermitian with eigenbasis elements $(\mathcal{O}_k)_{nm} = -i E_{mn}^{2k-1}(J_x)_{nm}$. Thus $(i[H,\mathcal{O}_k])_{mn} = -E_{mn}^{2k}(J_x)_{mn}$, and Lemma~\ref{lem:static_collapse} yields $b_k = -\frac{1}{V}\sum_{n,m}(p_n-p_m)E_{mn}^{2k-1}|(J_x)_{nm}|^2 = -\mu_{2k}(T)$ and $M_{kl} = +\frac{1}{V}\sum_{n,m}(p_n-p_m)E_{mn}^{2k+2l-1}|(J_x)_{nm}|^2 = +\mu_{2k+2l}(T)$. Theorem~\ref{thm:schur} immediately gives Eq.~\eqref{eq:krylov_bound}. For item 1, at finite $V$ the measure $d\rho_V$ is supported on finitely many nonzero transition frequencies $\{\pm\omega_r\}_{r=1}^R$, so choosing the polynomial $q(\omega^2) = \prod_{r=1}^R (1 - \omega^2/\omega_r^2)$ normalized with $q(0)=1$ makes the remainder $\int |q(\omega^2)|^2 d\rho_V(\omega) = 0$. For item 2, by symmetry $d\rho(-\omega) = d\rho(\omega)$, odd powers of $\omega$ are orthogonal to even powers in $L^2(\mathbb{R}, d\rho)$, so
+\begin{align*}
+\mu_0^{\TD} - (\boldsymbol{\mu}_K^{\TD})^T (\mathbf{H}_K^{\TD})^+ \boldsymbol{\mu}_K^{\TD}
+&\;=\; \inf_{\deg q \le K,\, q(0)=1} \int_{\mathbb{R}} |q(\omega^2)|^2\,d\rho(\omega) \\
+&\;=\; \inf_{\deg p \le 2K,\, p(0)=1} \int_{\mathbb{R}} |p(\omega)|^2\,d\rho(\omega) \;\equiv\; \lambda_{2K}(0; d\rho),
+\end{align*}
+the reciprocal Christoffel function of $d\rho$ at $\omega = 0$. Every positive representing measure $d\sigma$ sharing the moments $\{\mu_r^{\TD}\}$ obeys $d\sigma(\{0\}) \le \lambda_{2K}(0; d\rho)$ for all $K$, and by the classical Riesz--Nevanlinna maximum-mass theorem for the Hamburger moment problem (see Ref.~\cite{BSimonMoment1998}), the monotonic limit $c \equiv \lim_{K\to\infty}\lambda_{2K}(0; d\rho)$ equals the maximum point mass at $0$ attained by a representing measure $d\sigma_*$ sharing all moments of $d\rho$. Because $\mu_{2k}^{\TD} \le C(2k)!\,\omega_0^{2k}$ satisfies Carleman's condition $\sum_{k=1}^\infty (\mu_{2k}^{\TD})^{-1/(2k)} = \infty$, $d\rho$ is Hamburger-determinate (the unique representing measure), forcing $d\sigma_* = d\rho$ and hence $c = d\rho(\{0\}) = 0$. Subtracting from $V^{-1}\langle K_{xx}\rangle_\beta^{\TD}$ yields monotonic convergence to $V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - \mu_0^{\TD}(T)$. (Note that evaluating the hierarchy on the limiting moments $\{\mu_{2k}^{\TD}\}$ avoids commuting $V\to\infty$ through singular finite-volume Hankel pseudoinverses.)
+\end{proof}
+
+\subsection{Non-Perturbative Multiband and Topological Flat-Band Stiffness Bound}\label{sec:thm7}
+
+For multi-orbital and topological flat-band lattice Hamiltonians $H(\theta) = H_0(\theta) + H_{\mathrm{int}}$ in a fixed intra-unit-cell orbital embedding $\boldsymbol{\tau}_\alpha$, with $H_0(\theta) = \sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger h(\mathbf{k}-\theta\hat{\mathbf{e}}_x) c_{\mathbf{k}}$ admitting a smooth complete spectral decomposition $h(\mathbf{k}) = \sum_n \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$ across the Brillouin zone (i.e., smooth isolated non-crossing bands or globally degenerate scalar band manifolds $h(\mathbf{k}) P_n(\mathbf{k}) = \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$, which exist smoothly across the Brillouin zone even for nonzero Chern number $C \ne 0$ where no smooth Bloch wavefunction gauge exists), define the smooth, Hermitian, Bloch-eigenvector gauge-invariant interband Berry-connection generator
+\begin{equation}\label{eq:O_inter}
+\mathcal{O}_{\inter} \;\equiv\; +i\sum_{\mathbf{k},n} c_{\mathbf{k}}^\dagger P_n(\mathbf{k})\big(\partial_{k_x} P_n(\mathbf{k})\big) c_{\mathbf{k}}.
+\end{equation}
+
+\begin{theorem}[Non-Perturbative Multiband and Chern-Band Stiffness Ceiling]\label{thm:multiband}
+Fix an intra-unit-cell orbital embedding $\boldsymbol{\tau}_\alpha$ and smooth complete spectral projectors $\{P_n(\mathbf{k})\}$ with $h(\mathbf{k}) P_n(\mathbf{k}) = \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$. Applying Theorem~\ref{thm:schur} to $\{\mathcal{O}_{\inter}\}$ (optionally augmented by orbital-number operators $\{N_\alpha\}$ or additional local operators) yields a fully non-perturbative, Bloch-eigenvector gauge-invariant, finite-temperature upper bound on $D_s(T)$ and $D_{\Drude}^{\Kubo}(T)$ holding at arbitrary interaction strength $U/\Delta_{\mathrm{gap}}$ and temperature $T \ge 0$, including in nonzero-Chern topological bands. Moreover, in the non-interacting limit ($H_{\mathrm{int}} = 0$), evaluating Theorem~\ref{thm:schur} at $c_{\inter} = +1$ cancels $100\%$ of the interband diamagnetic contribution to $K_{xx}^{(0)}$ identically at every $T \ge 0$, leaving purely the intraband band-dispersion curvature
+\begin{equation}\label{eq:intraband_exact}
+\frac{1}{V}\left\langle K_{xx}^{(0)} - 2i[J_x^{(0)}, \mathcal{O}_{\inter}] + [\mathcal{O}_{\inter}, [H_0, \mathcal{O}_{\inter}]]\right\rangle_\beta \;=\; \frac{1}{V}\sum_{\mathbf{k},n} \big(\partial_{k_x}^2 \varepsilon_n(\mathbf{k})\big)\,\langle c_{\mathbf{k}n}^\dagger c_{\mathbf{k}n}\rangle_\beta,
+\end{equation}
+which vanishes identically for strictly flat bands ($\partial_{k_x}^2 \varepsilon_n \equiv 0$).
+\end{theorem}
+
+\begin{proof}
+Since $P_n(\mathbf{k})^2 = P_n(\mathbf{k})$ implies $P_n(\partial_{k_x} P_n) P_n = 0$ and $(P_n \partial_{k_x} P_n)^\dagger = (\partial_{k_x} P_n) P_n = -P_n(\partial_{k_x} P_n) + \partial_{k_x} P_n$, summing over $n$ ($\sum_n \partial_{k_x} P_n = 0$) gives $\mathcal{O}_{\inter}^\dagger = \mathcal{O}_{\inter}$. Because $\mathcal{O}_{\inter}$ depends solely on the spectral projectors $P_n(\mathbf{k})$ rather than Bloch wavefunctions, it is strictly invariant under all local Bloch-eigenvector gauge transformations and smooth across the Brillouin zone for any Chern number $C \ne 0$. Hence Theorem~\ref{thm:schur} applies unconditionally for arbitrary $H_{\mathrm{int}}$ and $T \ge 0$. For $H_{\mathrm{int}}=0$, writing $h(\mathbf{k}) = \sum_n \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$ and differentiating gives $J_x^{(0)} = -\sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger (\partial_{k_x} h) c_{\mathbf{k}}$ and $K_{xx}^{(0)} = \sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger (\partial_{k_x}^2 h) c_{\mathbf{k}}$. Using $P_n(\partial_{k_x} P_n) P_n = 0$, direct commutator evaluation on every band pair $(n,m)$ gives $i[H_0, \mathcal{O}_{\inter}] = +(J_x^{(0)})_{\inter} = -\sum_{\mathbf{k}, n\ne m} c_{\mathbf{k}}^\dagger P_n (\partial_{k_x} h) P_m c_{\mathbf{k}}$. Differentiating $h = \sum_n \varepsilon_n P_n$ twice and expanding $K_{xx}^{(0)} - 2i[J_x^{(0)}, \mathcal{O}_{\inter}] + [\mathcal{O}_{\inter}, [H_0, \mathcal{O}_{\inter}]]$ yields the exact one-body operator identity $\sum_{\mathbf{k},n} (\partial_{k_x}^2 \varepsilon_n(\mathbf{k})) c_{\mathbf{k}}^\dagger P_n(\mathbf{k}) c_{\mathbf{k}}$ plus a strictly interband term $-i[H_0, \partial_{k_x}\mathcal{O}_{\inter}]$ whose expectation value in any thermal state of $H_0$ vanishes identically ($\langle i[H_0, \cdot]\rangle_{\beta,0} = 0$), proving Eq.~\eqref{eq:intraband_exact}.
+\end{proof}
+
+\begin{remark}[Band crossings, orbital-embedding covariance, and isolated-band comparison with Mao--Chowdhury]\label{rem:multiband_caveats}
+Three subtle points frame Theorem~\ref{thm:multiband}:
+(a) \emph{Composite manifolds with internal band crossings:} If distinct dispersing bands cross inside an isolated composite manifold (so $h(\mathbf{k})$ is not scalar on the total manifold projector $P_{\mathrm{act}}(\mathbf{k})$), substituting the smooth composite projectors $\{P_{\mathrm{act}}, 1-P_{\mathrm{act}}\}$ into Eq.~\eqref{eq:O_inter} still yields a valid non-perturbative Theorem~\ref{thm:schur} ceiling that cancels \emph{inter-manifold} transitions between active and remote sectors, while retaining internal intramanifold optical weight (Eq.~\eqref{eq:intraband_exact} applies strictly to smooth projectors satisfying $hP_n = \varepsilon_n P_n$).
+(b) \emph{Orbital-embedding transformations:} Shifting intra-unit-cell orbital positions by a diagonal matrix $X$ via $W(k_x) = e^{-i k_x X}$ (preserving the physical twisted Hamiltonian $H(\theta)$ up to unitary equivalence when accompanied by the corresponding unitary transformation of $H_{\mathrm{int}}$) transforms the projectors as $\widetilde{P}_n = W^\dagger P_n W$, which shifts the Berry generator as $\widetilde{\mathcal{O}}_{\inter} = W^\dagger (\mathcal{O}_{\inter} + X - \sum_n P_n X P_n) W$. While adding $\{N_\alpha\}$ spans $X$, the band-diagonal shift $S_X(\mathbf{k}) \equiv \sum_n P_n(\mathbf{k}) X P_n(\mathbf{k})$ need not lie in $\operatorname{span}\{N_\alpha\}$ or commute with $H_{\mathrm{int}}$; therefore, optimizing over orbital embeddings in an interacting model requires either minimizing the valid fixed-embedding bound over $\boldsymbol{\tau}_\alpha$ explicitly or enlarging the trial space by the projected operators $\{S_{X_\alpha}\}$.
+(c) \emph{Interacting isolated-band limit:} When an active band manifold (with many-body projector $\mathcal{P}_{\mathrm{act}}$ and bandwidth $W_{\mathrm{band}}$) is separated from remote bands by $\Delta_{\mathrm{gap}} \gg U, T, W_{\mathrm{band}}$ and $H_{\mathrm{int}}$ is a strictly microscopic density-density interaction whose Peierls gauge coupling commutes with local orbital positions, setting $c_{\inter}=+1$ cancels the $O(\Delta_{\mathrm{gap}})$ interband diamagnetic weight and leaves the interacting double commutator $V^{-1}\langle[\mathcal{O}_{\inter},[H_{\mathrm{int}},\mathcal{O}_{\inter}]]\rangle_\beta$ together with the off-diagonal residual $-V^{-1}\langle i[H_0, \partial_{k_x}\mathcal{O}_{\inter}]\rangle_\beta$. Matching this residual to the full normalized Kato-projected diamagnetic formula of Mao and Chowdhury~\cite{MaoChowdhury2023,MaoChowdhury2024} requires an explicit Schrieffer--Wolff / Kato resolvent expansion around the (potentially degenerate) active many-body manifold under those microscopic interaction and gap hypotheses, which we leave outside Theorem~\ref{thm:multiband}.
+\end{remark}
+
+\section{Large-Scale Numerical Verification Across Correlated Lattice and Continuum Models}\label{sec:numerics}
+
+To test tightness, scaling, and the validity of the bounds across strongly correlated quantum matter, we evaluate Theorems~\ref{thm:schur}--\ref{thm:krylov} in double-precision (\texttt{complex128}/\texttt{float64}) arithmetic across 252 distinct parameter sets (253 numerical calculations in total, as one continuum cutoff-convergence check repeats the $K_{\max}=18$ case) spanning four model families. Throughout all tables below, printed upper bounds ($\ge$) are rounded safely upward and lower bounds ($\le$) safely downward from the full double-precision numerical values to preserve the inequalities at the displayed precision (we distinguish floating-point consistency and residual checks from rigorous interval-arithmetic certification).
+
+\paragraph{Model Conventions, Truncations, and Trial-Operator Specifications.}
+All lattice Hubbard models use hopping $t=1$; periodic 1D XXZ chains use $H = \sum_i [\frac{1}{2}(S_i^+ S_{i+1}^- + S_i^- S_{i+1}^+) + \Delta S_i^z S_{i+1}^z] + J_2\sum_i (\frac{1}{2}(S_i^+ S_{i+2}^- + S_i^- S_{i+2}^+) + \Delta S_i^z S_{i+2}^z)$ with conserved energy current $Q_E$ at $J_2=0$; continuum 1D bosons use units $m = \hbar = 1$ at unit mean density $\bar{\rho} = N/L = 1$ on a periodic ring of length $L = 2$ for $N = 2$ and $L = 3$ for $N = 3$ with $V_{\ext}(x) = V_0\cos(2\pi x)$ and contact coupling $g\sum_{j<k}\delta(x_j - x_k)$ in truncated plane-wave bases ($|k|\le K_{\max}$, with explicit $K_{\max}=12,18,24,30$ convergence checks below). All Bose--Hubbard simulations use explicit local occupancy cutoffs ($n_{\max}=3$ on standard $3\times 3$ and $2\times 4$ lattices; $n_{\max}=2$ on $2\times 4$ extended Bose--Hubbard). Trial spaces are:
+\begin{itemize}
+\item \textbf{2D Fermi--Hubbard:} $B_{R=1}$ uses $\mathcal{O}_1$ of Eq.~\eqref{eq:O1_def}; $B_{R=2}$ uses six total interaction-commuting diagonal operators (comprising $\mathcal{O}_1$ plus five range-2 collinear and bent $(1,1)$ dipoles); $B_{\mathrm{all}}$ augments the diagonal family with low-order Krylov commutators $\mathcal{O}_k = i\ad_H^{2k-1}(J_x)$ ($K=1,2$).
+\item \textbf{1D XXZ \& $J_1$--$J_2$:} $B_{K=1}$ uses $\mathcal{O}_1 = i[H,J_s]$ (giving $\mu_2^2\mu_4^+$); $B_{\mathrm{all}}$ combines Krylov orders $K=1,\dots,5$ with five local diagonal and 3-site kinetic operators. Degenerate $T=0$ ground states ($d_0 > 1$) are evaluated in the canonical equal-weight Gibbs-limit projector $\rho_0 = P_0/d_0$.
+\item \textbf{2D Extended Bose--Hubbard:} $B_{\mathrm{Leg}1}$ optimizes over all $N_s=8$ one-body site densities $\{n_i\}$; $B_{\mathrm{quad}}$ adds strictly quadratic density products $\{n_i n_j\}$ on nearest-neighbor and diagonal $(1,1)$ pairs; $B_{\text{2-site}}$ further adds local occupation dipoles (including a site-centered $x$-reflection-even 3-site correlator leaves all reported $B_{\text{2-site}}$ values unchanged to numerical precision); $B_{\mathrm{all}}$ adds Krylov $K=1,2$.
+\item \textbf{1D Continuum Bosons:} Normal-ordered projected symmetric periodic Fourier pair-backflow phases $P(\sum_{j\ne k} e^{iq x_j + i r x_k})P$ expanded in low-harmonic periodic basis functions of $(x_j, x_k)$, with all commutators $i[J_x, \mathcal{O}_\mu]$ and $[\mathcal{O}_\mu, [H, \mathcal{O}_\nu]]$ evaluated directly on the finite-dimensional truncated Hamiltonian $H_{\mathrm{trunc}}$ (so Theorem~\ref{thm:schur} holds literally for the truncated model).
+\end{itemize}
+
+\subsection{2D Fermi--Hubbard Model: Mott Collapse, Doped Uemura Scaling, and Instantaneous BKT-Scaled Ceilings}\label{sec:num_fh}
+
+On $3\times 4$ periodic and antiperiodic (APBC, $\phi_x = \pi/L_x$, eliminating finite-size paramagnetic shell effects) 2D tori with Hilbert-space dimensions up to $853{,}776$ at half-filling ($N_\uparrow = N_\downarrow = 6$) and $627{,}264$ when doped ($N_\uparrow = N_\downarrow = 5$), we compute exact ground states via restarted Kronecker-product Lanczos and exact finite-volume flux curvature $D_s(0)$ via conjugate-gradient linear response (all 25 $3\times 4$ runs converged to Lanczos residual $\le 5.13 \times 10^{-10}$ and conjugate-gradient stopping residual $\le 2.04 \times 10^{-10}$). Note that a periodic $3\times 4$ torus has an odd transverse cycle ($L_y=3$) and is therefore not globally bipartite, so it tests our general Theorem~\ref{thm:schur} bound while remaining free of $x$-bond length-3 loops ($L_x=4$ even).
+
+\begin{table}[htbp]
+\centering
+\caption{Exact finite-volume flux curvature $D_s(0)$ and static Dual-Mazur upper bounds on the half-filled $3\times 4$ 2D Fermi--Hubbard torus (APBC, $\dim = 853{,}776$, $t=1$). Printed upper bounds are rounded strictly upward; zero violations across all points.}
+\label{tab:fh_3x4}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+$U/t$ & $D_s(0)$ & $B_{R=1}$ ($\ge D_s$) & $B_{R=2}$ ($\ge D_s$) & $B_{\mathrm{all}}$ ($\ge D_s$) & $K_{\HVR}$ ($\ge D_s$) & $K_{\HVR}/B_{\mathrm{all}}$ \\
+\midrule
+$2.0$  & $0.426213$ & $0.467045$ & $0.464357$ & $0.441555$ & $0.470379$ & $1.07\times$ \\
+$4.0$  & $0.040350$ & $0.609715$ & $0.607278$ & $0.411429$ & $0.830368$ & $2.02\times$ \\
+$8.0$  & $0.125650$ & $0.267610$ & $0.264644$ & $0.176532$ & $0.593128$ & $3.36\times$ \\
+$12.0$ & $0.067584$ & $0.118212$ & $0.116327$ & $0.078774$ & $0.430340$ & $5.46\times$ \\
+$16.0$ & $0.036137$ & $0.058709$ & $0.057655$ & $0.039449$ & $0.331800$ & $8.41\times$ \\
+$24.0$ & $0.012820$ & $0.019698$ & $0.019325$ & $0.013340$ & $0.225127$ & $16.88\times$ \\
+$32.0$ & $0.005772$ & $0.008693$ & $0.008527$ & $0.005905$ & $0.169783$ & $28.76\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As shown in Table~\ref{tab:fh_3x4} and Fig.~\ref{fig:fh}, $B_{R=1}$ immediately eliminates the $O(t^2/U)$ HVR virtual background and decays as $O(t^4/U^3)$, while $B_{\mathrm{all}}$ tightens HVR by $28.76\times$ at $U/t=32$ and reaches an exact-to-bound ratio $D_s(0)/B_{\mathrm{all}} = 97.77\%$ on the $853{,}776$-dimensional torus. On PBC half-filled shells where finite-size flux curvature is paramagnetic ($D_s < 0$ at $U/t=12, 24$), the bound rigorously certifies $D_s \le B_{\mathrm{all}} < 0$. Across doped sectors ($N=(5,5), (4,4), (3,3)$ at $U/t=12, 24$), $B_{\mathrm{all}}$ retains the coherent doped-carrier stiffness ($B_{\mathrm{all}} \le 0.227324$ vs.\ $K_{\HVR} \le 0.278095$ at $N=(5,5), U=24$; $0.414170$ vs.\ $0.429972$ at $N=(4,4), U=24$), consistent with Proposition~\ref{prop:uemura} and Uemura scaling~\cite{Uemura1989}.
+
+In exact full-spectrum finite-temperature diagonalization on the $2\times 4$ APBC lattice ($\dim = 4{,}900$ half-filled, $3{,}136$ doped/attractive) across $\beta \in \{0.5, 1.0, 2.0, 4.0\}$ ($T/t \in \{0.25, 0.5, 1.0, 2.0\}$), we evaluate both the stiffness-bound tightening factor $K_{\HVR}(T)/B_{\mathrm{all}}(T)$ and the instantaneous charge-$2e$ Nelson--Kosterlitz-scaled stiffness $\frac{\pi}{8} B_{\mathrm{all}}(T)$ (noting that a finite $2\times 4$ cluster has no thermodynamic BKT transition and that a rigorous thermodynamic $T_{\BKT}$ ceiling is given by the admissible-temperature supremum $T_{\BKT}^{\max}$ of Eq.~\eqref{eq:bkt_sup} in Proposition~\ref{prop:uemura}). At half-filling ($U/t=24$), $K_{\HVR}(T)/B_{\mathrm{all}}(T)$ reaches $100.39\times$ at $\beta=0.5$ ($\frac{\pi}{8}B_{\mathrm{all}} \le 0.00040\,t$ vs.\ $\frac{\pi}{8}K_{\HVR} \le 0.03925\,t$) and remains $44.03\times$ at $\beta=4.0$ ($\frac{\pi}{8}B_{\mathrm{all}} \le 0.00127\,t$ vs.\ $0.05569\,t$). In the attractive BCS--BEC crossover ($U/t=-12$, $N=(3,3)$), $B_{\mathrm{all}}(T)$ tightens bare kinetic bounds by $4.74\times$ at $\beta=0.5$ ($\frac{\pi}{8}B_{\mathrm{all}} \le 0.01627\,t$ vs.\ $0.07709\,t$) and $1.39\times$ at $\beta=4.0$ ($0.08710\,t$ vs.\ $0.12143\,t$, Fig.~\ref{fig:fh}c).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_fermi_hubbard_mott_bkt.pdf}
+\caption{2D Fermi--Hubbard Mott collapse ($3\times 4$, $\dim = 853{,}776$), exact finite-$T$ $2\times 4$ Mott suppression (up to $100.39\times$ at $\beta=0.5$), and finite-cluster instantaneous $\frac{\pi}{8} B_{\mathrm{all}}(T)$ curves vs.\ reference line $T = \frac{\pi}{8}D$ across attractive $U/t=-8,-12$ with zero violations.}
+\label{fig:fh}
+\end{figure}
+
+\subsection{Two-Sided Finite-Temperature Drude Brackets: 1D XXZ, Non-Integrable $J_1$--$J_2$, and Large-$U$ Hubbard}\label{sec:num_drude}
+
+To demonstrate Theorem~\ref{thm:duality} in practice, we compute both the Mazur lower bound (from the exact conserved energy current $Q_E$, verified to $\| [H, Q_E] \| = 0.0$) and our Dual-Mazur upper bound (combining local diagonal operators and Krylov commutators $\mathcal{O}_1,\dots,\mathcal{O}_5$ from Theorem~\ref{thm:krylov}) on 1D spin-$1/2$ XXZ chains ($L=12, 14$, finite magnetization $S^z = -2$, $\dim = 495$ and $2{,}002$) across $\Delta \in [0.5, 6.0]$ and $\beta \in [0.2, 2.0]$. Because $D_s(T) > 0$ on every point in Table~\ref{tab:xxz_brackets}, Eq.~\eqref{eq:two_sided_bracket} holds cleanly as a literal two-sided static bracket.
+
+\begin{table}[htbp]
+\centering
+\caption{Two-sided static finite-temperature Drude brackets $\text{Mazur} \le D_{\Drude}^{\Kubo}(T) \le B_{\mathrm{all}}(T) \le K(T)$ on the integrable 1D spin-$1/2$ XXZ chain ($S^z=-2$, exact $\|[H,Q_E]\|=0.0$). Mazur lower bounds are rounded safely downward and upper bounds safely upward. Relative half-width is defined as $(B_{\mathrm{all}} - \text{Mazur})/(2 D_{\Drude}^{\Kubo})$ (the exact-value-free midpoint half-width $(B_{\mathrm{all}}-\text{Mazur})/(B_{\mathrm{all}}+\text{Mazur})$ agrees within $0.03$ percentage points on all tight brackets $\Delta \ge 4$---e.g., $1.77\%$ vs.\ $1.79\%$ at $L=14,\Delta=4,\beta=1.5$---and is $41.5\%$ at the loose $\Delta=0.5$ row).}
+\label{tab:xxz_brackets}
+\begin{tabular}{@{}rrrcccccc@{}}
+\toprule
+$L$ & $\Delta$ & $\beta$ & Mazur ($\le$) & Exact $D_{\Drude}^{\Kubo}$ & $B_{K=1}$ ($\ge$) & $B_{\mathrm{all}}$ ($\ge$) & Bare $K$ ($\ge$) & Half-width \\
+\midrule
+$12$ & $0.5$ & $1.5$ & $0.06109$ & $0.13727$ & $0.16014$ & $0.14775$ & $0.16589$ & $\pm 31.56\%$ \\
+$12$ & $1.5$ & $1.5$ & $0.10882$ & $0.13040$ & $0.14915$ & $0.13395$ & $0.16911$ & $\pm 9.63\%$ \\
+$12$ & $4.0$ & $1.5$ & $0.12804$ & $0.13167$ & $0.13435$ & $0.13195$ & $0.15307$ & $\pm 1.48\%$ \\
+$12$ & $6.0$ & $1.5$ & $0.12810$ & $0.12973$ & $0.13066$ & $0.12984$ & $0.14500$ & $\pm 0.67\%$ \\
+$12$ & $6.0$ & $2.0$ & $0.15746$ & $0.15931$ & $0.16005$ & $0.15941$ & $0.17128$ & $\pm 0.61\%$ \\
+$14$ & $1.5$ & $1.5$ & $0.09742$ & $0.12247$ & $0.15107$ & $0.12919$ & $0.17555$ & $\pm 12.96\%$ \\
+$14$ & $4.0$ & $1.5$ & $0.12149$ & $0.12550$ & $0.12960$ & $0.12594$ & $0.15443$ & $\pm 1.77\%$ \\
+$14$ & $6.0$ & $1.5$ & $0.12144$ & $0.12319$ & $0.12456$ & $0.12331$ & $0.14370$ & $\pm 0.76\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $L=12, \Delta=6.0, \beta=2.0$, static equal-time correlators alone pin the exact finite-temperature Drude weight to $\pm 0.61\%$, with the Dual-Mazur ceiling sitting within $0.0585\%$ of exact $D_{\Drude}^{\Kubo}(T)$ (and $\pm 0.76\%$ on $L=14$ at $\beta=1.5$). In the zero-magnetization sector ($S^z=0$, $L=12$), where $Q_E$ has zero overlap with $J_s$, the Dual-Mazur ceiling collapses $171.56\times$ below bare $K$ at $\Delta=6.0, \beta=1.5$ ($0.000481$ vs.\ $0.082421$). In the non-integrable frustrated $J_1$--$J_2$ chain ($J_2=0.5$, where the ground state at $T=0$ is doubly degenerate, $d_0=2$, and is evaluated in the canonical equal-weight Gibbs-limit projector $\rho_0 = P_0/2$), $B_{\mathrm{all}}$ tightens bare $K$ by $56.22\times$ at $\Delta=1.5$ ($L=12$), $46.29\times$ at $\Delta=2.5$ ($0.005417$ vs.\ $0.250734$), and $45.56\times$ on $L=14$ ($\Delta=2.5$: $0.005493$ vs.\ $0.250184$). Benchmarking against the 1D large-$U$ Hubbard ring ($L=8$, $U/t = 4 \to 200$, connecting to Ref.~\cite{LiuBernevig2026}), at half-filling $U/t=200$ the Dual-Mazur ceiling beats HVR by $6.26\times 10^6\times$ at $T=0$ ($4.51\times 10^{-9}$ vs.\ $0.02825$) and $8.18\times 10^6\times$ at $\beta=0.5$ ($1.41\times 10^{-9}$ vs.\ $0.01151$), while on the doped chain ($N=(3,3)$, $U/t=200, \beta=0.5$) it tracks the exact finite-$T$ Drude weight to $99.9984\%$ ($0.196659 \le 0.196662$; Fig.~\ref{fig:drude}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_drude_brackets_xxz_hubbard.pdf}
+\caption{Two-sided static finite-temperature Drude brackets on 1D XXZ chains ($L=12, 14$, $S^z=-2$), relative bracket half-widths, and 1D large-$U$ Hubbard ($L=8$, $U/t \le 200$) half-filled vs.\ doped ceilings.}
+\label{fig:drude}
+\end{figure}
+
+\subsection{2D Bose--Hubbard, Extended-BH Supersolids, and Continuum Two-Body Pair-Backflow}\label{sec:num_bose_cont}
+
+Across the 2D $3\times 3$ standard Bose--Hubbard model ($\dim = 13{,}051$, $n_{\max}=3$, $U/t \in [1,40]$, all Lanczos residuals $\le 8.6\times 10^{-10}$, CG residuals $\le 2.03\times 10^{-11}$), our Dual-Mazur ceiling tracks exact finite-volume $D_s(0)$ at $97.88\%$--$100.00\%$ across the entire superfluid-to-Mott crossover ($U=40$: $D_s = 0.076281 \le B_{\mathrm{all}} \le 0.077704$ vs.\ $K_{\HVR} = 0.234118$, $3.01\times$ tighter; on $2\times 4$ at $\beta=1.5, U=40$, $16.20\times$ tighter and $94.6\%$ of exact).
+
+On the $2\times 4$ extended Bose--Hubbard model ($U=20$, $n_{\max}=2$, nearest-neighbor repulsion $V \in [0,12]$, symmetry-breaking field $\delta\mu = 0.05$) spanning superfluid, pinned supersolid-like ($N=6$), and CDW-like ($N=4$) finite-cluster regimes (Table~\ref{tab:bose_cont}), one-body density operators ($B_{\mathrm{Leg}1}$) are completely blind to bipartite checkerboard CDW order ($B_{\mathrm{Leg}1} = K_{\HVR} = 0.088416$ at $V=12$, contrast $0.9864$). Strictly quadratic density products ($B_{\mathrm{quad}}$) already reduce the ceiling $9.29\times$ ($0.009514$), augmented local occupation operators ($B_{\text{2-site}}$) reach $11.20\times$ ($0.007895$), and adding Krylov $K=1,2$ reaches $14.03\times$ ($0.006304$, exact/bound $= 98.9\%$). In the pinned supersolid-like regime ($N=6$, $V=8,12$), $B_{\mathrm{all}}$ achieves exact/bound ratios of $99.61\%$--$99.83\%$.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\caption{Beyond-Leggett two-body tightening in (top) 2D $2\times 4$ extended Bose--Hubbard CDW/supersolid phases ($U=20, n_{\max}=2$)---separating strictly quadratic density products ($B_{\mathrm{quad}}$) from augmented local occupation operators ($B_{\text{2-site}}$)---and (bottom) truncated plane-wave continuum 1D interacting bosons at unit mean density $\bar{\rho}=N/L=1$ ($L=2, K_{\max}=18$ for $N=2$; $L=3, K_{\max}=8$ for $N=3$) in $V_0\cos(2\pi x)$ using normal-ordered projected two-body pair-backflow operators (Theorem~\ref{thm:continuum}). For continuum rows, \emph{1-Body} reports the guaranteed finite-cutoff 1-body Schur bound $f_s^{\text{1b-Schur}}$ and \emph{Gap Closed} is $(f_s^{\text{1b-Schur}} - B_{\text{2-body}})/(f_s^{\text{1b-Schur}} - f_s)$ (the numerical continuum Leggett density quadrature benchmark evaluated on the truncated density via 8 Fourier harmonics and 2{,}000 points gives nearly identical closures: $99.66\%$, $97.47\%$, $69.63\%$). Upper bounds are rounded safely upward.}
+\label{tab:bose_cont}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+System / Parameters & Exact & 1-Body ($\ge$) & $B_{\mathrm{quad}}$ ($\ge$) & 2-Site/2-Body ($\ge$) & $B_{\mathrm{all}}$ ($\ge$) & Metric \\
+\midrule
+Ext-BH CDW ($N=4, V=8$)     & $0.022614$ & $0.141752$ & $0.037349$ & $0.034586$ & $0.022982$ & $6.17\times$ ($98.4\%$) \\
+Ext-BH CDW ($N=4, V=12$)    & $0.006233$ & $0.088417$ & $0.009514$ & $0.007895$ & $0.006304$ & $14.03\times$ ($98.9\%$) \\
+Ext-BH SS ($N=6, V=8$)      & $0.601425$ & $0.654227$ & $0.628628$ & $0.628099$ & $0.603791$ & $99.6\%$ ex./bd. \\
+Ext-BH SS ($N=6, V=12$)     & $0.197322$ & $0.243935$ & $0.201862$ & $0.201260$ & $0.197668$ & $99.8\%$ ex./bd. \\
+\midrule
+1D ($N=L=2, V_0=4, g=0$)    & $0.923338$ & $0.923339$ & --- & $0.923339$ & $0.923339$ & $5.1\times 10^{-12}$ \\
+1D ($N=L=2, V_0=4, g=64$)   & $0.738990$ & $0.877479$ & --- & $0.739462$ & $0.739462$ & $99.66\%$ closed \\
+1D ($N=L=2, V_0=8, g=64$)   & $0.355802$ & $0.636081$ & --- & $0.362906$ & $0.362906$ & $97.47\%$ closed \\
+1D ($N=L=3, V_0=4, g=32$)   & $0.538890$ & $0.855354$ & --- & $0.634924$ & $0.634924$ & $69.65\%$ closed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In the truncated plane-wave 1D continuum model (Theorem~\ref{thm:continuum}) at unit mean density $\bar{\rho} = N/L = 1$ for $N=2$ ($L=2, K_{\max}=18$, $\dim=703$) and $N=3$ ($L=3, K_{\max}=8$, $\dim=969$) interacting bosons in $V_{\ext}(x) = V_0\cos(2\pi x)$ with $g \in [0, 64]$: because momentum-cutoff projection breaks coordinate-multiplication commutation, the guaranteed finite-cutoff one-body variational bound is $f_s^{\text{1b-Schur}}$, while the continuum Leggett density quadrature $f_s^{\mathrm{Leggett}}[\rho_{\mathrm{trunc}}]$ (evaluated numerically with 8 Fourier harmonics and 2{,}000 quadrature points on the truncated density) serves as a continuum comparison benchmark (which can dip below $f_s^{\mathrm{trunc}}$ at coarse cutoffs such as $K_{\max}=2$). At $g=0$, $f_s^{\text{1b-Schur}}$ agrees with the continuum Leggett quadrature to $5.1\times 10^{-12}$ at $N=2, V_0=4$ (and to $1.04\times 10^{-8}$ at $N=2, V_0=8$, $3.41\times 10^{-7}$ at $N=3, L=3, V_0=4$); as $g$ enters the strongly interacting regime where one-body bounds stall~\cite{PizzinoGiamarchiYao2025}, normal-ordered projected symmetric two-body pair-backflow closes $99.66\%$ ($N=2, L=2, V_0=4, g=64$), $97.47\%$ ($N=2, L=2, V_0=8, g=64$), and $69.65\%$ ($N=3, L=3, V_0=4, g=32$) of the guaranteed 1-body Schur gap (and $99.66\%$, $97.47\%$, $69.63\%$ against the continuum Leggett quadrature benchmark; Fig.~\ref{fig:bose}). Explicit momentum-cutoff convergence checks at $N=2, L=2, V_0=4, g=64$ across $K_{\max} \in \{12, 18, 24, 30\}$ ($\dim = 325, 703, 1{,}225, 1{,}891$) confirm zero violations and stable $99.65\%$--$99.66\%$ percentage gap closure at every truncation: $(f_s, B_{\text{2-body}}, f_s^{\text{1b-Schur}}) = (0.73631, 0.73680, 0.87630)$ at $K_{\max}=12$, $(0.73899, 0.73947, 0.87748)$ at $K_{\max}=18$, $(0.74035, 0.74082, 0.87809)$ at $K_{\max}=24$, and $(0.74118, 0.74164, 0.87845)$ at $K_{\max}=30$ (note that while percentage gap closure is stable across $K_{\max}$, the absolute values of $f_s$ and $B_{\text{2-body}}$ still drift by $\sim 5\times 10^{-3}$ across this finite cutoff range, so these benchmarks certify finite-cutoff tightness rather than continuum-limit values). Finally, solving Saslow's 2D elliptic homogenization PDE on $128\times 128$ grids (spectral PCG residual $\le 1.32\times 10^{-12}$) for model 2D Gaussian droplet supersolid density profiles confirms $f_s^{\mathrm{Reuss}} \le f_s^{\mathrm{hom,2D}} \le f_s^{\mathrm{Leggett,1D}}$ with a $1.70\times$ transverse-tortuosity tightening ($0.535914$ vs.\ $0.909634$) at contrast $0.9834$, paired with monotonic Krylov--Hankel convergence across orders $K=1,\dots,5$ (Fig.~\ref{fig:krylov}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_beyond_leggett_bose_continuum.pdf}
+\caption{Beyond-Leggett two-body tightening across the 2D $3\times 3$ Bose--Hubbard SF--Mott transition ($n_{\max}=3$), 2D $2\times 4$ extended Bose--Hubbard CDW and supersolid phases ($n_{\max}=2$), and truncated plane-wave 1D continuum interacting bosons at unit density ($N=2, L=2$ and $N=3, L=3$) closing $69.6\%$--$99.7\%$ of the Leggett quadrature gap.}
+\label{fig:bose}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_krylov_convergence_2d_supersolid.pdf}
+\caption{Monotonic Krylov--Hankel convergence (Theorem~\ref{thm:krylov}, $K=1,\dots,5$), canonical Gibbs-projector $S^z=0$ collapse on integrable and non-integrable $J_1$--$J_2$ chains ($L=12$), and 2D homogenization bounds on model Gaussian droplet supersolid density profiles ($128\times 128$ spectral PCG, residual $\le 1.32\times 10^{-12}$).}
+\label{fig:krylov}
+\end{figure}
+
+\section{Independent Numerical Verification}\label{sec:verification}
+
+An independent numerical implementation sharing no code with the original calculations checked all 252 parameter sets (253 calculations in total) and ran direct stress tests of Theorems~\ref{thm:schur}--\ref{thm:krylov}:
+\begin{enumerate}
+\item \textbf{Randomized Dense Hermitian Stress-Test and Negative Controls:} Across 100 random dense Hermitian Hamiltonians (34 of which contain injected exact spectral degeneracies) and random non-commuting Hermitian test families, $0/100$ bound violations and $0/100$ basis-monotonicity violations occurred. Static BKM collapse held to $\max|\text{err}(b)| \le 3.89\times 10^{-15}$ and $\max|\text{err}(M)| \le 5.69\times 10^{-14}$, exact zero-gap saturation held to $\le 4.56\times 10^{-15}$ ($T>0$) and $\le 5.56\times 10^{-16}$ ($T=0$), Krylov moment identities held to $\le 7.05\times 10^{-12}$, and $100/100$ intentional negative controls (skew-Hermitian $i\mathcal{O}$) flipped $\mathbf{M}$ negative as predicted.
+\item \textbf{Exact $T=0$ 2-Site Hubbard Dimer and Transverse $q_y = \pi$ Meissner Verification:} Independent 4-state diagonalization in the exact $T=0$ ground-state projector on the open 2-site Hubbard dimer (one active hopping bond; using total / per-bond normalization $V_{\mathrm{bond}}=1$, where $\langle K_{xx}\rangle = -t\partial_t E_0 = 8t^2/\sqrt{U^2+16t^2}$ and bond dipole orientation gives $b_1 = -\langle K_{xx}\rangle$ and $M_{11} = +\langle K_{xx}\rangle$, whereas per-site normalization $V=2$ divides $K_{xx}, b_1, M_{11}$ uniformly by $2$ to give $K_{\HVR} = 4t^2/\sqrt{U^2+16t^2}$ and preserves $B_1 = 0$ identically) confirmed $[\mathcal{O}_1, H_{\mathrm{int}}]=0$ and $B_1 \le 1.56\times 10^{-15}$ across $U/t \in [2,32]$ in agreement with the exact analytic dimer solution, plus zero violations on 2D $2\times 3$ Bose--Hubbard transverse $q_y=\pi$ Meissner kernels (Theorem~\ref{thm:transverse}, $98.4\%$ exact/bound at $U=40$; note that multiplicative tightening ratios are meaningful only for positive bounds and not applicable when a finite-size paramagnetic bound is negative).
+\item \textbf{Independent Cross-Checks Across Model Families:} All 252 parameter sets (253 numerical calculations, including the four continuum cutoff-convergence points at $K_{\max}\in\{12,18,24,30\}$) were verified for bound satisfaction within double-precision tolerance, iterative solver residuals ($\le 10^{-8}$), and consistent $\frac{\pi}{8}$ fermionic scaling. Representative benchmarks across the extended Bose--Hubbard, spin-chain, and continuum models were independently recomputed from scratch on CPU to machine precision: 2D $2\times 4$ extended-BH CDW ($V=12, U=20$: absolute differences in $D_s$ and $K_{\HVR}$ $\le 9.72\times 10^{-17}$), 1D XXZ $L=12$ two-sided brackets across all five Krylov orders $K=1,\dots,5$ ($\Delta=4, \beta=1.5$: $\le 2.51\times 10^{-16}$; tightest $\Delta=6, \beta=2.0$: $\le 6.12\times 10^{-16}$), degenerate $d_0=2$ $J_1$--$J_2$ Gibbs projector ($\Delta=2.5, J_2=0.5, T=0$: $\le 2.02\times 10^{-14}$), and continuum $g=0$ Mathieu superfluid fraction ($\le 1.35\times 10^{-13}$). (The large-scale $3\times 4$ GPU Lanczos/CG runs were checked via their converged solver residuals rather than re-solved on CPU, and tolerance-based double-precision checks confirm numerical consistency rather than interval-arithmetic certification; in particular, at the $10^{-9}$-scale $U=200$ 1D Hubbard ceiling, the reported $8.18\times 10^6\times$ tightening ratio reflects double-precision eigenvalue accuracy rather than a strict interval floor.)
+\end{enumerate}
+
+\section{Discussion, Scope, and Open Questions}\label{sec:discussion}
+
+We have established a unified finite-temperature BKM-weighted static commutator variational upper bound on $D_{\Drude}^{\Kubo}(T)$ and finite-volume flux curvature $D_s(T)$, showing that Kubo's identity collapses the BKM inner product on $\ran\mathcal{L}_H$ identically to equal-time commutators and completes Mazur's orthogonal projection onto $\ker\mathcal{L}_H$ with zero duality gap at fixed finite volume at every $T > 0$. While general trial operators and the exact saturating optimizer $\mathcal{O}_*$ are nonlocal, every finite-support local trial family (such as $\mathcal{O}_1$, $B_{R=2}$, and low-order Krylov commutators) depends exclusively on static equal-time local equilibrium correlators, making these bounds directly evaluable by quantum Monte Carlo (even in regimes where analytic continuation of $\sigma(\omega)$ is ill-posed), tensor networks, neural quantum states, and cold-atom quantum gas microscopy.
+
+\paragraph{Scope and Limitations.}
+Several explicit structural boundaries frame our results: (i) the combined two-sided Mazur $\leftrightarrow$ Dual-Mazur bracket~\eqref{eq:two_sided_bracket} holds at fixed finite volume whenever $D_s(T) \ge 0$ (whereas finite-size paramagnetic rings with $D_s(T)<0$ satisfy the split bounds~\eqref{eq:split_bracket} with $\bar{C}_{JJ}(T) > D_{\Drude}^{\Kubo}(T)$, and thermodynamic-limit saturation requires separate limit-order hypotheses, Remark~\ref{rem:limit_order}); (ii) at $T=0$, identifying the Gibbs limit $\lim_{T\to 0^+} D_s(T)$ with the lowest-eigenvalue curvature $V^{-1}E_0''(0)$ requires a non-degenerate ground state (or identical second-order branch curvature across the ground manifold); (iii) the thermodynamic Meissner limit (Theorem~\ref{thm:transverse}) requires finite-range/summable locality of $H$ and $j_x$ and existence of thermodynamic correlators, while the limiting-measure Krylov convergence (Theorem~\ref{thm:krylov}) evaluates the Hankel hierarchy on the limiting optical moments $\{\mu_{2k}^{\TD}\}$ of a Carleman-determinate lattice measure (not continuum models where $\mu_{2k}$ diverges); (iv) continuum two-body pair-backflow (Theorem~\ref{thm:continuum}) requires KLMN form-bounded potentials (relative bound $<1$), smooth periodic phases, and strictly improves on a one-body space $\mathcal{V}_1$ if and only if $r(\Phi_2) \ne 0$; (v) finite-cluster calculations evaluate finite-volume flux curvature and instantaneous Nelson--Kosterlitz-scaled ceilings $\frac{\pi}{8}B_{\mathrm{all}}(T)$ rather than directly certifying thermodynamic BKT transition temperatures, which require evaluating the admissible-temperature supremum $T_{\BKT}^{\max}$ of Eq.~\eqref{eq:bkt_sup} in the thermodynamic limit; and (vi) continuum and bosonic numerical benchmarks operate in finite truncated Hilbert spaces (explicitly documented with cutoff-convergence tests in Section~\ref{sec:numerics}) using double-precision numerical consistency rather than interval-arithmetic certification.
+
+\paragraph{Open Questions.}
+\begin{itemize}
+\item \textbf{Open Question 6.1 (Quantitative convergence rate of local Dual-Mazur hierarchies in non-integrable 2D metals):} For a generic non-integrable 2D lattice model at finite temperature (where $D_{\Drude}^{\TD}(T) = 0$ is widely expected but rarely proved), how rapidly does the finite-range Dual-Mazur ceiling $B_R(T)$ decay with operator support radius $R$, and can an explicit polynomial-in-$R$ local operator family prove $D_{\Drude}^{\TD}(T)=0$ rigorously?
+\item \textbf{Open Question 6.2 (Finite-temperature BKM pair-backflow equations for 3D dipolar droplet supersolids):} Extending the zero-temperature two-body phase equations of Saslow, Galli, and Reatto~\cite{SaslowGalliReatto2007} within our finite-$T$ BKM framework (Theorem~\ref{thm:continuum}), how tightly do static two-body and three-body densities from Path-Integral Monte Carlo bound the finite-temperature superfluid fraction $f_s(T)$ across the 3D dipolar superfluid-to-supersolid-to-droplet-crystal transition?
+\item \textbf{Open Question 6.3 (Direct QMC and quantum-simulator measurement of Mott-subtracted stiffness ceilings):} Can sign-free determinant QMC (at half-filling and attractive $U<0$) and ultracold Fermi--Hubbard quantum gas microscopes directly measure $b_1$ and $M_{11}$ from nearest-neighbor spin/charge-bond correlations in the thermodynamic limit to evaluate the admissible-temperature BKT ceiling $T_{\BKT}^{\max}$ of Eq.~\eqref{eq:bkt_sup} across the 2D Hubbard phase diagram?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

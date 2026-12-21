@@ -1,0 +1,337 @@
+\begin{thebibliography}{46}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Kohn(1964)]{Kohn1964}
+Walter Kohn.
+\newblock {Theory of the Insulating State}.
+\newblock \emph{Physical Review}, 133:\penalty0 A171--A181, 1964.
+\newblock \doi{10.1103/PhysRev.133.A171}.
+
+\bibitem[Shastry and Sutherland(1990)]{ShastrySutherland1990}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock {Twisted boundary conditions and effective mass in Heisenberg-Ising
+  and Hubbard rings}.
+\newblock \emph{Physical Review Letters}, 65:\penalty0 243--246, 1990.
+\newblock \doi{10.1103/PhysRevLett.65.243}.
+
+\bibitem[Scalapino et~al.(1992)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1992}
+D.~J. Scalapino, S.~R. White, and S.~C. Zhang.
+\newblock {Superfluid density and the Drude weight of the Hubbard model}.
+\newblock \emph{Physical Review Letters}, 68:\penalty0 2830--2833, 1992.
+\newblock \doi{10.1103/PhysRevLett.68.2830}.
+
+\bibitem[Scalapino et~al.(1993)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1993}
+Douglas~J. Scalapino, Steven~R. White, and Shoucheng Zhang.
+\newblock {Insulator, metal, or superconductor: The criteria}.
+\newblock \emph{Physical Review B}, 47:\penalty0 7995--8007, 1993.
+\newblock \doi{10.1103/PhysRevB.47.7995}.
+
+\bibitem[Nelson and Kosterlitz(1977)]{NelsonKosterlitz1977}
+David~R. Nelson and J.~M. Kosterlitz.
+\newblock {Universal Jump in the Superfluid Density of Two-Dimensional
+  Superfluids}.
+\newblock \emph{Physical Review Letters}, 39:\penalty0 1201--1205, 1977.
+\newblock \doi{10.1103/PhysRevLett.39.1201}.
+
+\bibitem[Emery and Kivelson(1995)]{EmeryKivelson1995}
+V.~J. Emery and S.~A. Kivelson.
+\newblock {Importance of phase fluctuations in superconductors with small
+  superfluid density}.
+\newblock \emph{Nature}, 374:\penalty0 434--437, 1995.
+\newblock \doi{10.1038/374434a0}.
+
+\bibitem[Hazra et~al.(2019)Hazra, Verma, and Randeria]{HazraVermaRanderia2019}
+Tamaghna Hazra, Nishchhal Verma, and Mohit Randeria.
+\newblock {Bounds on the Superconducting Transition Temperature: Applications
+  to Twisted Bilayer Graphene and Cold Atoms}.
+\newblock \emph{Physical Review X}, 9:\penalty0 031049, 2019.
+\newblock \doi{10.1103/PhysRevX.9.031049}.
+
+\bibitem[Mazur(1969)]{Mazur1969}
+P.~Mazur.
+\newblock {Non-ergodicity of phase functions in certain systems}.
+\newblock \emph{Physica}, 43:\penalty0 533--545, 1969.
+\newblock \doi{10.1016/0031-8914(69)90185-2}.
+
+\bibitem[Suzuki(1971)]{Suzuki1971}
+M.~Suzuki.
+\newblock {Ergodicity, constants of motion, and bounds for susceptibilities}.
+\newblock \emph{Physica}, 51:\penalty0 277--291, 1971.
+\newblock \doi{10.1016/0031-8914(71)90226-6}.
+
+\bibitem[Castella et~al.(1995)Castella, Zotos, and
+  Prelovšek]{CastellaZotosPrelovsek1995}
+H.~Castella, X.~Zotos, and P.~Prelovšek.
+\newblock {Integrability and Ideal Conductance at Finite Temperatures}.
+\newblock \emph{Physical Review Letters}, 74:\penalty0 972--975, 1995.
+\newblock \doi{10.1103/PhysRevLett.74.972}.
+
+\bibitem[Zotos et~al.(1997)Zotos, Naef, and Prelovsek]{ZotosNaefPrelovsek1997}
+X.~Zotos, F.~Naef, and P.~Prelovsek.
+\newblock {Transport and conservation laws}.
+\newblock \emph{Physical Review B}, 55:\penalty0 11029--11032, 1997.
+\newblock \doi{10.1103/PhysRevB.55.11029}.
+
+\bibitem[Prosen(1999)]{Prosen1999}
+Tomaž Prosen.
+\newblock {Ergodic properties of a generic nonintegrable quantum many-body
+  system in the thermodynamic limit}.
+\newblock \emph{Physical Review E}, 60:\penalty0 3949--3968, 1999.
+\newblock \doi{10.1103/PhysRevE.60.3949}.
+
+\bibitem[Prosen(2011)]{Prosen2011}
+Tomaž Prosen.
+\newblock {Open $XXZ$ Spin Chain: Nonequilibrium Steady State and a Strict
+  Bound on Ballistic Transport}.
+\newblock \emph{Physical Review Letters}, 106:\penalty0 217206, 2011.
+\newblock \doi{10.1103/PhysRevLett.106.217206}.
+
+\bibitem[Ilievski and Prosen(2013)]{IlievskiProsen2013}
+Enej Ilievski and Tomaž Prosen.
+\newblock {Thermodyamic Bounds on Drude Weights in Terms of Almost-conserved
+  Quantities}.
+\newblock \emph{Communications in Mathematical Physics}, 318:\penalty0
+  809--830, 2013.
+\newblock \doi{10.1007/s00220-012-1599-4}.
+
+\bibitem[Bertini et~al.(2021)Bertini, Heidrich-Meisner, Karrasch, Prosen,
+  Steinigeweg, and Žnidarič]{Bertini2021}
+B.~Bertini, F.~Heidrich-Meisner, C.~Karrasch, T.~Prosen, R.~Steinigeweg, and
+  M.~Žnidarič.
+\newblock {Finite-temperature transport in one-dimensional quantum lattice
+  models}.
+\newblock \emph{Reviews of Modern Physics}, 93:\penalty0 025003, 2021.
+\newblock \doi{10.1103/RevModPhys.93.025003}.
+
+\bibitem[Leggett(1970)]{Leggett1970}
+A.~J. Leggett.
+\newblock {Can a Solid Be ``Superfluid''?}
+\newblock \emph{Physical Review Letters}, 25:\penalty0 1543--1546, 1970.
+\newblock \doi{10.1103/PhysRevLett.25.1543}.
+
+\bibitem[Leggett(1998)]{Leggett1998}
+A.~J. Leggett.
+\newblock {On the Superfluid Fraction of an Arbitrary Many-Body System at T=0}.
+\newblock \emph{Journal of Statistical Physics}, 93:\penalty0 927--941, 1998.
+\newblock \doi{10.1023/b:joss.0000033170.38619.6c}.
+
+\bibitem[Saslow(1976)]{Saslow1976}
+W.~M. Saslow.
+\newblock {Superfluidity of Periodic Solids}.
+\newblock \emph{Physical Review Letters}, 36:\penalty0 1151--1154, 1976.
+\newblock \doi{10.1103/PhysRevLett.36.1151}.
+
+\bibitem[Saslow et~al.(2007)Saslow, Galli, and Reatto]{SaslowGalliReatto2007}
+W.~M. Saslow, D.~E. Galli, and L.~Reatto.
+\newblock {Two-Body Correlations and the Superfluid Fraction for Nonuniform
+  Systems}.
+\newblock \emph{Journal of Low Temperature Physics}, 149:\penalty0 53--63,
+  2007.
+\newblock \doi{10.1007/s10909-007-9501-z}.
+
+\bibitem[Dalfovo and Stringari(1992)]{DalfovoStringari1992}
+F.~Dalfovo and S.~Stringari.
+\newblock {Static response function for longitudinal and transverse excitations
+  in superfluid helium}.
+\newblock \emph{Physical Review B}, 46:\penalty0 13991--13996, 1992.
+\newblock \doi{10.1103/PhysRevB.46.13991}.
+
+\bibitem[Giuliani and Vignale(2005)]{GiulianiVignale2005}
+Gabriele Giuliani and Giovanni Vignale.
+\newblock \emph{{Quantum Theory of the Electron Liquid}}.
+\newblock Cambridge University Press, 2005.
+\newblock \doi{10.1017/CBO9780511619915}.
+
+\bibitem[Paramekanti et~al.(1998)Paramekanti, Trivedi, and
+  Randeria]{Paramekanti1998}
+Arun Paramekanti, Nandini Trivedi, and Mohit Randeria.
+\newblock {Upper bounds on the superfluid stiffness of disordered systems}.
+\newblock \emph{Physical Review B}, 57:\penalty0 11639--11647, 1998.
+\newblock \doi{10.1103/PhysRevB.57.11639}.
+
+\bibitem[Bruno(2013)]{Bruno2013}
+Patrick Bruno.
+\newblock {Impossibility of Spontaneously Rotating Time Crystals: A No-Go
+  Theorem}.
+\newblock \emph{Physical Review Letters}, 111:\penalty0 070402, 2013.
+\newblock \doi{10.1103/PhysRevLett.111.070402}.
+
+\bibitem[Biagioni et~al.(2024)Biagioni, Antolini, Donelli, Pezzè, Smerzi,
+  Fattori, Fioretti, Gabbanini, Inguscio, Tanzi, and Modugno]{Biagioni2024}
+G.~Biagioni, N.~Antolini, B.~Donelli, L.~Pezzè, A.~Smerzi, M.~Fattori,
+  A.~Fioretti, C.~Gabbanini, M.~Inguscio, L.~Tanzi, and G.~Modugno.
+\newblock {Measurement of the superfluid fraction of a supersolid by Josephson
+  effect}.
+\newblock \emph{Nature}, 629:\penalty0 773--777, 2024.
+\newblock \doi{10.1038/s41586-024-07361-9}.
+
+\bibitem[Pérez-Cruz et~al.(2025)Pérez-Cruz, Astrakharchik, and
+  Massignan]{PerezCruz2025}
+Daniel Pérez-Cruz, Grigori~E. Astrakharchik, and Pietro Massignan.
+\newblock {Superfluid fraction of interacting bosonic gases}.
+\newblock \emph{Physical Review A}, 111:\penalty0 L011302, 2025.
+\newblock \doi{10.1103/PhysRevA.111.L011302}.
+
+\bibitem[Pizzino et~al.(2025)Pizzino, Pan, Giamarchi, and
+  Yao]{PizzinoGiamarchiYao2025}
+Lorenzo Pizzino, Haocong Pan, Thierry Giamarchi, and Hepeng Yao.
+\newblock {Leggett's bound and superfluidity in strongly interacting bosons},
+  2025.
+
+\bibitem[Verma et~al.(2021)Verma, Hazra, and Randeria]{VermaHazraRanderia2021}
+Nishchhal Verma, Tamaghna Hazra, and Mohit Randeria.
+\newblock {Optical spectral weight, phase stiffness, and $T_c$ bounds for
+  trivial and topological flat band superconductors}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118:\penalty0
+  e2106744118, 2021.
+\newblock \doi{10.1073/pnas.2106744118}.
+
+\bibitem[Tamura and Yokoyama(2015)]{TamuraYokoyama2015}
+Shun Tamura and Hisatoshi Yokoyama.
+\newblock {Drude and Superconducting Weights and Mott Transitions in Variation
+  Theory}.
+\newblock \emph{Journal of the Physical Society of Japan}, 84:\penalty0 064707,
+  2015.
+\newblock \doi{10.7566/JPSJ.84.064707}.
+
+\bibitem[Peotta and Törmä(2015)]{PeottaTorma2015}
+Sebastiano Peotta and Päivi Törmä.
+\newblock {Superfluidity in topologically nontrivial flat bands}.
+\newblock \emph{Nature Communications}, 6:\penalty0 8944, 2015.
+\newblock \doi{10.1038/ncomms9944}.
+
+\bibitem[Xie et~al.(2020)Xie, Song, Lian, and Bernevig]{XieBernevig2020}
+Fang Xie, Zhida Song, Biao Lian, and B.~Andrei Bernevig.
+\newblock {Topology-Bounded Superfluid Weight in Twisted Bilayer Graphene}.
+\newblock \emph{Physical Review Letters}, 124:\penalty0 167002, 2020.
+\newblock \doi{10.1103/PhysRevLett.124.167002}.
+
+\bibitem[Herzog-Arbeitman et~al.(2022)Herzog-Arbeitman, Peri, Schindler, Huber,
+  and Bernevig]{HerzogArbeitman2022}
+Jonah Herzog-Arbeitman, Valerio Peri, Frank Schindler, Sebastian~D. Huber, and
+  B.~Andrei Bernevig.
+\newblock {Superfluid Weight Bounds from Symmetry and Quantum Geometry in Flat
+  Bands}.
+\newblock \emph{Physical Review Letters}, 128:\penalty0 087002, 2022.
+\newblock \doi{10.1103/PhysRevLett.128.087002}.
+
+\bibitem[Gao et~al.(2026)Gao, Han, and Khalaf]{GaoHanKhalaf2026}
+Qiang Gao, Zhaoyu Han, and Eslam Khalaf.
+\newblock {Bootstrapping Flatband Superconductors: Rigorous Lower Bounds on
+  Superfluid Stiffness}.
+\newblock \emph{Physical Review Letters}, 136:\penalty0 076503, 2026.
+\newblock \doi{10.1103/gw85-5r92}.
+
+\bibitem[Prijon et~al.(2026)Prijon, Huber, and
+  Huhtinen]{PrijonHuberHuhtinen2026}
+Tijan Prijon, Sebastian~D. Huber, and Kukka-Emilia Huhtinen.
+\newblock {Superfluid stiffness of superconductors with delicate topology}.
+\newblock \emph{Physical Review B}, 113:\penalty0 064504, 2026.
+\newblock \doi{10.1103/mxk6-mmym}.
+
+\bibitem[Mao and Chowdhury(2023)]{MaoChowdhury2023}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Diamagnetic response and phase stiffness for interacting isolated
+  narrow bands}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 120:\penalty0
+  e2217816120, 2023.
+\newblock \doi{10.1073/pnas.2217816120}.
+
+\bibitem[Mao and Chowdhury(2024)]{MaoChowdhury2024}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Upper bounds on superconducting and excitonic phase stiffness for
+  interacting isolated narrow bands}.
+\newblock \emph{Physical Review B}, 109:\penalty0 024507, 2024.
+\newblock \doi{10.1103/PhysRevB.109.024507}.
+
+\bibitem[Nebendahl(2015)]{Nebendahl2015}
+Volckmar Nebendahl.
+\newblock {Time Averaged Density Matrix as an Optimization Problem}, 2015.
+
+\bibitem[Sels and Polkovnikov(2017)]{SelsPolkovnikov2017}
+Dries Sels and Anatoli Polkovnikov.
+\newblock {Minimizing irreversible losses in quantum systems by local
+  counterdiabatic driving}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114, 2017.
+\newblock \doi{10.1073/pnas.1619826114}.
+
+\bibitem[Claeys et~al.(2019)Claeys, Pandey, Sels, and Polkovnikov]{Claeys2019}
+Pieter~W. Claeys, Mohit Pandey, Dries Sels, and Anatoli Polkovnikov.
+\newblock {Floquet-Engineering Counterdiabatic Protocols in Quantum Many-Body
+  Systems}.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 090602, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.090602}.
+
+\bibitem[Kubo(1957)]{Kubo1957}
+Ryogo Kubo.
+\newblock {Statistical-Mechanical Theory of Irreversible Processes. I. General
+  Theory and Simple Applications to Magnetic and Conduction Problems}.
+\newblock \emph{Journal of the Physical Society of Japan}, 12:\penalty0
+  570--586, 1957.
+\newblock \doi{10.1143/jpsj.12.570}.
+
+\bibitem[Rigol and Shastry(2008)]{RigolShastry2008}
+Marcos Rigol and B.~Sriram Shastry.
+\newblock {Drude weight in systems with open boundary conditions}.
+\newblock \emph{Physical Review B}, 77:\penalty0 161101, 2008.
+\newblock \doi{10.1103/PhysRevB.77.161101}.
+
+\bibitem[Takasan et~al.(2023)Takasan, Oshikawa, and
+  Watanabe]{TakasanOshikawaWatanabe2023}
+Kazuaki Takasan, Masaki Oshikawa, and Haruki Watanabe.
+\newblock {Drude weights in one-dimensional systems with a single defect}.
+\newblock \emph{Physical Review B}, 107:\penalty0 075141, 2023.
+\newblock \doi{10.1103/PhysRevB.107.075141}.
+
+\bibitem[Uemura et~al.(1989)Uemura, Luke, Sternlieb, Brewer, Carolan, Hardy,
+  Kadono, Kempton, Kiefl, Kreitzman, Mulhern, Riseman, Williams, Yang, Uchida,
+  Takagi, Gopalakrishnan, Sleight, Subramanian, Chien, Cieplak, Xiao, Lee,
+  Statt, Stronach, Kossler, and Yu]{Uemura1989}
+Y.~J. Uemura, G.~M. Luke, B.~J. Sternlieb, J.~H. Brewer, J.~F. Carolan, W.~N.
+  Hardy, R.~Kadono, J.~R. Kempton, R.~F. Kiefl, S.~R. Kreitzman, P.~Mulhern,
+  T.~M. Riseman, D.~Ll. Williams, B.~X. Yang, S.~Uchida, H.~Takagi,
+  J.~Gopalakrishnan, A.~W. Sleight, M.~A. Subramanian, C.~L. Chien, M.~Z.
+  Cieplak, Gang Xiao, V.~Y. Lee, B.~W. Statt, C.~E. Stronach, W.~J. Kossler,
+  and X.~H. Yu.
+\newblock {Universal Correlations between $T_c$ and $n_s/m^*$ (Carrier Density
+  over Effective Mass) in High-$T_c$ Cuprate Superconductors}.
+\newblock \emph{Physical Review Letters}, 62:\penalty0 2317--2320, 1989.
+\newblock \doi{10.1103/PhysRevLett.62.2317}.
+
+\bibitem[Parker et~al.(2019)Parker, Cao, Avdoshkin, Scaffidi, and
+  Altman]{Parker2019}
+Daniel~E. Parker, Xiangyu Cao, Alexander Avdoshkin, Thomas Scaffidi, and Ehud
+  Altman.
+\newblock {A Universal Operator Growth Hypothesis}.
+\newblock \emph{Physical Review X}, 9:\penalty0 041017, 2019.
+\newblock \doi{10.1103/PhysRevX.9.041017}.
+
+\bibitem[Avdoshkin and Dymarsky(2020)]{AvdoshkinDymarsky2020}
+Alexander Avdoshkin and Anatoly Dymarsky.
+\newblock {Euclidean operator growth and quantum chaos}.
+\newblock \emph{Physical Review Research}, 2:\penalty0 043234, 2020.
+\newblock \doi{10.1103/PhysRevResearch.2.043234}.
+
+\bibitem[Simon(1998)]{BSimonMoment1998}
+Barry Simon.
+\newblock {The Classical Moment Problem as a Self-Adjoint Finite Difference
+  Operator}.
+\newblock \emph{Advances in Mathematics}, 137:\penalty0 82--203, 1998.
+\newblock \doi{10.1006/aima.1998.1728}.
+
+\bibitem[Liu et~al.(2026)Liu, Ma, Changlani, Phillips, and
+  Bernevig]{LiuBernevig2026}
+Shuo Liu, Yuhao Ma, Hitesh~J. Changlani, Philip~W. Phillips, and B.~Andrei
+  Bernevig.
+\newblock {Transport and Temperature: Exact Spectrum and Drude Weight for the
+  One-Dimensional Infinite- U Hubbard Model}.
+\newblock \emph{Physical Review Letters}, 137:\penalty0 166501, 2026.
+\newblock \doi{10.1103/2fwz-cw5h}.
+
+\end{thebibliography}
