@@ -1,0 +1,47 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Second derivative of the free energy as a sum over pairs of levels	Section 2.1	MazurDual.stiffness_eq	PROVED	Every twice continuously differentiable family of Hermitian matrices.	yes
+Drude identity, the Drude weight is the stiffness plus the plateau	Section 2.1	MazurDual.drude_eq_stiffness_add_plateau	PROVED		yes
+The plateau as the long-time average of the current correlations	Section 2.1	MazurDual.EigenBasis.tendsto_average_currentCorrelation	PROVED		no
+Growth of the plateau and limit of the Drude weight at low temperature	Section 2.1	MazurDual.EigenBasis.tendsto_plateau_div	PROVED		no
+Degenerate ground states whose branches share one curvature	Section 2.1	MazurDual.degenerate_ground_state; MazurDual.EigenBasis.ground_relations	PROVED	The ground energy has an expansion to second order. Its second derivative is given wherever it exists.	no
+The example diag(0, theta^2)	Section 2.1	MazurDual.TwoBranch.isTwist; MazurDual.TwoBranch.two_branches	PROVED		no
+The inner product of Bogoliubov, Kubo and Mori as a sum over pairs of levels	Section 2.2	MazurDual.EigenBasis.bkm_eq	PROVED		no
+The pseudoinverse and the four equations of Penrose	Section 2.2	MazurDual.eq_pinv_iff	PROVED	Not in the paper. It shows that the definition is the usual one.	no
+Lemma 1, static collapse at positive temperature	Section 2.2	MazurDual.lemma_1	PROVED		yes
+Lemma 1, the limit of temperature zero	Section 2.2	MazurDual.lemma_1_zero	PROVED	Also for degenerate ground states.	yes
+Theorem 1, the bound at positive temperature and its form as a minimum	Section 2.2	MazurDual.theorem_1	PROVED	Every finite family of Hermitian test operators.	yes
+Theorem 1 at temperature zero	Section 2.2	MazurDual.theorem_1_zero	PROVED	Existence of both limits is included. The stiffness can be minus infinity.	yes
+Theorem 1, larger families give bounds at least as good	Section 2.2	MazurDual.theorem_1_mono	PROVED		yes
+Example in which the bound of Theorem 1 is attained	Section 2.2	MazurDual.TwoLevel.attained	PROVED	Not in the paper. It shows that the hypotheses hold together.	no
+Theorem 2, item 1, zero gap and the optimal test operator	Section 2.3	MazurDual.theorem_2_saturation	PROVED	Every temperature, zero included.	yes
+Theorem 2, item 1, simple ground state	Section 2.3	MazurDual.theorem_2_simple_ground_state	PROVED		yes
+Theorem 2, item 2, the two-sided bracket	Section 2.3	MazurDual.theorem_2_bracket	PROVED		yes
+Theorem 2, item 2, nonnegative stiffness at a minimum of the free energy	Section 2.3	MazurDual.stiffness_nonneg_of_isLocalMin	PROVED	If theta = 0 is a local minimum.	yes
+Theorem 2, item 2, closing the bracket	Section 2.3	MazurDual.theorem_2_closing	PROVED		yes
+Theorem 3, item 1, transverse bound in finite volume	Section 2.4	MazurDual.theorem_3_finite	PROVED	Every wavevector.	yes
+Theorem 3, item 2, large volume first and small wavevector second	Section 2.4	MazurDual.theorem_3_limit	PROVED	The limits exist by hypothesis, as in the paper. Continuity at wavevector zero is proved from the summable bound. This bound is a hypothesis here, the next row proves it for finite range.	yes
+Theorem 3, item 2, finite range gives the summable bound	Section 2.4	MazurDual.theorem_3_finite_range	PROVED	For fermions take the even observables. One bound on the norms and one radius for all lattices.	yes
+Theorem 4, discrete spectrum and convergent partition function	Section 3.1	MazurDual.Continuum.theorem_4_spectrum	PROVED	Every twist, bosons and fermions, relative form bound below one.	yes
+Theorem 4, the correlators of a phase	Section 3.1	MazurDual.Continuum.theorem_4_correlators	PROVED	In the sense of forms, at every temperature, zero included.	yes
+Theorem 4, the phase bound at positive temperature	Section 3.1	MazurDual.Continuum.theorem_4	PROVED	The stiffness is the upper curvature of the free energy, and the second derivative where it exists.	yes
+Theorem 4 at temperature zero	Section 3.1	MazurDual.Continuum.theorem_4_zero	PROVED	Bounds the upper limit of the superfluid fraction. The Drude weight and the phase bounds converge.	yes
+Theorem 4, item 1, the ceilings of Saslow and Leggett	Section 3.1	MazurDual.Continuum.theorem_4_ceilings	PROVED		yes
+Theorem 4, item 2, correlators of a two-body phase from two-body and three-body densities	Section 3.1	MazurDual.Continuum.theorem_4_two_body_correlators	PROVED		no
+Theorem 4, item 2, the gain by one more phase	Section 3.1	MazurDual.Continuum.theorem_4_two_body_gain	PROVED	Every finite-dimensional space of phases and every further phase.	yes
+Theorem 4, item 2, no gain without broken translation invariance	Section 3.1	MazurDual.Continuum.theorem_4_translation	PROVED		yes
+Theorem 5, item 1, commutation with interactions and disorder	Section 3.2	MazurDual.theorem_5_commutation	PROVED	Every function of the occupation numbers.	yes
+Theorem 5, item 2, bosons on periodic lattices	Section 3.2	MazurDual.theorem_5_bosons_periodic	PROVED	Integer filling n0 >= 1, all sides even, at least four sites in the direction x, small t/U, fixed volume, simple ground state.	yes
+Theorem 5, item 2, bosons with open boundary conditions	Section 3.2	MazurDual.theorem_5_bosons_open	PROVED	Integer filling n0 >= 1, at least two sites in the direction x, small t/U, fixed volume, simple ground state.	yes
+Theorem 5, item 2, fermions on periodic lattices	Section 3.2	MazurDual.theorem_5_fermions_periodic	PROVED	Half filling, all sides even, at least four sites in the direction x, small t/U, fixed volume, simple ground state.	yes
+Theorem 5, item 2, fermions with open boundary conditions	Section 3.2	MazurDual.theorem_5_fermions_open	PROVED	Half filling, at least two sites in the direction x, small t/U, fixed volume, simple ground state.	yes
+Proposition 1, item 1, the ceiling with one test operator	Section 3.2	MazurDual.proposition_1_single	PROVED		yes
+Proposition 1, item 1, the kinetic term without doubly occupied sites	Section 3.2	MazurDual.proposition_1_no_doublon	PROVED	At least two sites in the direction x and nonnegative hopping.	yes
+Proposition 1, item 2, bound on the transition temperature	Section 3.2	MazurDual.proposition_1_transition	PROVED	The jump relation is a hypothesis, as in the paper.	yes
+Theorem 6, Krylov correlators as optical moments	Section 3.3	MazurDual.theorem_6_moments	PROVED		yes
+Theorem 6, the bound with finitely many Krylov operators	Section 3.3	MazurDual.theorem_6_bound	PROVED		yes
+Theorem 6, item 1, monotonicity and saturation in finite volume	Section 3.3	MazurDual.theorem_6_saturation	PROVED		yes
+Theorem 6 at temperature zero	Section 3.3	MazurDual.theorem_6_zero	PROVED		yes
+Theorem 6, item 2, convergence for a limiting measure	Section 3.3	MazurDual.theorem_6_limit	PROVED	The growth of the moments is a hypothesis, as in the paper.	yes
+Theorem 6, item 2, for an optical conductivity	Section 3.3	MazurDual.theorem_6_conductivity	PROVED		no
+Theorem 7, the bound with interactions	Section 3.4	MazurDual.theorem_7_bound	PROVED	Every Hermitian interaction and every finite set of wavevectors.	yes
+Theorem 7, the exact intraband identity	Section 3.4	MazurDual.theorem_7_intraband	PROVED	Every state that commutes with the Hamiltonian.	yes
