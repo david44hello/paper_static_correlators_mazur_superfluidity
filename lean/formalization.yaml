@@ -1,0 +1,279 @@
+version: v0.4
+project:
+  name: >-
+    Static upper bounds on the superfluid stiffness and the Drude weight
+  description: >-
+    37 compared theorems on upper bounds for the superfluid stiffness D_s, which is 1/V times the
+    curvature of the free energy under a twist, and for the Kubo Drude weight, by expectation values
+    of commutators at equal times. (1) For every finite-dimensional system whose Hamiltonian is
+    Hermitian and of class C^2 in the twist, every temperature T > 0 and Hermitian test operators O
+    and O', the imaginary-time inner products of i[H, O] with the current J and with i[H, O'] are
+    such expectation values: b, the one of i[J, O], and M, the one of [O, [H, O']], both divided by
+    the volume V. M is positive semidefinite and b lies in its range, also in the limit T -> 0. For
+    every finite family of these operators and every T >= 0, D_s <= D_Drude <= <K>/V - b^T M^+ b,
+    where K is the diamagnetic operator. For T > 0, D_Drude is D_s plus the plateau of the current
+    correlations. (2) The least bound over all Hermitian test operators is the Drude weight. For D_s
+    >= 0 this gives a two-sided bracket together with Mazur's lower bound on the plateau of the
+    current correlations. (3) The bound at transverse wavevectors and its limit for large volume
+    first and small wavevector second, for local observables, when the limits exist. (4) For bosons
+    or fermions on a torus in a measurable symmetric potential with a relative form bound below one,
+    the superfluid fraction is at most the Drude fraction, and this is at most the mean of sum_j
+    |grad_j Phi + e_x|^2 / N for every smooth periodic symmetric phase Phi. The ceilings of Saslow
+    and Leggett and the exact gain by one more phase follow. Here D_s is 1/V times the upper
+    curvature of the free energy. (5) For the Fermi-Hubbard model at half filling and the
+    Bose-Hubbard model at positive integer filling, on hypercubic lattices, open with at least two
+    sites along the twist, or periodic with even sides and at least four sites along the twist, for
+    t > 0 and U > 0 with small t/U and a simple ground state, the dipole of doublons and holons
+    removes the term of order t^2/U from the bound and leaves O(t^4/U^3) at fixed volume. (6) On a
+    periodic lattice with at least two sites along the twist and t >= 0, without doubly occupied
+    sites and with hole density delta, <K>/V <= 2 delta t. A jump relation turns an upper bound on
+    D_s into one on the transition temperature. (7) The bounds with m Krylov operators, that is,
+    with the moments mu_2 to mu_4m of the regular optical measure, do not increase with m, reach the
+    Drude weight after finitely many steps in finite volume, and converge for symmetric limiting
+    measures without mass at zero and with factorially bounded moments. (8) For multiband models of
+    fermions with bands and band projectors of class C^2, the interband generator built from the
+    band projectors gives a bound for every Hermitian interaction. Without interaction its trial
+    value in every state that commutes with the Hamiltonian is 1/V times the sum of the band
+    curvatures times the occupations.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math-ph, cond-mat.str-el, cond-mat.quant-gas]
+  msc2020: [82B10, 82B20, 82D55, 81V70]
+sources:
+- title: "Static Correlators Complete Mazur's (1969) Inequality and Cap Superfluidity"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25489972
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25489972
+  relationship: formalizes
+  note: >-
+    Preprint, December 21, 2026. The formalization covers Lemma 1, Theorems 1 to 7 and Proposition 1
+    of version 1 (doi:10.5281/zenodo.25489973), with the conditions listed under fidelity.
+- title: "Universal Jump in the Superfluid Density of Two-Dimensional Superfluids"
+  authors: [D. R. Nelson, J. M. Kosterlitz]
+  id: 10.1103/PhysRevLett.39.1201
+  type: paper
+  location: https://doi.org/10.1103/PhysRevLett.39.1201
+  relationship: background
+  note: >-
+    Phys. Rev. Lett. 39 (1977), 1201-1205. The jump relation is a hypothesis of
+    proposition_1_transition. It is not derived for a physical model.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Static upper bounds on the superfluid stiffness and the Drude weight
+  abstract: >-
+    Machine-checked proofs of the theorems of the source paper: an upper bound on the superfluid
+    stiffness and the Drude weight by static correlators, for every finite-dimensional quantum
+    system at every temperature, its duality with Mazur's inequality, its limit of large volume, and
+    its applications to particles in the continuum, Hubbard models, optical moments and bands.
+status:
+  scope: >-
+    The 37 compared theorems state Lemma 1, Theorems 1 to 7 and Proposition 1 of the paper. They
+    have no step of the paper's proofs and no theorem that the paper cites as a hypothesis. What the
+    statements of the paper assume, Lean assumes too, for example the jump relation of Nelson and
+    Kosterlitz in Proposition 1, the locality and the limits of large volume in Theorem 3, and the
+    growth of the moments in Theorem 6. The library also proves the correlators of two-body phases
+    as integrals over densities, the plateau as a long-time average and some statements of Section
+    2.1, which are not compared. Not formalized are the numerical results of the paper, the optical conductivity
+    as a measured response (Lean defines its regular part by the spectral sum), the remarks, that the free
+    energy of Theorem 4 is twice differentiable, and that the superfluid fraction of Theorem 4 has a limit at
+    temperature zero (Lean bounds the upper limit).
+    CLAIM_MAP.tsv lists the scope of each statement.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    In Theorem 4 the stiffness is the upper curvature of the free energy, which is the second
+    derivative wherever that exists. That it exists is not proved. At temperature zero the theorem
+    bounds the upper limit of the superfluid fraction. The potential is a function, so contact
+    interactions are not covered. In Theorem 5 the particle number is fixed, all sides of a periodic
+    lattice are even, and t > 0. Proposition 1, item 1, needs at least two sites in the direction of
+    the twist and t >= 0. In Theorem 3 the local operators of fermions have even parity, and the
+    locality is a summable bound on expectation values of commutators, which is proved for
+    interactions of finite range, with one radius and one bound on the norms for all lattices. In
+    Theorem 7 the number operator of a band is formed with its projector, and the thermal averages
+    are over the whole Fock space of the fermions. The stiffness at temperature zero can be minus
+    infinity. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: MazurDual
+  statements:
+  - source: "Second derivative of the free energy as a sum over pairs of levels."
+    lean: MazurDual.stiffness_eq
+    module: RegistryChallenge
+    status: proved
+  - source: "Drude identity, the Drude weight is the stiffness plus the plateau."
+    lean: MazurDual.drude_eq_stiffness_add_plateau
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 1, static collapse at positive temperature."
+    lean: MazurDual.lemma_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Lemma 1, the limit of temperature zero."
+    lean: MazurDual.lemma_1_zero
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, the bound at positive temperature and its form as a minimum."
+    lean: MazurDual.theorem_1
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1 at temperature zero."
+    lean: MazurDual.theorem_1_zero
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1, larger families give bounds at least as good."
+    lean: MazurDual.theorem_1_mono
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, item 1, zero gap and the optimal test operator."
+    lean: MazurDual.theorem_2_saturation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, item 1, simple ground state."
+    lean: MazurDual.theorem_2_simple_ground_state
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, item 2, the two-sided bracket."
+    lean: MazurDual.theorem_2_bracket
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, item 2, nonnegative stiffness at a minimum of the free energy."
+    lean: MazurDual.stiffness_nonneg_of_isLocalMin
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, item 2, closing the bracket."
+    lean: MazurDual.theorem_2_closing
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, item 1, transverse bound in finite volume."
+    lean: MazurDual.theorem_3_finite
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, item 2, large volume first and small wavevector second."
+    lean: MazurDual.theorem_3_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3, item 2, finite range gives the summable bound."
+    lean: MazurDual.theorem_3_finite_range
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, discrete spectrum and convergent partition function."
+    lean: MazurDual.Continuum.theorem_4_spectrum
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, the correlators of a phase."
+    lean: MazurDual.Continuum.theorem_4_correlators
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, the phase bound at positive temperature."
+    lean: MazurDual.Continuum.theorem_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4 at temperature zero."
+    lean: MazurDual.Continuum.theorem_4_zero
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, item 1, the ceilings of Saslow and Leggett."
+    lean: MazurDual.Continuum.theorem_4_ceilings
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, item 2, the gain by one more phase."
+    lean: MazurDual.Continuum.theorem_4_two_body_gain
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4, item 2, no gain without broken translation invariance."
+    lean: MazurDual.Continuum.theorem_4_translation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, item 1, commutation with interactions and disorder."
+    lean: MazurDual.theorem_5_commutation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, item 2, bosons on periodic lattices."
+    lean: MazurDual.theorem_5_bosons_periodic
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, item 2, bosons with open boundary conditions."
+    lean: MazurDual.theorem_5_bosons_open
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, item 2, fermions on periodic lattices."
+    lean: MazurDual.theorem_5_fermions_periodic
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5, item 2, fermions with open boundary conditions."
+    lean: MazurDual.theorem_5_fermions_open
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1, item 1, the kinetic term without doubly occupied sites."
+    lean: MazurDual.proposition_1_no_doublon
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1, item 1, the ceiling with one test operator."
+    lean: MazurDual.proposition_1_single
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 1, item 2, bound on the transition temperature."
+    lean: MazurDual.proposition_1_transition
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, Krylov correlators as optical moments."
+    lean: MazurDual.theorem_6_moments
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, the bound with finitely many Krylov operators."
+    lean: MazurDual.theorem_6_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, item 1, monotonicity and saturation in finite volume."
+    lean: MazurDual.theorem_6_saturation
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6 at temperature zero."
+    lean: MazurDual.theorem_6_zero
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6, item 2, convergence for a limiting measure."
+    lean: MazurDual.theorem_6_limit
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7, the bound with interactions."
+    lean: MazurDual.theorem_7_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7, the exact intraband identity."
+    lean: MazurDual.theorem_7_intraband
+    module: RegistryChallenge
+    status: proved
