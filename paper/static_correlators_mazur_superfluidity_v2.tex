@@ -53,15 +53,15 @@
 \maketitle
 
 \begin{center}
-\vspace{-1.2\baselineskip}
-\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25489973}{December 21, 2026, 13:15 UTC}\footnotemark[1]
+\vspace{-1.4\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25489973}{December 21, 2026, 13:15 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/SWCVI.KKWMM}{mathpreprints.org/SWCVI.KKWMM}
 \end{center}
-\footnotetext[1]{Public chronology (all times UTC; \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/timestamps}{timestamp proofs} on GitHub):
-\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
-\item \textbf{2026-12-21, 13:13 UTC} --- v1 (GitHub): Full PDF and \LaTeX{} source posted publicly (\url{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v1}).
-\item \textbf{2026-12-21, 13:15 UTC} --- v1 (Zenodo / DataCite DOI): Registered \href{https://doi.org/10.5281/zenodo.25489973}{doi:10.5281/zenodo.25489973} (latest version at \href{https://doi.org/10.5281/zenodo.25489972}{doi:10.5281/zenodo.25489972}).
-\end{itemize}}
-\vspace{0.4\baselineskip}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/SWCVI.KKWMM}{mathpreprints.org/SWCVI.KKWMM} and \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,nosep,after=\vspace{-0.2\baselineskip}]
+\item \textbf{2026-12-21, 13:22 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25489973}{doi:10.5281/zenodo.25489973} (latest \href{https://doi.org/10.5281/zenodo.25489972}{25489972}) $\cdot$ \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 05:54 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25567470}{doi:10.5281/zenodo.25567470} $\cdot$ \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v2}{GitHub v2}
+\end{itemize}}}
+\vspace{0.1\baselineskip}
 
 \begin{abstract}
 We establish an exact, basis-independent, non-perturbative Schur-complement upper bound on both the finite-temperature Kubo Drude weight $D_{\Drude}^{\Kubo}(T)$ and the finite-volume flux curvature (superfluid stiffness) $D_s(T)$ for arbitrary finite-dimensional interacting bosonic, fermionic, or spin Hamiltonians in any spatial dimension $d \ge 1$ and at any temperature $T = \beta^{-1} > 0$ (and its $T \to 0^+$ Gibbs limit):
@@ -70,7 +70,7 @@ D_s(T) \;\le\; D_{\Drude}^{\Kubo}(T) \;=\; D_s(T) + \bar{C}_{JJ}(T) \;\le\; \fra
 \]
 where $b_\mu(\beta) = V^{-1}\langle i[J_x, \mathcal{O}_\mu]\rangle_\beta$ and $M_{\mu\nu}(\beta) = V^{-1}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]]\rangle_\beta \succeq 0$ depend exclusively on static equal-time equilibrium correlators of any finite family of Hermitian test operators $\{\mathcal{O}_\mu\}$. By Kubo's identity, the Bogoliubov--Kubo--Mori (BKM) inner product on the entire range of the Liouvillian $\mathcal{L}_H = i[H,\cdot]$ collapses identically from an imaginary-time integral to these static equal-time commutators, even without time-reversal symmetry. At fixed finite volume $V$, optimizing over all Hermitian $\mathcal{O}$ achieves exact zero-gap saturation to $D_{\Drude}^{\Kubo}(T)$ at every $T>0$ (and $D_s(0)$ for non-degenerate ground states), completing Mazur's orthogonal projection onto $\ker\mathcal{L}_H$ via its exact dual on $\ran\mathcal{L}_H$ and yielding a two-sided static finite-$T$ Drude bracket whenever $D_s(T)\ge 0$. A transverse wavevector ($q_y \ne 0$) sesquilinear extension transfers the bound to the thermodynamic Meissner limit $D_s^{\TD}(T)$ under finite-range locality hypotheses. Four physical applications unify and tighten earlier variational approaches: (i) smooth continuum coordinate phases on the $H^1$ form domain recover Leggett--Saslow and finite-$T$ two-body pair-backflow bounds with an explicit Schur strictness criterion; (ii) on bipartite Hubbard and Bose--Hubbard lattices, an oriented nearest-neighbor doublon-holon dipole cancels the entire spurious $O(t^2/U)$ Mott background of Hazra--Verma--Randeria to $O(t^4/U^3)$, paired with a no-doublon kinetic ceiling $2\delta t$ and an admissible-temperature 2D BKT ceiling; (iii) odd nested Krylov commutators generate a universal Hankel optical-moment hierarchy converging monotonically under Carleman determinacy; and (iv) Bloch-gauge-invariant Berry-projector generators give a non-perturbative finite-$T$ multiband/Chern-band ceiling canceling $100\%$ of non-interacting interband diamagnetic weight. Exact diagonalization, Lanczos, and continuum simulations across 253 numerical calculations (2D Fermi--Hubbard up to $853{,}776$-dimensional $3\times 4$ tori, 2D Bose--Hubbard and extended-BH supersolids, 1D XXZ and $J_1$--$J_2$ chains, 1D large-$U$ Hubbard rings, and 1D interacting continuum bosons) show zero violations, $28.7\times$--$100.3\times$ tightening over bare kinetic bounds in 2D Mott regimes ($>8\times 10^6\times$ at $U=200$ in 1D), static finite-$T$ XXZ Drude brackets down to $\pm 0.61\%$, and $69.6\%$--$99.7\%$ closure of the strongly interacting Leggett gap.\footnotemark[2]
 \end{abstract}
-\footnotetext[2]{Lean formalization forthcoming.}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/lean}}}
 
 \section{Introduction}\label{sec:intro}
 
@@ -102,7 +102,7 @@ Expanding the Helmholtz free energy $F(\theta) = -\beta^{-1}\ln\Tr(e^{-\beta H(\
 D_s(T) \;&\equiv\; \frac{1}{V}\left.\frac{\partial^2 F(\theta)}{\partial\theta^2}\right|_{\theta=0} \nonumber\\
 &=\; \frac{1}{V}\left[\langle K_{xx}\rangle_\beta - \sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 - \beta\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 + \beta\langle J_x\rangle_\beta^2\right].
 \end{align}
-At $T=0$, we define $D_s(0) \equiv \lim_{T\to 0^+} D_s(T)$ and $D_{\Drude}^{\Kubo}(0) \equiv \lim_{T\to 0^+} D_{\Drude}^{\Kubo}(T)$ in the equal-weight ground-state Gibbs limit $\rho_0 = P_0 / d_0$ ($P_0$ the ground-space projector of degeneracy $d_0$). Whenever the ground state is \emph{non-degenerate} ($d_0 = 1$, or more generally when $P_0 J_x P_0 = 0$ and all degenerate ground-state branches share identical second-order curvature $P_0[K_{xx} - 2 J_x Q_0(H-E_0)^{-1}Q_0 J_x]P_0 = c_0 P_0$), the Gibbs limit agrees with the lowest-eigenvalue curvature: $D_s(0) = V^{-1}\partial_\theta^2 E_0(0) = D_{\Drude}^{\Kubo}(0)$. (By contrast, if distinct degenerate ground branches have unequal second-order curvatures---as in $H(\theta)=\operatorname{diag}(0,\theta^2)$ where $P_0 J_x P_0=0$ yet $\lim_{\beta\to\infty} F_\beta''(0) = 1 \ne E_0''(0) = 0$---the thermal limit averages branch curvatures whereas the lowest eigenvalue selects the minimum; and if $P_0 J_x P_0$ has nonzero variance, $\bar{C}_{JJ}(T) \propto \beta \to \infty$ while $D_{\Drude}^{\Kubo}(0)$ remains finite.) Separating the non-degenerate spectral weight from the connected zero-frequency plateau defines
+At $T=0$, we define $D_s(0) \equiv \lim_{T\to 0^+} D_s(T)$ and $D_{\Drude}^{\Kubo}(0) \equiv \lim_{T\to 0^+} D_{\Drude}^{\Kubo}(T)$ in the equal-weight ground-state Gibbs limit $\rho_0 = P_0 / d_0$ ($P_0$ the ground-space projector of degeneracy $d_0$). Here $D_s(0)=-\infty$ is allowed; it occurs exactly when $P_0J_xP_0$ has nonzero variance in $\rho_0$, for example for $H(\theta)=\theta\sigma_z$. Whenever the ground state is \emph{non-degenerate} ($d_0 = 1$, or more generally when $P_0 J_x P_0 = 0$ and all degenerate ground-state branches share identical second-order curvature $P_0[K_{xx} - 2 J_x Q_0(H-E_0)^{-1}Q_0 J_x]P_0 = c_0 P_0$), the Gibbs limit agrees with the lowest-eigenvalue curvature: $D_s(0) = V^{-1}\partial_\theta^2 E_0(0) = D_{\Drude}^{\Kubo}(0)$. (By contrast, if distinct degenerate ground branches have unequal second-order curvatures---as in $H(\theta)=\operatorname{diag}(0,\theta^2)$ where $P_0 J_x P_0=0$ yet $\lim_{\beta\to\infty} F_\beta''(0) = 1 \ne E_0''(0) = 0$---the thermal limit averages branch curvatures whereas the lowest eigenvalue selects the minimum; and if $P_0 J_x P_0$ has nonzero variance, $\bar{C}_{JJ}(T) \propto \beta \to \infty$ while $D_{\Drude}^{\Kubo}(0)$ remains finite.) Separating the non-degenerate spectral weight from the connected zero-frequency plateau defines
 \begin{align}
 \chi_{JJ}^{\mathrm{neq}}(T) &\;\equiv\; \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 \;=\; \frac{2}{\pi}\int_{0^+}^\infty \RePart\sigma_{xx}^{\reg}(\omega,T)\,d\omega \;\ge\; 0, \label{eq:chi_neq}\\
 \bar{C}_{JJ}(T) &\;\equiv\; \frac{\beta}{V}\left(\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 - \langle J_x\rangle_\beta^2\right) \;=\; \lim_{\tau\to\infty}\frac{1}{\tau}\int_0^\tau \frac{\beta}{V}\langle \delta J_x(t)\,\delta J_x(0)\rangle_\beta\,dt \;\ge\; 0. \label{eq:Cbar_def}
@@ -213,7 +213,7 @@ Zero-gap saturation in Theorem~\ref{thm:duality} is strictly a fixed-volume stat
 In the thermodynamic limit, $D_s^{\TD}(T)$ and $D_{\Drude}^{\TD}(T)$ correspond to opposite orders of limits of the connected current-current correlator $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},\omega)$~\cite{ScalapinoWhiteZhang1993}: $D_s^{\TD}(T) = \lim_{q_y\to 0}\lim_{V\to\infty}[V^{-1}\langle K_{xx}\rangle_\beta - \Lambda_{xx}^{\mathrm{conn}}(0,q_y,0)]$, whereas $D_{\Drude}^{\TD}(T)$ takes $\mathbf{q}=\mathbf{0}$ first and $\omega\to 0$. We now show that under finite-range locality hypotheses, our static bound transfers directly to $D_s^{\TD}(T)$.
 
 \begin{theorem}[Transverse Meissner Kernel Bound and Thermodynamic Meissner Limit]\label{thm:transverse}
-Let $\mathbf{q} = (0,q_y,0,\dots) \ne \mathbf{0}$ be any transverse wavevector, $J_x(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} j_x(\mathbf{r})$ ($J_x(\mathbf{q})^\dagger = J_x(-\mathbf{q})$), $\delta J_x(\mathbf{q}) \equiv J_x(\mathbf{q}) - \langle J_x(\mathbf{q})\rangle_\beta \mathbf{1}$, $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) \equiv \langle \delta J_x(\mathbf{q}), \delta J_x(\mathbf{q})\rangle_{\BKM}$, and $\mathcal{O}_\mu(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} o_\mu(\mathbf{r})$ for local Hermitian operators $o_\mu(\mathbf{r})$ of fixed finite support ($\mathcal{O}_\mu(\mathbf{q})^\dagger = \mathcal{O}_\mu(-\mathbf{q})$). Define the complex vector and Hermitian positive-semidefinite matrix
+Let $\mathbf{q} = (0,q_y,0,\dots) \ne \mathbf{0}$ be any transverse wavevector, $J_x(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} j_x(\mathbf{r})$ ($J_x(\mathbf{q})^\dagger = J_x(-\mathbf{q})$), $\delta J_x(\mathbf{q}) \equiv J_x(\mathbf{q}) - \langle J_x(\mathbf{q})\rangle_\beta \mathbf{1}$, $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) \equiv \langle \delta J_x(\mathbf{q}), \delta J_x(\mathbf{q})\rangle_{\BKM}$, and $\mathcal{O}_\mu(\mathbf{q}) = \sum_{\mathbf{r}} e^{-i\mathbf{q}\cdot\mathbf{r}} o_\mu(\mathbf{r})$ for local Hermitian operators $o_\mu(\mathbf{r})$ of fixed finite support (for fermions, of even parity, so that operators with disjoint supports commute) ($\mathcal{O}_\mu(\mathbf{q})^\dagger = \mathcal{O}_\mu(-\mathbf{q})$). Define the complex vector and Hermitian positive-semidefinite matrix
 \begin{equation}\label{eq:bq_Mq}
 b_\mu(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle i[J_x(\mathbf{q}), \mathcal{O}_\mu(-\mathbf{q})]\rangle_\beta \in \mathbb{C}, \qquad M_{\mu\nu}(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle [\mathcal{O}_\mu(-\mathbf{q}), [H, \mathcal{O}_\nu(\mathbf{q})]]\rangle_\beta.
 \end{equation}
@@ -274,7 +274,7 @@ on $\mathcal{Q}(H) = H^1_{\mathrm{sym/asym}}((\mathbb{T}^d)^N)$. By the min-max 
 \[
 U(\theta)^\dagger H(\theta) U(\theta) = H + \theta\big(J_x - A_\Phi\big) + \frac{\theta^2}{2m}\sum_{j=1}^N |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2,
 \]
-where $A_\Phi \equiv \frac{1}{2m}\sum_j (\mathbf{p}_j\cdot\nabla_j\Phi + \nabla_j\Phi\cdot\mathbf{p}_j)$ satisfies $\langle n|A_\Phi|m\rangle = i(E_n - E_m)\langle n|\Phi|m\rangle$ for all eigenstates $|n\rangle, |m\rangle \in \mathcal{Q}(H)$ (hence $\langle A_\Phi\rangle_\beta = 0$). Applying infinite-dimensional Peierls--Bogoliubov free-energy concavity directly gives $F(\theta) \le F(0) + \theta\langle J_x\rangle_\beta + \frac{\theta^2}{2m}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ for all $\theta \in \mathbb{R}$, proving $f_s(T) \le \frac{1}{N}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ immediately. To establish the sharper $f_{\Drude}^{\Kubo}(T)$ bound in infinite dimensions, note that because $\sum_n p_n \langle n|T_0|n\rangle < \infty$, both $\chi_{JJ}^{\mathrm{neq}}(T)$ and the positive spectral sum $\|A_\Phi\|_{\BKM}^2 = \frac{1}{V}\sum_{E_n\ne E_m}\frac{p_n-p_m}{E_m-E_n}|\langle n|A_\Phi|m\rangle|^2 = \frac{1}{mV}\langle\sum_j |\nabla_j\Phi|^2\rangle_\beta < \infty$ converge absolutely. Monotone convergence over finite spectral truncations $P_{\le E}$ gives $\|\Pi_{\overline{\ran\mathcal{L}_H}}\delta J_x - A_\Phi\|_{\BKM}^2 = \chi_{JJ}^{\mathrm{neq}}(T) - 2b(\Phi) + M(\Phi,\Phi) \ge 0$, where $b(\Phi) = -\frac{1}{mV}\langle\sum_j \partial_{x_j}\Phi\rangle_\beta$; subtracting from $K_{xx}/V = N/(mV)$ and multiplying by $mV/N$ proves Eq.~\eqref{eq:continuum_bound}. For item 2, decomposing $\Phi_2 = \Pi_{\mathcal{V}_1}\Phi_2 + \widetilde{\Phi}_2$ with $\widetilde{\Phi}_2 \perp_M \mathcal{V}_1$ diagonalizes the Gram matrix over $\mathcal{V}_1 \oplus \mathbb{R}\widetilde{\Phi}_2$: the optimality of $\Phi_1^*$ gives $b(\widetilde{\Phi}_2) = b(\Phi_2) - M(\Pi_{\mathcal{V}_1}\Phi_2, \Phi_1^*) = b(\Phi_2) - M(\Phi_2, \Phi_1^*) = r(\Phi_2)$. By Cauchy--Schwarz in $\mathcal{H}_{\BKM}$, $|r(\Phi_2)|^2 \le \chi_{JJ}^{\mathrm{neq}} s(\Phi_2)$, so $s(\Phi_2)=0 \implies r(\Phi_2)=0$, and the additional stiffness reduction is $r(\Phi_2)^2 s(\Phi_2)^+ > 0 \iff r(\Phi_2) \ne 0$ (rescaling by $mV/N$ for $\Delta f_s$).
+where $A_\Phi \equiv \frac{1}{2m}\sum_j (\mathbf{p}_j\cdot\nabla_j\Phi + \nabla_j\Phi\cdot\mathbf{p}_j)$ satisfies $\langle n|A_\Phi|m\rangle = i(E_n - E_m)\langle n|\Phi|m\rangle$ for all eigenstates $|n\rangle, |m\rangle \in \mathcal{Q}(H)$ (hence $\langle A_\Phi\rangle_\beta = 0$). The forms of $H(\theta)$ have a common domain and are quadratic in $\theta$, so by $a<1$ they are a self-adjoint holomorphic family of type (B)~\cite{Kato}. With the compact resolvent and the eigenvalue growth above, $\Tr e^{-\beta H(\theta)}$ is real-analytic near $\theta=0$. Hence $F''(0)$ exists, and $F'(0)=\langle J_x\rangle_\beta$. Applying infinite-dimensional Peierls--Bogoliubov free-energy concavity directly gives $F(\theta) \le F(0) + \theta\langle J_x\rangle_\beta + \frac{\theta^2}{2m}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ for all $\theta \in \mathbb{R}$, proving $f_s(T) \le \frac{1}{N}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ immediately. To establish the sharper $f_{\Drude}^{\Kubo}(T)$ bound in infinite dimensions, note that because $\sum_n p_n \langle n|T_0|n\rangle < \infty$, both $\chi_{JJ}^{\mathrm{neq}}(T)$ and the positive spectral sum $\|A_\Phi\|_{\BKM}^2 = \frac{1}{V}\sum_{E_n\ne E_m}\frac{p_n-p_m}{E_m-E_n}|\langle n|A_\Phi|m\rangle|^2 = \frac{1}{mV}\langle\sum_j |\nabla_j\Phi|^2\rangle_\beta < \infty$ converge absolutely. Monotone convergence over finite spectral truncations $P_{\le E}$ gives $\|\Pi_{\overline{\ran\mathcal{L}_H}}\delta J_x - A_\Phi\|_{\BKM}^2 = \chi_{JJ}^{\mathrm{neq}}(T) - 2b(\Phi) + M(\Phi,\Phi) \ge 0$, where $b(\Phi) = -\frac{1}{mV}\langle\sum_j \partial_{x_j}\Phi\rangle_\beta$; subtracting from $K_{xx}/V = N/(mV)$ and multiplying by $mV/N$ proves Eq.~\eqref{eq:continuum_bound}. For item 2, decomposing $\Phi_2 = \Pi_{\mathcal{V}_1}\Phi_2 + \widetilde{\Phi}_2$ with $\widetilde{\Phi}_2 \perp_M \mathcal{V}_1$ diagonalizes the Gram matrix over $\mathcal{V}_1 \oplus \mathbb{R}\widetilde{\Phi}_2$: the optimality of $\Phi_1^*$ gives $b(\widetilde{\Phi}_2) = b(\Phi_2) - M(\Pi_{\mathcal{V}_1}\Phi_2, \Phi_1^*) = b(\Phi_2) - M(\Phi_2, \Phi_1^*) = r(\Phi_2)$. By Cauchy--Schwarz in $\mathcal{H}_{\BKM}$, $|r(\Phi_2)|^2 \le \chi_{JJ}^{\mathrm{neq}} s(\Phi_2)$, so $s(\Phi_2)=0 \implies r(\Phi_2)=0$, and the additional stiffness reduction is $r(\Phi_2)^2 s(\Phi_2)^+ > 0 \iff r(\Phi_2) \ne 0$ (rescaling by $mV/N$ for $\Delta f_s$).
 \end{proof}
 
 \subsection{Interaction-Commuting Mott Cancellation and Strong-Coupling Doped Estimate}\label{sec:thm5}
@@ -293,7 +293,7 @@ Let $H(\theta) = H_{\kin}(\theta) + H_{\mathrm{int}}(\hat{\mathbf{n}})$ as above
 \begin{equation}\label{eq:O1_def}
 \mathcal{O}_1 \;\equiv\; \sum_i \big(h_i d_{i+\hat{x}} - d_i h_{i+\hat{x}}\big),
 \end{equation}
-where $d_i = n_{i\uparrow}n_{i\downarrow}$, $h_i = (1-n_{i\uparrow})(1-n_{i\downarrow})$ for spin-$1/2$ fermions, or $d_i = \mathbf{1}_{n_i=n_0+1}$, $h_i = \mathbf{1}_{n_i=n_0-1}$ for bosons at integer filling $n_0$ (requiring $L_x \ge 3$ under periodic boundary conditions so $i+\hat{x} \not\equiv i-\hat{x}$ and $\mathcal{O}_1 \not\equiv 0$, or open boundary conditions for $L_x \ge 2$). For the pure on-site Hubbard or Bose--Hubbard model ($V_{ij}=0, \mu_i=0$) in a non-degenerate half-filled (or integer-filled) Mott ground state at $U \gg t$ on any $d$-dimensional bipartite hypercubic lattice,
+where $d_i = n_{i\uparrow}n_{i\downarrow}$, $h_i = (1-n_{i\uparrow})(1-n_{i\downarrow})$ for spin-$1/2$ fermions, or $d_i = \mathbf{1}_{n_i=n_0+1}$, $h_i = \mathbf{1}_{n_i=n_0-1}$ for bosons at integer filling $n_0$ (requiring $L_x \ge 3$ under periodic boundary conditions so $i+\hat{x} \not\equiv i-\hat{x}$ and $\mathcal{O}_1 \not\equiv 0$, or open boundary conditions for $L_x \ge 2$). For the pure on-site Hubbard or Bose--Hubbard model ($V_{ij}=0, \mu_i=0$) at fixed particle number $N=V$ (or $N=n_0V$ for bosons), in a non-degenerate half-filled (or integer-filled) Mott ground state at $U \gg t > 0$ on any $d$-dimensional bipartite hypercubic lattice (with periodic boundary conditions every side is even, so $L_x\ge 4$),
 \begin{equation}\label{eq:mott_cancel}
 \frac{1}{V}\langle K_{xx}\rangle \;=\; b_1 \;=\; M_{11} \;=\; \frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle + O\!\left(\frac{t^4}{U^3}\right),
 \end{equation}
@@ -301,12 +301,12 @@ so the single-operator Dual-Mazur ceiling cancels the entire spurious $O(t^2/U)$
 \begin{equation}\label{eq:mott_residual}
 D_s(0) \;\le\; \frac{1}{V}\langle K_{xx}\rangle - b_1^2 M_{11}^{+} \;=\; O\!\left(\frac{t^4}{U^3}\right),
 \end{equation}
-using the scalar Moore--Penrose convention $0^2 \cdot 0^{+} \equiv 0$ (where the $O(t^4/U^3)$ estimate holds at fixed finite volume $V$ in the non-degenerate perturbative expansion).
+using the scalar Moore--Penrose convention $0^2 \cdot 0^{+} \equiv 0$ (where the $O(t^4/U^3)$ estimate holds at fixed finite volume $V$ in the non-degenerate perturbative expansion). In Eq.~\eqref{eq:mott_cancel} the three quantities $V^{-1}\langle K_{xx}\rangle$, $b_1$ and $M_{11}$ agree up to $O(t^4/U^3)$, not exactly.
 \end{enumerate}
 \end{theorem}
 
 \begin{proof}
-Item 1 follows immediately because any diagonal operator in the occupation basis commutes with $H_{\mathrm{int}}(\hat{\mathbf{n}})$. For item 2, write the strong-coupling ground state as $|\Psi_{\mathrm{GS}}\rangle = |\Psi_0\rangle - U^{-1} P_1 H_{\kin}|\Psi_0\rangle + O(t^2/U^2)$, where $P_0|\Psi_0\rangle = |\Psi_0\rangle$ has uniform filling ($d_i=h_i=0$) and $P_1$ projects onto single nearest-neighbor doublon-holon pairs of energy $U$. Writing $H_{\kin,x} = -t\sum_i(T_{i,x}^+ + T_{i,x}^-)$ with $T_{i,x}^+ = \sum_\sigma c_{i+\hat{x},\sigma}^\dagger c_{i\sigma}$ and $J_x = it\sum_i(T_{i,x}^+ - T_{i,x}^-)$, the forward hop $T_{i,x}^+$ acting on $|\Psi_0\rangle$ creates a holon at $i$ and a doublon at $i+\hat{x}$ ($h_i d_{i+\hat{x}} = 1$). Because $L_x \ge 3$, no wrap-around cancellation occurs, so $\mathcal{O}_1 P_0 = 0$, $\mathcal{O}_1 T_{i,x}^\pm|\Psi_0\rangle = \pm T_{i,x}^\pm|\Psi_0\rangle$, and for every transverse bond $\alpha \ne x$, a transverse dipole in $P_1 H_{\kin,\alpha}|\Psi_0\rangle$ has separation $\pm\hat{\mathbf{e}}_\alpha \ne \pm\hat{\mathbf{e}}_x$, whence $\mathcal{O}_1 P_1 H_{\kin,\alpha}|\Psi_0\rangle = 0$ identically. Evaluating $\langle K_{xx}\rangle$, $b_1 = V^{-1}\langle i[J_x,\mathcal{O}_1]\rangle$, and $M_{11} = V^{-1}\langle[\mathcal{O}_1,[H_{\kin},\mathcal{O}_1]]\rangle$ to $O(t^2/U)$ gives all three equal to $+\frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle$, and on a bipartite lattice $P_1^{\mathrm{nn}} H_{\kin} P_1^{\mathrm{nn}} = 0$ eliminates all $O(t^3/U^2)$ terms, proving Eqs.~\eqref{eq:mott_cancel}--\eqref{eq:mott_residual}.
+Item 1 follows immediately because any diagonal operator in the occupation basis commutes with $H_{\mathrm{int}}(\hat{\mathbf{n}})$. For item 2, write the strong-coupling ground state as $|\Psi_{\mathrm{GS}}\rangle = |\Psi_0\rangle - U^{-1} P_1 H_{\kin}|\Psi_0\rangle + O(t^2/U^2)$, where $P_0|\Psi_0\rangle = |\Psi_0\rangle$ has uniform filling ($d_i=h_i=0$) and $P_1$ projects onto single nearest-neighbor doublon-holon pairs of energy $U$. Writing $H_{\kin,x} = -t\sum_i(T_{i,x}^+ + T_{i,x}^-)$ with $T_{i,x}^+ = \sum_\sigma c_{i+\hat{x},\sigma}^\dagger c_{i\sigma}$ and $J_x = it\sum_i(T_{i,x}^+ - T_{i,x}^-)$, the forward hop $T_{i,x}^+$ acting on $|\Psi_0\rangle$ creates a holon at $i$ and a doublon at $i+\hat{x}$ ($h_i d_{i+\hat{x}} = 1$). Because $L_x \ge 3$, no wrap-around cancellation occurs, so $\mathcal{O}_1 P_0 = 0$, $\mathcal{O}_1 T_{i,x}^\pm|\Psi_0\rangle = \pm T_{i,x}^\pm|\Psi_0\rangle$, and for every transverse bond $\alpha \ne x$, a transverse dipole in $P_1 H_{\kin,\alpha}|\Psi_0\rangle$ has separation $\pm\hat{\mathbf{e}}_\alpha \ne \pm\hat{\mathbf{e}}_x$, whence $\mathcal{O}_1 P_1 H_{\kin,\alpha}|\Psi_0\rangle = 0$ identically. Evaluating $\langle K_{xx}\rangle$, $b_1 = V^{-1}\langle i[J_x,\mathcal{O}_1]\rangle$, and $M_{11} = V^{-1}\langle[\mathcal{O}_1,[H_{\kin},\mathcal{O}_1]]\rangle$ to $O(t^2/U)$ gives all three equal to $+\frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle$, and on a bipartite lattice $P_1^{\mathrm{nn}} H_{\kin} P_1^{\mathrm{nn}} = 0$ eliminates all $O(t^3/U^2)$ terms, proving Eq.~\eqref{eq:mott_cancel}. At fixed volume the leading term is at least a positive multiple of $t^2/U$: if the hops along $x$ annihilated $|\Psi_0\rangle$, rotating the spins on every other layer perpendicular to $x$ by $\pi$ about a suitable axis would lower the second-order energy; for bosons every hop acts nontrivially on the uniform state. So $b_1^2M_{11}^{+}$ equals $V^{-1}\langle K_{xx}\rangle$ up to $O(t^4/U^3)$, which proves Eq.~\eqref{eq:mott_residual}.
 \end{proof}
 
 \begin{remark}[Non-bipartite lattices, additional interactions, and higher-order residuals]\label{rem:mott_caveats}
@@ -316,7 +316,7 @@ Item 1 follows immediately because any diagonal operator in the occupation basis
 \begin{proposition}[No-Doublon Kinetic Ceiling and Admissible-Temperature 2D $T_{\BKT}$ Bound]\label{prop:uemura}
 \leavevmode
 \begin{enumerate}
-\item \textbf{Exact no-doublon kinetic ceiling.} On any $d$-dimensional periodic hypercubic lattice of volume $V$, for any state $|\Psi_0\rangle$ in the no-doublon subspace $P_0$ of the spin-$1/2$ Fermi--Hubbard model with $N_h = \delta V$ holes ($\delta \in [0,1]$),
+\item \textbf{Exact no-doublon kinetic ceiling.} On any $d$-dimensional periodic hypercubic lattice of volume $V$ with $L_x\ge 2$, and for hopping $t\ge 0$, for any state $|\Psi_0\rangle$ in the no-doublon subspace $P_0$ of the spin-$1/2$ Fermi--Hubbard model with $N_h = \delta V$ holes ($\delta \in [0,1]$),
 \begin{equation}\label{eq:nodoublon_kin}
 \frac{1}{V}\langle\Psi_0| P_0 K_{xx} P_0 |\Psi_0\rangle \;\le\; 2\delta t.
 \end{equation}
@@ -384,7 +384,7 @@ Fix an intra-unit-cell orbital embedding $\boldsymbol{\tau}_\alpha$ and smooth c
 \begin{equation}\label{eq:intraband_exact}
 \frac{1}{V}\left\langle K_{xx}^{(0)} - 2i[J_x^{(0)}, \mathcal{O}_{\inter}] + [\mathcal{O}_{\inter}, [H_0, \mathcal{O}_{\inter}]]\right\rangle_\beta \;=\; \frac{1}{V}\sum_{\mathbf{k},n} \big(\partial_{k_x}^2 \varepsilon_n(\mathbf{k})\big)\,\langle c_{\mathbf{k}n}^\dagger c_{\mathbf{k}n}\rangle_\beta,
 \end{equation}
-which vanishes identically for strictly flat bands ($\partial_{k_x}^2 \varepsilon_n \equiv 0$).
+where $c_{\mathbf{k}n}^\dagger c_{\mathbf{k}n}$ stands for $c_{\mathbf{k}}^\dagger P_n(\mathbf{k})c_{\mathbf{k}}$, the total occupation of the band when it is degenerate. This vanishes identically for strictly flat bands ($\partial_{k_x}^2 \varepsilon_n \equiv 0$).
 \end{theorem}
 
 \begin{proof}
@@ -546,9 +546,351 @@ Several explicit structural boundaries frame our results: (i) the combined two-s
 \end{itemize}
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
 
-\bibliographystyle{unsrtnat}
-\bibliography{references}
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Kohn(1964)]{Kohn1964}
+Walter Kohn.
+\newblock {Theory of the Insulating State}.
+\newblock \emph{Physical Review}, 133:\penalty0 A171--A181, 1964.
+\newblock \doi{10.1103/PhysRev.133.A171}.
+
+\bibitem[Shastry and Sutherland(1990)]{ShastrySutherland1990}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock {Twisted boundary conditions and effective mass in Heisenberg-Ising
+  and Hubbard rings}.
+\newblock \emph{Physical Review Letters}, 65:\penalty0 243--246, 1990.
+\newblock \doi{10.1103/PhysRevLett.65.243}.
+
+\bibitem[Scalapino et~al.(1992)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1992}
+D.~J. Scalapino, S.~R. White, and S.~C. Zhang.
+\newblock {Superfluid density and the Drude weight of the Hubbard model}.
+\newblock \emph{Physical Review Letters}, 68:\penalty0 2830--2833, 1992.
+\newblock \doi{10.1103/PhysRevLett.68.2830}.
+
+\bibitem[Scalapino et~al.(1993)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1993}
+Douglas~J. Scalapino, Steven~R. White, and Shoucheng Zhang.
+\newblock {Insulator, metal, or superconductor: The criteria}.
+\newblock \emph{Physical Review B}, 47:\penalty0 7995--8007, 1993.
+\newblock \doi{10.1103/PhysRevB.47.7995}.
+
+\bibitem[Nelson and Kosterlitz(1977)]{NelsonKosterlitz1977}
+David~R. Nelson and J.~M. Kosterlitz.
+\newblock {Universal Jump in the Superfluid Density of Two-Dimensional
+  Superfluids}.
+\newblock \emph{Physical Review Letters}, 39:\penalty0 1201--1205, 1977.
+\newblock \doi{10.1103/PhysRevLett.39.1201}.
+
+\bibitem[Emery and Kivelson(1995)]{EmeryKivelson1995}
+V.~J. Emery and S.~A. Kivelson.
+\newblock {Importance of phase fluctuations in superconductors with small
+  superfluid density}.
+\newblock \emph{Nature}, 374:\penalty0 434--437, 1995.
+\newblock \doi{10.1038/374434a0}.
+
+\bibitem[Hazra et~al.(2019)Hazra, Verma, and Randeria]{HazraVermaRanderia2019}
+Tamaghna Hazra, Nishchhal Verma, and Mohit Randeria.
+\newblock {Bounds on the Superconducting Transition Temperature: Applications
+  to Twisted Bilayer Graphene and Cold Atoms}.
+\newblock \emph{Physical Review X}, 9:\penalty0 031049, 2019.
+\newblock \doi{10.1103/PhysRevX.9.031049}.
+
+\bibitem[Mazur(1969)]{Mazur1969}
+P.~Mazur.
+\newblock {Non-ergodicity of phase functions in certain systems}.
+\newblock \emph{Physica}, 43:\penalty0 533--545, 1969.
+\newblock \doi{10.1016/0031-8914(69)90185-2}.
+
+\bibitem[Suzuki(1971)]{Suzuki1971}
+M.~Suzuki.
+\newblock {Ergodicity, constants of motion, and bounds for susceptibilities}.
+\newblock \emph{Physica}, 51:\penalty0 277--291, 1971.
+\newblock \doi{10.1016/0031-8914(71)90226-6}.
+
+\bibitem[Castella et~al.(1995)Castella, Zotos, and
+  Prelovšek]{CastellaZotosPrelovsek1995}
+H.~Castella, X.~Zotos, and P.~Prelovšek.
+\newblock {Integrability and Ideal Conductance at Finite Temperatures}.
+\newblock \emph{Physical Review Letters}, 74:\penalty0 972--975, 1995.
+\newblock \doi{10.1103/PhysRevLett.74.972}.
+
+\bibitem[Zotos et~al.(1997)Zotos, Naef, and Prelovsek]{ZotosNaefPrelovsek1997}
+X.~Zotos, F.~Naef, and P.~Prelovsek.
+\newblock {Transport and conservation laws}.
+\newblock \emph{Physical Review B}, 55:\penalty0 11029--11032, 1997.
+\newblock \doi{10.1103/PhysRevB.55.11029}.
+
+\bibitem[Prosen(1999)]{Prosen1999}
+Tomaž Prosen.
+\newblock {Ergodic properties of a generic nonintegrable quantum many-body
+  system in the thermodynamic limit}.
+\newblock \emph{Physical Review E}, 60:\penalty0 3949--3968, 1999.
+\newblock \doi{10.1103/PhysRevE.60.3949}.
+
+\bibitem[Prosen(2011)]{Prosen2011}
+Tomaž Prosen.
+\newblock {Open $XXZ$ Spin Chain: Nonequilibrium Steady State and a Strict
+  Bound on Ballistic Transport}.
+\newblock \emph{Physical Review Letters}, 106:\penalty0 217206, 2011.
+\newblock \doi{10.1103/PhysRevLett.106.217206}.
+
+\bibitem[Ilievski and Prosen(2013)]{IlievskiProsen2013}
+Enej Ilievski and Tomaž Prosen.
+\newblock {Thermodyamic Bounds on Drude Weights in Terms of Almost-conserved
+  Quantities}.
+\newblock \emph{Communications in Mathematical Physics}, 318:\penalty0
+  809--830, 2013.
+\newblock \doi{10.1007/s00220-012-1599-4}.
+
+\bibitem[Bertini et~al.(2021)Bertini, Heidrich-Meisner, Karrasch, Prosen,
+  Steinigeweg, and Žnidarič]{Bertini2021}
+B.~Bertini, F.~Heidrich-Meisner, C.~Karrasch, T.~Prosen, R.~Steinigeweg, and
+  M.~Žnidarič.
+\newblock {Finite-temperature transport in one-dimensional quantum lattice
+  models}.
+\newblock \emph{Reviews of Modern Physics}, 93:\penalty0 025003, 2021.
+\newblock \doi{10.1103/RevModPhys.93.025003}.
+
+\bibitem[Leggett(1970)]{Leggett1970}
+A.~J. Leggett.
+\newblock {Can a Solid Be ``Superfluid''?}
+\newblock \emph{Physical Review Letters}, 25:\penalty0 1543--1546, 1970.
+\newblock \doi{10.1103/PhysRevLett.25.1543}.
+
+\bibitem[Leggett(1998)]{Leggett1998}
+A.~J. Leggett.
+\newblock {On the Superfluid Fraction of an Arbitrary Many-Body System at T=0}.
+\newblock \emph{Journal of Statistical Physics}, 93:\penalty0 927--941, 1998.
+\newblock \doi{10.1023/b:joss.0000033170.38619.6c}.
+
+\bibitem[Saslow(1976)]{Saslow1976}
+W.~M. Saslow.
+\newblock {Superfluidity of Periodic Solids}.
+\newblock \emph{Physical Review Letters}, 36:\penalty0 1151--1154, 1976.
+\newblock \doi{10.1103/PhysRevLett.36.1151}.
+
+\bibitem[Saslow et~al.(2007)Saslow, Galli, and Reatto]{SaslowGalliReatto2007}
+W.~M. Saslow, D.~E. Galli, and L.~Reatto.
+\newblock {Two-Body Correlations and the Superfluid Fraction for Nonuniform
+  Systems}.
+\newblock \emph{Journal of Low Temperature Physics}, 149:\penalty0 53--63,
+  2007.
+\newblock \doi{10.1007/s10909-007-9501-z}.
+
+\bibitem[Dalfovo and Stringari(1992)]{DalfovoStringari1992}
+F.~Dalfovo and S.~Stringari.
+\newblock {Static response function for longitudinal and transverse excitations
+  in superfluid helium}.
+\newblock \emph{Physical Review B}, 46:\penalty0 13991--13996, 1992.
+\newblock \doi{10.1103/PhysRevB.46.13991}.
+
+\bibitem[Giuliani and Vignale(2005)]{GiulianiVignale2005}
+Gabriele Giuliani and Giovanni Vignale.
+\newblock \emph{{Quantum Theory of the Electron Liquid}}.
+\newblock Cambridge University Press, 2005.
+\newblock \doi{10.1017/CBO9780511619915}.
+
+\bibitem[Paramekanti et~al.(1998)Paramekanti, Trivedi, and
+  Randeria]{Paramekanti1998}
+Arun Paramekanti, Nandini Trivedi, and Mohit Randeria.
+\newblock {Upper bounds on the superfluid stiffness of disordered systems}.
+\newblock \emph{Physical Review B}, 57:\penalty0 11639--11647, 1998.
+\newblock \doi{10.1103/PhysRevB.57.11639}.
+
+\bibitem[Bruno(2013)]{Bruno2013}
+Patrick Bruno.
+\newblock {Impossibility of Spontaneously Rotating Time Crystals: A No-Go
+  Theorem}.
+\newblock \emph{Physical Review Letters}, 111:\penalty0 070402, 2013.
+\newblock \doi{10.1103/PhysRevLett.111.070402}.
+
+\bibitem[Biagioni et~al.(2024)Biagioni, Antolini, Donelli, Pezzè, Smerzi,
+  Fattori, Fioretti, Gabbanini, Inguscio, Tanzi, and Modugno]{Biagioni2024}
+G.~Biagioni, N.~Antolini, B.~Donelli, L.~Pezzè, A.~Smerzi, M.~Fattori,
+  A.~Fioretti, C.~Gabbanini, M.~Inguscio, L.~Tanzi, and G.~Modugno.
+\newblock {Measurement of the superfluid fraction of a supersolid by Josephson
+  effect}.
+\newblock \emph{Nature}, 629:\penalty0 773--777, 2024.
+\newblock \doi{10.1038/s41586-024-07361-9}.
+
+\bibitem[Pérez-Cruz et~al.(2025)Pérez-Cruz, Astrakharchik, and
+  Massignan]{PerezCruz2025}
+Daniel Pérez-Cruz, Grigori~E. Astrakharchik, and Pietro Massignan.
+\newblock {Superfluid fraction of interacting bosonic gases}.
+\newblock \emph{Physical Review A}, 111:\penalty0 L011302, 2025.
+\newblock \doi{10.1103/PhysRevA.111.L011302}.
+
+\bibitem[Pizzino et~al.(2025)Pizzino, Pan, Giamarchi, and
+  Yao]{PizzinoGiamarchiYao2025}
+Lorenzo Pizzino, Haocong Pan, Thierry Giamarchi, and Hepeng Yao.
+\newblock {Leggett's bound and superfluidity in strongly interacting bosons},
+  2025.
+
+\bibitem[Verma et~al.(2021)Verma, Hazra, and Randeria]{VermaHazraRanderia2021}
+Nishchhal Verma, Tamaghna Hazra, and Mohit Randeria.
+\newblock {Optical spectral weight, phase stiffness, and $T_c$ bounds for
+  trivial and topological flat band superconductors}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118:\penalty0
+  e2106744118, 2021.
+\newblock \doi{10.1073/pnas.2106744118}.
+
+\bibitem[Tamura and Yokoyama(2015)]{TamuraYokoyama2015}
+Shun Tamura and Hisatoshi Yokoyama.
+\newblock {Drude and Superconducting Weights and Mott Transitions in Variation
+  Theory}.
+\newblock \emph{Journal of the Physical Society of Japan}, 84:\penalty0 064707,
+  2015.
+\newblock \doi{10.7566/JPSJ.84.064707}.
+
+\bibitem[Peotta and Törmä(2015)]{PeottaTorma2015}
+Sebastiano Peotta and Päivi Törmä.
+\newblock {Superfluidity in topologically nontrivial flat bands}.
+\newblock \emph{Nature Communications}, 6:\penalty0 8944, 2015.
+\newblock \doi{10.1038/ncomms9944}.
+
+\bibitem[Xie et~al.(2020)Xie, Song, Lian, and Bernevig]{XieBernevig2020}
+Fang Xie, Zhida Song, Biao Lian, and B.~Andrei Bernevig.
+\newblock {Topology-Bounded Superfluid Weight in Twisted Bilayer Graphene}.
+\newblock \emph{Physical Review Letters}, 124:\penalty0 167002, 2020.
+\newblock \doi{10.1103/PhysRevLett.124.167002}.
+
+\bibitem[Herzog-Arbeitman et~al.(2022)Herzog-Arbeitman, Peri, Schindler, Huber,
+  and Bernevig]{HerzogArbeitman2022}
+Jonah Herzog-Arbeitman, Valerio Peri, Frank Schindler, Sebastian~D. Huber, and
+  B.~Andrei Bernevig.
+\newblock {Superfluid Weight Bounds from Symmetry and Quantum Geometry in Flat
+  Bands}.
+\newblock \emph{Physical Review Letters}, 128:\penalty0 087002, 2022.
+\newblock \doi{10.1103/PhysRevLett.128.087002}.
+
+\bibitem[Gao et~al.(2026)Gao, Han, and Khalaf]{GaoHanKhalaf2026}
+Qiang Gao, Zhaoyu Han, and Eslam Khalaf.
+\newblock {Bootstrapping Flatband Superconductors: Rigorous Lower Bounds on
+  Superfluid Stiffness}.
+\newblock \emph{Physical Review Letters}, 136:\penalty0 076503, 2026.
+\newblock \doi{10.1103/gw85-5r92}.
+
+\bibitem[Prijon et~al.(2026)Prijon, Huber, and
+  Huhtinen]{PrijonHuberHuhtinen2026}
+Tijan Prijon, Sebastian~D. Huber, and Kukka-Emilia Huhtinen.
+\newblock {Superfluid stiffness of superconductors with delicate topology}.
+\newblock \emph{Physical Review B}, 113:\penalty0 064504, 2026.
+\newblock \doi{10.1103/mxk6-mmym}.
+
+\bibitem[Mao and Chowdhury(2023)]{MaoChowdhury2023}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Diamagnetic response and phase stiffness for interacting isolated
+  narrow bands}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 120:\penalty0
+  e2217816120, 2023.
+\newblock \doi{10.1073/pnas.2217816120}.
+
+\bibitem[Mao and Chowdhury(2024)]{MaoChowdhury2024}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Upper bounds on superconducting and excitonic phase stiffness for
+  interacting isolated narrow bands}.
+\newblock \emph{Physical Review B}, 109:\penalty0 024507, 2024.
+\newblock \doi{10.1103/PhysRevB.109.024507}.
+
+\bibitem[Nebendahl(2015)]{Nebendahl2015}
+Volckmar Nebendahl.
+\newblock {Time Averaged Density Matrix as an Optimization Problem}, 2015.
+
+\bibitem[Sels and Polkovnikov(2017)]{SelsPolkovnikov2017}
+Dries Sels and Anatoli Polkovnikov.
+\newblock {Minimizing irreversible losses in quantum systems by local
+  counterdiabatic driving}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114, 2017.
+\newblock \doi{10.1073/pnas.1619826114}.
+
+\bibitem[Claeys et~al.(2019)Claeys, Pandey, Sels, and Polkovnikov]{Claeys2019}
+Pieter~W. Claeys, Mohit Pandey, Dries Sels, and Anatoli Polkovnikov.
+\newblock {Floquet-Engineering Counterdiabatic Protocols in Quantum Many-Body
+  Systems}.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 090602, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.090602}.
+
+\bibitem[Kubo(1957)]{Kubo1957}
+Ryogo Kubo.
+\newblock {Statistical-Mechanical Theory of Irreversible Processes. I. General
+  Theory and Simple Applications to Magnetic and Conduction Problems}.
+\newblock \emph{Journal of the Physical Society of Japan}, 12:\penalty0
+  570--586, 1957.
+\newblock \doi{10.1143/jpsj.12.570}.
+
+\bibitem[Rigol and Shastry(2008)]{RigolShastry2008}
+Marcos Rigol and B.~Sriram Shastry.
+\newblock {Drude weight in systems with open boundary conditions}.
+\newblock \emph{Physical Review B}, 77:\penalty0 161101, 2008.
+\newblock \doi{10.1103/PhysRevB.77.161101}.
+
+\bibitem[Takasan et~al.(2023)Takasan, Oshikawa, and
+  Watanabe]{TakasanOshikawaWatanabe2023}
+Kazuaki Takasan, Masaki Oshikawa, and Haruki Watanabe.
+\newblock {Drude weights in one-dimensional systems with a single defect}.
+\newblock \emph{Physical Review B}, 107:\penalty0 075141, 2023.
+\newblock \doi{10.1103/PhysRevB.107.075141}.
+
+\bibitem[Kato(1976)]{Kato}
+Tosio Kato.
+\newblock \emph{{Perturbation Theory for Linear Operators}}.
+\newblock Springer-Verlag, Berlin, 2nd edition, 1976.
+\newblock \doi{10.1007/978-3-642-66282-9}.
+\newblock Chapter VII, Section 4.2.
+
+\bibitem[Uemura et~al.(1989)Uemura, Luke, Sternlieb, Brewer, Carolan, Hardy,
+  Kadono, Kempton, Kiefl, Kreitzman, Mulhern, Riseman, Williams, Yang, Uchida,
+  Takagi, Gopalakrishnan, Sleight, Subramanian, Chien, Cieplak, Xiao, Lee,
+  Statt, Stronach, Kossler, and Yu]{Uemura1989}
+Y.~J. Uemura, G.~M. Luke, B.~J. Sternlieb, J.~H. Brewer, J.~F. Carolan, W.~N.
+  Hardy, R.~Kadono, J.~R. Kempton, R.~F. Kiefl, S.~R. Kreitzman, P.~Mulhern,
+  T.~M. Riseman, D.~Ll. Williams, B.~X. Yang, S.~Uchida, H.~Takagi,
+  J.~Gopalakrishnan, A.~W. Sleight, M.~A. Subramanian, C.~L. Chien, M.~Z.
+  Cieplak, Gang Xiao, V.~Y. Lee, B.~W. Statt, C.~E. Stronach, W.~J. Kossler,
+  and X.~H. Yu.
+\newblock {Universal Correlations between $T_c$ and $n_s/m^*$ (Carrier Density
+  over Effective Mass) in High-$T_c$ Cuprate Superconductors}.
+\newblock \emph{Physical Review Letters}, 62:\penalty0 2317--2320, 1989.
+\newblock \doi{10.1103/PhysRevLett.62.2317}.
+
+\bibitem[Parker et~al.(2019)Parker, Cao, Avdoshkin, Scaffidi, and
+  Altman]{Parker2019}
+Daniel~E. Parker, Xiangyu Cao, Alexander Avdoshkin, Thomas Scaffidi, and Ehud
+  Altman.
+\newblock {A Universal Operator Growth Hypothesis}.
+\newblock \emph{Physical Review X}, 9:\penalty0 041017, 2019.
+\newblock \doi{10.1103/PhysRevX.9.041017}.
+
+\bibitem[Avdoshkin and Dymarsky(2020)]{AvdoshkinDymarsky2020}
+Alexander Avdoshkin and Anatoly Dymarsky.
+\newblock {Euclidean operator growth and quantum chaos}.
+\newblock \emph{Physical Review Research}, 2:\penalty0 043234, 2020.
+\newblock \doi{10.1103/PhysRevResearch.2.043234}.
+
+\bibitem[Simon(1998)]{BSimonMoment1998}
+Barry Simon.
+\newblock {The Classical Moment Problem as a Self-Adjoint Finite Difference
+  Operator}.
+\newblock \emph{Advances in Mathematics}, 137:\penalty0 82--203, 1998.
+\newblock \doi{10.1006/aima.1998.1728}.
+
+\bibitem[Liu et~al.(2026)Liu, Ma, Changlani, Phillips, and
+  Bernevig]{LiuBernevig2026}
+Shuo Liu, Yuhao Ma, Hitesh~J. Changlani, Philip~W. Phillips, and B.~Andrei
+  Bernevig.
+\newblock {Transport and Temperature: Exact Spectrum and Drude Weight for the
+  One-Dimensional Infinite- U Hubbard Model}.
+\newblock \emph{Physical Review Letters}, 137:\penalty0 166501, 2026.
+\newblock \doi{10.1103/2fwz-cw5h}.
+
+\end{thebibliography}
 
 \end{document}
