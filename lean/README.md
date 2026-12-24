@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-12-24-000210](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000210&version=1).**
+
+The formalized main theorems are proved, given a short step of this paper's own proof (input and scope exceptions listed below; zero custom Lean axioms).
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 24, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_static_correlators_mazur_superfluidity/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: Static Correlators Complete Mazur's (1969) Inequality and Cap Superfluidity
 
 This folder proves Lemma 1, Theorems 1 to 7 and Proposition 1 of the paper.
