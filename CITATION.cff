@@ -1,13 +1,13 @@
 cff-version: 1.2.0
 message: "If you cite this paper, please use the metadata below."
 type: article
-title: "Static Correlators Complete Mazur's (1969) Inequality and Cap Superfluidity"
+title: "Mazur's (1969) Floor Has an Exact Ceiling, and It Caps Superfluidity"
 authors:
   - family-names: Goel
     given-names: Dave
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "v2"
-date-released: 2026-12-24
+version: "v3"
+date-released: 2026-12-29
 doi: "10.5281/zenodo.25489972"
 identifiers:
   - type: doi

@@ -1,0 +1,1328 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm,booktabs,enumitem,graphicx,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage{array}
+\usepackage{placeins}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Mazur's (1969) Floor Has an Exact Ceiling, and It Caps Superfluidity},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+\newtheorem{conjecture}{Conjecture}[section]
+\newtheorem{question}[conjecture]{Open Question}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+\newcommand{\ImPart}{\operatorname{Im}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\BKM}{\mathrm{BKM}}
+\newcommand{\Drude}{\mathrm{Drude}}
+\newcommand{\Kubo}{\mathrm{Kubo}}
+\newcommand{\BKT}{\mathrm{BKT}}
+\newcommand{\TD}{\mathrm{TD}}
+\newcommand{\HVR}{\mathrm{HVR}}
+\newcommand{\inter}{\mathrm{inter}}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\kin}{\mathrm{kin}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\ext}{\mathrm{ext}}
+
+\title[Mazur's Floor Has an Exact Ceiling]{Mazur's (1969) Floor Has an Exact Ceiling,\\ and It Caps Superfluidity}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82B10; Secondary 82B20, 82D55, 81V70}
+\keywords{Mazur's inequality, Bogoliubov--Kubo--Mori inner product, Drude weight, superfluid stiffness, Berezinskii--Kosterlitz--Thouless transition, Mott insulator}
+
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.8}
+
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.4\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25489973}{December 21, 2026, 13:15 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/SWCVI.KKWMM}{mathpreprints.org/SWCVI.KKWMM}
+\end{center}
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/SWCVI.KKWMM}{mathpreprints.org/SWCVI.KKWMM} and \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,nosep,after=\vspace{-0.2\baselineskip}]
+\item \textbf{2026-12-21, 13:22 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25489973}{doi:10.5281/zenodo.25489973} (latest \href{https://doi.org/10.5281/zenodo.25489972}{25489972}) $\cdot$ \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v1}{GitHub v1}
+\item \textbf{2026-12-24, 05:54 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25567470}{doi:10.5281/zenodo.25567470} $\cdot$ \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v2}{GitHub v2}
+\item \textbf{2026-12-29, 23:44 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25772504}{doi:10.5281/zenodo.25772504} $\cdot$ \href{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/v3}{GitHub v3}
+\end{itemize}}}
+
+\begin{abstract}
+Mazur's inequality (1969) bounds from below the part of a current that never decays, by the conserved quantities of the system. From above, the general bound known before is the sum rule for the conductivity; for electrons on a lattice it is the average kinetic energy, which stays high even in insulators. We prove an exact counterpart of Mazur's inequality from above. In every quantum system with finitely many states, and at every temperature, equal-time correlations of a few test operators give a ceiling on the superfluid stiffness and on the Drude weight, which measures conduction without loss. Additional operators can only lower the ceiling, and at fixed volume the best choice attains the Drude weight exactly. In the ground state of the half-filled Hubbard model with hopping $t$ and strong repulsion $U$, on a finite square or cubic lattice with even sides of length four or more, one sum of local operators lowers the ceiling from order $t^2/U$ to order $t^4/U^3$. In the continuum we recover Leggett's bound (1970) on supersolids and extend its version for pairs of particles to every temperature.\footnotemark[2]
+\end{abstract}
+
+{\renewcommand{\footnotesize}{\scriptsize}\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_static_correlators_mazur_superfluidity/tree/main/lean}}}
+
+\section{Introduction}\label{sec:intro}
+
+What limits the temperature at which a material becomes superconducting is ``a question of great fundamental and practical importance''~\cite{Hofmann2022}, and high-temperature superconductivity stands second on the list of physics problems in Ginzburg's Nobel lecture~\cite{Ginzburg2004}. In many superconductors the limit is set by the \emph{superfluid stiffness} $D_s$, which says how strongly the system resists a twist of its phase~\cite{EmeryKivelson1995,HazraVermaRanderia2019}. In two dimensions the relation is universal: the transition temperature is a fixed multiple of the stiffness just below the transition~\cite{NelsonKosterlitz1977}. A ceiling on the stiffness at that temperature is therefore a ceiling on the temperature itself. But to determine the stiffness in microscopic models ``remains a significant challenge''~\cite{GaoHanKhalaf2026}.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_front_drude.pdf}
+\caption{Drude weight of the spin-$\frac12$ XXZ chain with $14$ sites, magnetization $S^z=-2$ and $\beta=1.5$, against the anisotropy $\Delta$. (a) Known before: Mazur's inequality with the conserved energy current gives a floor, because the stiffness is positive here, and the sum rule gives a ceiling. (b) This paper: Theorem~\ref{thm:schur} with ten test operators lowers the ceiling. Markers are computed values, and the lines between them guide the eye.}
+\label{fig:front_drude}
+\end{figure}
+
+Conduction without loss is measured by the \emph{Drude weight} $D_{\Drude}$. It says how much of a current, once a short pulse of a field has set it in motion, flows on forever, and it separates a perfect conductor from an ordinary metal and from an insulator~\cite{Kohn1964,ShastrySutherland1990,ScalapinoWhiteZhang1992,ScalapinoWhiteZhang1993}. Even in exactly solvable chains its value at positive temperature was controversial for decades~\cite{Bertini2021}.
+
+Both numbers are hard to compute for interacting particles, because they describe a response: one needs excited states, or correlations between different times, real or imaginary. We therefore look for bounds.
+
+The classical bound is one from below. Mazur~\cite{Mazur1969} bounded the part of a correlation that never decays by the conserved quantities of the system, and Suzuki~\cite{Suzuki1971} proved that in a finite quantum system equality holds when all conserved quantities are used (see~\cite{DharKunduSaito2021}). Zotos, Naef and Prelov\v{s}ek~\cite{ZotosNaefPrelovsek1997} applied this to the current. Every conserved quantity that overlaps with the current keeps a part of it alive forever, and when the stiffness is not negative this gives a floor under the Drude weight.
+
+Much less is known from above. Two solvable chains have bounds that rest on the exact solution~\cite{CarmeloProsenCampbell2015,CarmeloNematiProsen2018}. In general one has the sum rule for the optical conductivity, which for electrons on a lattice bounds both numbers by the average kinetic energy, as Paramekanti, Trivedi and Randeria~\cite{Paramekanti1998} and Hazra, Verma and Randeria~\cite{HazraVermaRanderia2019} showed. This ceiling, however, stays high even in systems that do not conduct at all: in a Mott insulator with hopping $t$ and repulsion $U$ it is of order $t^2/U$, while the true stiffness of a large system is far smaller.
+
+\begin{figure}[t!]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_front_hubbard.pdf}
+\caption{Superfluid stiffness of the half-filled Hubbard model on the $3\times4$ torus at $T=0$, with antiperiodic boundary conditions along $\hat{x}$, against the repulsion $U/t$, on logarithmic scales. (a) Known before: the ceiling from the sum rule is the average kinetic energy~\cite{Paramekanti1998,HazraVermaRanderia2019}. (b) This paper: Theorem~\ref{thm:schur} lowers it. Markers are computed values, and the lines between them guide the eye. Just below $U/t=4$ the exact stiffness changes its sign (Section~\ref{sec:loose}).}
+\label{fig:front_hubbard}
+\end{figure}
+
+In this paper we prove a ceiling that can be lowered step by step until it is exact. Let $H(\theta)$ be the Hamiltonian of a system of volume $V$ with finitely many states, under a phase twist $\theta$ per unit length (Theorem~\ref{thm:continuum} treats the continuum), and write $H=H(0)$, $J_x=H'(0)$ for the current and $K_{xx}=H''(0)$. Let $\langle\,\cdot\,\rangle_\beta$ be the thermal average at temperature $T=1/\beta$. Choose any Hermitian operators $\mathcal{O}_1,\dots,\mathcal{O}_K$, for example the density at a site or a hop between neighbors, and put
+\[
+b_\mu=\frac1V\big\langle i[J_x,\mathcal{O}_\mu]\big\rangle_\beta,\qquad
+M_{\mu\nu}=\frac1V\big\langle[\mathcal{O}_\mu,[H,\mathcal{O}_\nu]]\big\rangle_\beta .
+\]
+Then Theorem~\ref{thm:schur} says that
+\begin{equation}\label{eq:intro_bound}
+D_s(T)\;\le\;D_{\Drude}(T)\;\le\;\frac1V\langle K_{xx}\rangle_\beta-\mathbf{b}^T\mathbf{M}^{+}\mathbf{b},
+\end{equation}
+where $\mathbf{M}^{+}$ is the pseudoinverse of $\mathbf{M}$. The first term is the ceiling from the sum rule, and the second lowers it.
+
+Every entry of $\mathbf{b}$ and $\mathbf{M}$ is an average of operators taken at one and the same time. For local operators these are local correlations in equilibrium. Quantum Monte Carlo and tensor networks compute them directly, and quantum gas microscopes measure some of them. We need no response function and no continuation from imaginary to real time.
+
+At fixed volume the ceiling can also be made exact. By Theorem~\ref{thm:duality} the smallest value of the right side of~\eqref{eq:intro_bound} over all Hermitian operators is $D_{\Drude}(T)$ itself, and so the bound is the exact counterpart of Mazur's inequality. The current splits into a part that commutes with $H$ and a part of the form $i[H,\mathcal{O}]$; Mazur's inequality measures the first part, and we measure the second. In the same sense Theorem~\ref{thm:duality} is the counterpart of Suzuki's equality from above. When $D_s(T)\ge0$, which holds at every flux that minimizes the free energy, the two bounds enclose the Drude weight from both sides.
+
+Figure~\ref{fig:front_drude} shows both bounds at work on a chain of $14$ spins. Mazur's floor uses one conserved quantity, the energy current. Our ceiling uses ten operators, five of them local and five repeated commutators of $H$ with the current, and at strong anisotropy the two bounds differ by only $1.5\%$. Figure~\ref{fig:front_hubbard} shows the half-filled Hubbard model on a torus of $12$ sites. There the ceiling from the sum rule falls like $1/U$. Ours falls like $1/U^3$, and so does the exact value on this small torus, because four hops lead once around it.
+
+We are free to choose the operators in~\eqref{eq:intro_bound}, and Table~\ref{tab:choices} lists the four choices that we study. The first three recover a known bound and improve it. The fourth holds for any bands that do not cross, and none of them has to be narrow or far from the others.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Four choices of the test operators in~\eqref{eq:intro_bound}.}
+\label{tab:choices}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}@{}}
+\toprule
+Test operator & Previously known & This paper\\
+\midrule
+Functions of the positions of the particles & Leggett (1970)~\cite{Leggett1970} and Saslow (1976)~\cite{Saslow1976} for one-body phases; Saslow, Galli and Reatto (2007)~\cite{SaslowGalliReatto2007} for pairs at~$T{=}0$ & One bound for all of them at every temperature, also for the Drude weight; when pairs help (Theorem~\ref{thm:continuum})\\
+Neighboring pairs of a doubly occupied and an empty site & Kinetic energy, by Paramekanti, Trivedi and Randeria (1998)~\cite{Paramekanti1998} and by Hazra, Verma and Randeria (2019)~\cite{HazraVermaRanderia2019}: order $t^2/U$ in a Mott insulator & Order $t^4/U^3$ at half filling, $T{=}0$ and fixed volume (Theorem~\ref{thm:mott})\\
+Repeated commutators of $H$ with the current & Sum rule: the zeroth moment of the conductivity & All even moments, converging to the Drude weight at fixed volume (Theorem~\ref{thm:krylov})\\
+Projectors onto the energy bands & Verma, Hazra and Randeria (2021)~\cite{VermaHazraRanderia2021}, Mao and Chowdhury (2023)~\cite{MaoChowdhury2023}: for narrow isolated bands, after projection to them & Bands that do not cross, at every interaction strength and temperature (Theorem~\ref{thm:multiband})\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We do not compute a transition temperature. Our numerical examples are small systems, and Proposition~\ref{prop:uemura} says what is needed to bound it in two dimensions.
+
+In Section~\ref{sec:idea} we explain the idea of the proof and work out an example with two sites. Section~\ref{sec:core_theorems} contains the bound, its dual and the passage to infinite volume, and Section~\ref{sec:applications} the four choices of operators. In Section~\ref{sec:numerics} we test the ceiling on small systems and see where it is loose. We compare with earlier work in Section~\ref{sec:earlier} and close with open problems in Section~\ref{sec:discussion}. The longer proofs are in the appendices.
+
+\subsection{The idea of the proof}\label{sec:idea}
+
+Suppose that no current flows in equilibrium, and twist the system by a small angle $\theta$ per unit length. To second order the free energy rises by $\frac12\theta^2V D_s$. Now we try to undo the twist with a unitary $e^{-i\theta\mathcal{O}}$. A unitary does not change the free energy, but it changes the Hamiltonian into
+\[
+H+\theta\big(J_x-i[H,\mathcal{O}]\big)+\frac{\theta^2}{2}\Big(K_{xx}-2i[J_x,\mathcal{O}]+[\mathcal{O},[H,\mathcal{O}]]\Big)+O(\theta^3).
+\]
+The free energy is concave in the Hamiltonian, so it rises by at most the thermal average of what was added to $H$. This gives
+\[
+D_s\;\le\;\frac1V\langle K_{xx}\rangle_\beta-2\,b(\mathcal{O})+M(\mathcal{O},\mathcal{O}).
+\]
+Here the first term is the price of the twist if we do nothing, and the unitary gains $2b(\mathcal{O})$ at a cost of $M(\mathcal{O},\mathcal{O})$. When we minimize over all combinations of $\mathcal{O}_1,\dots,\mathcal{O}_K$ we obtain~\eqref{eq:intro_bound} for the stiffness.
+
+The Drude weight can be larger than the stiffness, so we need a second argument for it. This one uses the inner product of Bogoliubov, Kubo and Mori, which is an average over imaginary time. In this inner product the current, less its average, is an orthogonal sum $J_0+i[H,\mathcal{O}_*]$ in which $J_0$ commutes with $H$. The sum rule says that
+\[
+D_{\Drude}=\frac1V\langle K_{xx}\rangle_\beta-\big\|i[H,\mathcal{O}_*]\big\|^2 ,
+\]
+and for every trial operator $\mathcal{O}$ we have
+\[
+0\;\le\;\big\|i[H,\mathcal{O}_*]-i[H,\mathcal{O}]\big\|^2=\big\|i[H,\mathcal{O}_*]\big\|^2-2\,b(\mathcal{O})+M(\mathcal{O},\mathcal{O}).
+\]
+Together these two relations give the same ceiling for $D_{\Drude}$, with equality for $\mathcal{O}=\mathcal{O}_*$. This is the first part of Theorem~\ref{thm:duality}.
+
+That $b$ and $M$ are averages at one time follows from Kubo's identity. Since $e^{\tau H}[H,\mathcal{O}]e^{-\tau H}$ is the derivative of $e^{\tau H}\mathcal{O}e^{-\tau H}$ in $\tau$, the integral over imaginary time reduces to its two end points. The trace is cyclic, and so the difference of the end points is an ordinary commutator (Lemma~\ref{lem:static_collapse}).
+
+\begin{example}[Two sites]\label{ex:dimer}
+Consider the Hubbard model on two sites joined by one bond, with two electrons of opposite spin. A twist on a single open bond can be removed by a change of phase, so the exact stiffness is zero. The sum rule does not see this. In the ground state it gives, for the whole bond,
+\[
+\langle K_{xx}\rangle=\frac{8t^2}{\sqrt{U^2+16t^2}}>0 .
+\]
+Let $\mathcal{O}$ be $+1$ if site $1$ is empty and site $2$ is doubly occupied, $-1$ in the opposite case, and $0$ otherwise. A short computation gives $\langle i[J_x,\mathcal{O}]\rangle=\langle[\mathcal{O},[H,\mathcal{O}]]\rangle=\langle K_{xx}\rangle$. The ceiling is $\langle K_{xx}\rangle-\langle K_{xx}\rangle^2/\langle K_{xx}\rangle=0$. One operator makes the bound exact, for every $U$.
+\end{example}
+
+\section{The bound and its dual}\label{sec:core_theorems}
+
+We first define the stiffness, the Drude weight and the part of the current that never decays, which are connected by the identity~\eqref{eq:Drude_identity}. Theorem~\ref{thm:schur} is the precise form of~\eqref{eq:intro_bound}.
+
+\subsection{Stiffness, Drude weight and the sum rule}\label{sec:setup}
+
+Consider a system in a finite periodic domain of volume $V$, with a uniform phase twist $\theta$ per unit length along $\hat{\mathbf{e}}_x$ and $\hbar=e=1$. In the continuum the twist replaces $\mathbf{p}_j$ by $\mathbf{p}_j-\theta\hat{\mathbf{e}}_x$, and on a lattice it replaces $h(\mathbf{k})$ by $h(\mathbf{k}-\theta\hat{\mathbf{e}}_x)$. The Hamiltonian $H(\theta)$ is self-adjoint, and
+\begin{equation}\label{eq:H_expand}
+H(\theta) = H + \theta J_x + \frac{\theta^2}{2} K_{xx} + O(\theta^3), \qquad J_x \equiv \left.\frac{\partial H(\theta)}{\partial \theta}\right|_{\theta=0}, \qquad K_{xx} \equiv \left.\frac{\partial^2 H(\theta)}{\partial \theta^2}\right|_{\theta=0}.
+\end{equation}
+Let $H|n\rangle = E_n|n\rangle$ be an orthonormal eigenbasis, $Z = \Tr(e^{-\beta H})$, $\rho_\beta = e^{-\beta H}/Z$, $p_n = e^{-\beta E_n}/Z$ and $\langle A \rangle_\beta = \Tr(\rho_\beta A)$, with $\beta = 1/T > 0$. We write $E_{mn}\equiv E_m-E_n$. We do not assume time-reversal symmetry, so a current $\langle J_x\rangle_\beta\ne0$ may flow in equilibrium, and we put $\delta J_x \equiv J_x - \langle J_x\rangle_\beta \mathbf{1}$.
+
+The stiffness at finite volume is the curvature of the free energy $F(\theta) = -\beta^{-1}\ln\Tr(e^{-\beta H(\theta)})$. Duhamel's formula gives
+\begin{align}\label{eq:Ds_def}
+D_s(T) \;&\equiv\; \frac{1}{V}\left.\frac{\partial^2 F(\theta)}{\partial\theta^2}\right|_{\theta=0} \nonumber\\
+&=\; \frac{1}{V}\left[\langle K_{xx}\rangle_\beta - \sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 - \beta\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 + \beta\langle J_x\rangle_\beta^2\right].
+\end{align}
+Section~\ref{sec:thm3} treats the stiffness $D_s^{\TD}(T)$ of an infinite system.
+
+At $T=0$ we take the limit $T\to0^+$ of both numbers, that is, we use the state $\rho_0=P_0/d_0$, where $P_0$ projects onto the ground space and $d_0$ is its dimension. If the ground state is non-degenerate, then $D_s(0)=V^{-1}\partial_\theta^2E_0(0)=D_{\Drude}(0)$. In general $D_s(0)=-\infty$ is allowed. This occurs exactly when $P_0J_xP_0$ has nonzero variance in $\rho_0$, for example for $H(\theta)=\theta\sigma_z$. Appendix~\ref{app:zeroT} treats degenerate ground states.
+
+The first sum in~\eqref{eq:Ds_def} is the weight of the conductivity at positive frequencies, and the other two terms are the part of the current that never decays:
+\begin{align}
+\chi_{JJ}^{\mathrm{neq}}(T) &\;\equiv\; \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}|(J_x)_{nm}|^2 \;=\; \frac{2}{\pi}\int_{0^+}^\infty \RePart\sigma_{xx}^{\reg}(\omega,T)\,d\omega \;\ge\; 0, \label{eq:chi_neq}\\
+\bar{C}_{JJ}(T) &\;\equiv\; \frac{\beta}{V}\left(\sum_{E_n = E_m} p_n |(J_x)_{nm}|^2 - \langle J_x\rangle_\beta^2\right) \;=\; \lim_{\tau\to\infty}\frac{1}{\tau}\int_0^\tau \frac{\beta}{V}\langle \delta J_x(t)\,\delta J_x(0)\rangle_\beta\,dt \;\ge\; 0. \label{eq:Cbar_def}
+\end{align}
+By the sum rule for the optical conductivity~\cite{ShastrySutherland1990,ScalapinoWhiteZhang1993}, the Drude weight is what is left of $V^{-1}\langle K_{xx}\rangle_\beta$ when the weight at positive frequencies is taken away. Together with~\eqref{eq:Ds_def} this gives the identity of Zotos, Naef and Prelov\v{s}ek~\cite{ZotosNaefPrelovsek1997},
+\begin{equation}\label{eq:Drude_identity}
+D_{\Drude}(T) \;\equiv\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \chi_{JJ}^{\mathrm{neq}}(T) \;=\; D_s(T) + \bar{C}_{JJ}(T).
+\end{equation}
+In words, the Drude weight is the stiffness plus the part of the current that never decays.
+
+Since $\bar{C}_{JJ}(T) \ge 0$, we have $D_s(T) \le D_{\Drude}(T)$ at every finite volume and every $T \ge 0$. If $D_s(T) \ge 0$, then also $\bar{C}_{JJ}(T) \le D_{\Drude}(T)$, with equality when $D_s(T)=0$. The condition $D_s(T)\ge0$ holds at every flux $\theta^*$ where $F$ is smooth and has its global minimum. It can fail in small paramagnetic rings.
+
+\subsection{The ceiling}\label{sec:thm1}
+
+In this section the Hilbert space is finite-dimensional. (Theorem~\ref{thm:continuum} treats the continuum and has a proof of its own.) We use an inner product in which the part of the current that commutes with $H$ is orthogonal to every $i[H,\mathcal{O}]$, and in which the overlaps with $i[H,\mathcal{O}]$ are averages at one time. On the space of all operators we define the sesquilinear Bogoliubov--Kubo--Mori (BKM) inner product~\cite{Kubo1957}:
+\begin{align}\label{eq:BKM_def}
+\langle A, B \rangle_{\BKM} \;&\equiv\; \frac{1}{V}\int_0^\beta d\tau\,\langle e^{\tau H} A^\dagger e^{-\tau H} B\rangle_\beta \nonumber\\
+&=\; \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}(A^\dagger)_{nm} B_{mn} + \frac{\beta}{V}\sum_{E_n = E_m} p_n (A^\dagger)_{nm} B_{mn}.
+\end{align}
+For any Hermitian operators $A^\dagger = A$, $B^\dagger = B$, cyclicity of the trace and the substitution $\tau' = \beta - \tau$ show that $\langle A, B\rangle_{\BKM}^* = \langle A, B\rangle_{\BKM} = \langle B, A\rangle_{\BKM} \in \mathbb{R}$. This holds also when time-reversal symmetry is broken. Let $\mathcal{L}_H(A) \equiv i[H, A]$ be the Liouvillian superoperator, which maps Hermitian operators to Hermitian operators and satisfies $\langle \mathcal{L}_H(A), B\rangle_{\BKM} = -\langle A, \mathcal{L}_H(B)\rangle_{\BKM}$, so $\ker\mathcal{L}_H \perp_{\BKM} \ran\mathcal{L}_H$.
+
+\begin{lemma}[Kubo's identity]\label{lem:static_collapse}
+For any Hermitian operators $\mathcal{O}_\mu, \mathcal{O}_\nu$ ($\mu,\nu \in \{1,\dots,K\}$) and any $\beta > 0$:
+\begin{align}
+\langle i[H,\mathcal{O}_\mu],\, \delta J_x \rangle_{\BKM} &= \langle i[H,\mathcal{O}_\mu],\, J_x \rangle_{\BKM} \;=\; \frac{1}{V}\langle i[J_x, \mathcal{O}_\mu]\rangle_\beta \;\equiv\; b_\mu(\beta) \in \mathbb{R}, \label{eq:b_static}\\
+\langle i[H,\mathcal{O}_\mu],\, i[H,\mathcal{O}_\nu] \rangle_{\BKM} &= \frac{1}{V}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] \rangle_\beta \nonumber\\
+&= \frac{1}{2V}\langle [\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] + [\mathcal{O}_\nu, [H, \mathcal{O}_\mu]] \rangle_\beta \;\equiv\; M_{\mu\nu}(\beta) \in \mathbb{R}. \label{eq:M_static}
+\end{align}
+The $K \times K$ real symmetric Gram matrix $\mathbf{M}(\beta) = (M_{\mu\nu}(\beta))$ is positive semidefinite ($\mathbf{M}(\beta) \succeq 0$) at every $\beta > 0$ and in the $T \to 0^+$ limit, and $\mathbf{b}(\beta) \in \ran\mathbf{M}(\beta)$.
+\end{lemma}
+
+\begin{proof}
+Since $(i[H,\mathcal{O}_\mu])_{mn} = i(E_m - E_n)(\mathcal{O}_\mu)_{mn}$ vanishes when $E_m = E_n$, the degenerate term in Eq.~\eqref{eq:BKM_def} drops out and the energy denominator $E_m - E_n$ cancels:
+\begin{align*}
+\langle i[H,\mathcal{O}_\mu], J_x \rangle_{\BKM} &= \frac{1}{V}\sum_{E_n \ne E_m} \frac{p_n - p_m}{E_m - E_n}\big(i(E_n - E_m)(\mathcal{O}_\mu)_{nm}\big)(J_x)_{mn} \\
+&= \frac{i}{V}\sum_{n,m}(p_n - p_m)(J_x)_{nm}(\mathcal{O}_\mu)_{mn} = \frac{1}{V}\langle i[J_x,\mathcal{O}_\mu]\rangle_\beta,
+\end{align*}
+where we swapped dummy indices $n \leftrightarrow m$ and used $(i[H,\mathcal{O}_\mu])^\dagger = i[H,\mathcal{O}_\mu]$. Because $\langle i[H,\mathcal{O}_\mu], \mathbf{1}\rangle_{\BKM} = \frac{\beta}{V}\langle i[H,\mathcal{O}_\mu]\rangle_\beta = 0$, replacing $J_x$ by $\delta J_x$ leaves $b_\mu(\beta)$ invariant. Similarly,
+\[
+\langle i[H,\mathcal{O}_\mu], i[H,\mathcal{O}_\nu]\rangle_{\BKM} = \frac{1}{V}\sum_{n,m} (p_n - p_m)(E_m - E_n)(\mathcal{O}_\mu)_{nm}(\mathcal{O}_\nu)_{mn} = \frac{1}{V}\langle [\mathcal{O}_\mu, [H,\mathcal{O}_\nu]]\rangle_\beta.
+\]
+Real symmetry $M_{\mu\nu} = M_{\nu\mu} \in \mathbb{R}$ follows both from the reality of $\langle A, B\rangle_{\BKM}$ on Hermitian operators and from the Jacobi identity together with $[\rho_\beta, H]=0$: $\langle [\mathcal{O}_\mu,[H,\mathcal{O}_\nu]] - [\mathcal{O}_\nu,[H,\mathcal{O}_\mu]]\rangle_\beta = \langle [H, [\mathcal{O}_\mu,\mathcal{O}_\nu]]\rangle_\beta = 0$. For any $\mathbf{c} \in \mathbb{R}^K$ and $\mathcal{O}_{\mathbf{c}} = \sum_\mu c_\mu \mathcal{O}_\mu$,
+\[
+\mathbf{c}^T \mathbf{M}(\beta) \mathbf{c} = \|i[H,\mathcal{O}_{\mathbf{c}}]\|_{\BKM}^2 = \frac{1}{V}\sum_{n,m}(p_n - p_m)(E_m - E_n)|(\mathcal{O}_{\mathbf{c}})_{nm}|^2 \ge 0,
+\]
+since $(p_n - p_m)(E_m - E_n) \ge 0$ for every pair $(n,m)$. Finally, at $\beta < \infty$ Cauchy--Schwarz in $\mathcal{H}_{\BKM}$ yields $|\mathbf{c}^T\mathbf{b}|^2 \le \chi_{JJ}^{\mathrm{neq}}(\mathbf{c}^T\mathbf{M}\mathbf{c})$, so $\ker\mathbf{M} \subseteq \mathbf{b}^\perp$ and hence $\mathbf{b} \in (\ker\mathbf{M})^\perp = \ran\mathbf{M}$. At $T = 0$ with ground-state projector $P_0$ of degeneracy $d_0$, $\mathbf{c}^T\mathbf{M}(0)\mathbf{c} = \frac{2}{V d_0}\sum_{g\in\mathcal{G}, m\notin\mathcal{G}}(E_m - E_0)|(\mathcal{O}_{\mathbf{c}})_{gm}|^2 = 0$ implies $[P_0, \mathcal{O}_{\mathbf{c}}]=0$, whence $\mathbf{c}^T\mathbf{b}(0) = \frac{i}{V d_0}\Tr(P_0[J_x,\mathcal{O}_{\mathbf{c}}]) = \frac{i}{V d_0}\Tr([\mathcal{O}_{\mathbf{c}},P_0]J_x) = 0$, so $\mathbf{b}(0) \in \ran\mathbf{M}(0)$ even for degenerate ground states.
+\end{proof}
+
+\begin{theorem}[The ceiling]\label{thm:schur}
+Let the Hilbert space be finite-dimensional. For any finite family of Hermitian test operators $\{\mathcal{O}_\mu\}_{\mu=1}^K$ and any temperature $T = \beta^{-1} \ge 0$,
+\begin{align}\label{eq:thm1_bound}
+D_s(T) \;\le\; D_{\Drude}(T) \;&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}(\beta)^T \mathbf{M}(\beta)^{+} \mathbf{b}(\beta) \nonumber\\
+&=\; \inf_{\mathbf{c}\in\mathbb{R}^K}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}\right],
+\end{align}
+where $\mathbf{M}(\beta)^{+}$ denotes the Moore--Penrose pseudoinverse. When operators are added to the family, the bound does not increase.
+\end{theorem}
+
+For a single operator with $M=0$ we also have $b=0$, and $b^2M^{+}$ is then read as $0$.
+
+\begin{proof}
+Because $i[H,\mathcal{O}_{\mathbf{c}}] \in \ran\mathcal{L}_H \perp_{\BKM} \ker\mathcal{L}_H$, for every $\mathbf{c}\in\mathbb{R}^K$,
+\begin{equation}\label{eq:bkm_square}
+0 \;\le\; \left\| \Pi_{\ran\mathcal{L}_H}\delta J_x - i[H,\mathcal{O}_{\mathbf{c}}] \right\|_{\BKM}^2 \;=\; \chi_{JJ}^{\mathrm{neq}}(T) - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}.
+\end{equation}
+Since $\mathbf{M}(\beta)\succeq 0$ and $\mathbf{b}(\beta)\in\ran\mathbf{M}(\beta)$ by Lemma~\ref{lem:static_collapse}, the quadratic form $2\mathbf{c}^T\mathbf{b} - \mathbf{c}^T\mathbf{M}\mathbf{c}$ attains its global maximum $\mathbf{b}^T\mathbf{M}^{+}\mathbf{b}$ at $\mathbf{c}^* = \mathbf{M}^{+}\mathbf{b}$. Hence $\chi_{JJ}^{\mathrm{neq}}(T) \ge \mathbf{b}^T\mathbf{M}^{+}\mathbf{b}$, and subtracting from $V^{-1}\langle K_{xx}\rangle_\beta$ via Eq.~\eqref{eq:Drude_identity} yields Eq.~\eqref{eq:thm1_bound}. When operators are added, the minimum is taken over a larger space, so it does not increase. This is the case $T>0$. For $T=0$ let $T\to0^+$ in the last line of~\eqref{eq:thm1_bound} at fixed $\mathbf{c}$. By Lemma~\ref{lem:static_collapse} we still have $\mathbf{b}(0)\in\ran\mathbf{M}(0)$, so the minimum over $\mathbf{c}$ has the same form.
+\end{proof}
+
+A second proof for $D_s$, which makes the argument of Section~\ref{sec:idea} precise and does not use the inner product, is in Appendix~\ref{app:zeroT}.
+
+\subsection{The dual of Mazur's inequality}\label{sec:thm2}
+
+\begin{theorem}[The dual of Mazur's inequality]\label{thm:duality}
+Let the Hilbert space be finite-dimensional.
+\begin{enumerate}
+\item At every temperature $T = \beta^{-1} > 0$,
+\begin{equation}\label{eq:zero_gap}
+\inf_{\mathcal{O} = \mathcal{O}^\dagger}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2 b(\mathcal{O}) + M(\mathcal{O}, \mathcal{O})\right] \;=\; D_{\Drude}(T).
+\end{equation}
+The infimum is attained by the Hermitian operator $\mathcal{O}_*$ that has, in the eigenbasis of $H$, the matrix elements $(\mathcal{O}_*)_{nm} = \frac{i(J_x)_{nm}}{E_m - E_n}$ for $E_n \ne E_m$ and $0$ for $E_n = E_m$. At $T=0$, in the state $\rho_0 = P_0/d_0$, the same infimum equals $D_{\Drude}(0)$, which is $D_s(0) = V^{-1}E_0''(0)$ when the ground state is non-degenerate.
+\item Let $Q_1,\dots,Q_m$ be Hermitian operators that commute with $H$. Put $\delta Q_a = Q_a - \langle Q_a\rangle_\beta\mathbf{1}$, $q_a = \frac{\beta}{V}\langle \delta Q_a\,\delta J_x\rangle_\beta$ and $C_{ab} = \frac{\beta}{V}\langle \delta Q_a\,\delta Q_b\rangle_\beta$. Then, for all Hermitian operators $\mathcal{O}_1,\dots,\mathcal{O}_K$,
+\begin{equation}\label{eq:split_bracket}
+\mathbf{q}^T \mathbf{C}^{+} \mathbf{q} \;\le\; \bar{C}_{JJ}(T), \qquad D_s(T) \;\le\; D_{\Drude}(T) = D_s(T) + \bar{C}_{JJ}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}^T \mathbf{M}^{+} \mathbf{b}.
+\end{equation}
+If $D_s(T) \ge 0$, then
+\begin{equation}\label{eq:two_sided_bracket}
+\mathbf{q}^T \mathbf{C}^{+} \mathbf{q} \;\le\; \bar{C}_{JJ}(T) \;\le\; D_{\Drude}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}^T \mathbf{M}^{+} \mathbf{b}.
+\end{equation}
+At fixed volume the first inequality in~\eqref{eq:two_sided_bracket} is an equality when the $Q_a$ span all Hermitian operators that commute with $H$, and the last one is an equality when the $\mathcal{O}_\mu$ span all operators $i[H,X]$ with Hermitian $X$. The two outer bounds then coincide if and only if $D_s(T)=0$.
+\end{enumerate}
+\end{theorem}
+
+Mazur's inequality measures the part of the current that commutes with $H$, and Theorem~\ref{thm:schur} measures the rest. The operator $\mathcal{O}_*$ that makes our bound exact is in general not local.
+
+\begin{proof}
+For $\mathcal{O}_*$ defined above, Hermiticity holds because $\overline{(\mathcal{O}_*)_{mn}} = \frac{-i(J_x)_{nm}}{E_n - E_m} = \frac{i(J_x)_{nm}}{E_m - E_n} = (\mathcal{O}_*)_{nm}$, and $(i[H,\mathcal{O}_*])_{nm} = i(E_n - E_m)\frac{i(J_x)_{nm}}{E_m - E_n} = (J_x)_{nm}$ for $E_n \ne E_m$ while vanishing for $E_n = E_m$. Thus $i[H,\mathcal{O}_*] = \Pi_{\ran\mathcal{L}_H}\delta J_x$, so the square in Eq.~\eqref{eq:bkm_square} is zero for $\mathcal{O}_*$, and this proves Eq.~\eqref{eq:zero_gap}. If $\Pi_{\ran\mathcal{L}_H} J_x = 0$, then $\mathcal{O}_*=0$ and the statement remains true. The operator $\mathcal{O}_*$ does not depend on the temperature, so with $T\to0^+$ and Theorem~\ref{thm:schur} at $T=0$ the statement follows for $T=0$, too. The lower bound $\mathbf{q}^T\mathbf{C}^{+}\mathbf{q} \le \|\Pi_{\ker\mathcal{L}_H}\delta J_x\|_{\BKM}^2 = \bar{C}_{JJ}(T)$ is Mazur's orthogonal projection onto $\operatorname{span}\{\delta Q_a\}\subseteq \ker\mathcal{L}_H$ (for non-Hermitian conserved charges, the same projection holds with sesquilinear adjoints $\mathbf{q}^\dagger \mathbf{C}^{+} \mathbf{q}$); combining with Eq.~\eqref{eq:Drude_identity} and Theorem~\ref{thm:schur} under $D_s(T)\ge 0$ gives Eq.~\eqref{eq:two_sided_bracket}.
+\end{proof}
+
+\begin{remark}[Fixed volume and infinite volume]\label{rem:limit_order}
+Theorem~\ref{thm:duality} is a statement at fixed volume. The limits of long time and of large volume need not commute~\cite{RigolShastry2008,IlievskiProsen2013,TakasanOshikawaWatanabe2023}, so the theorem does not say that the ceilings reach the Drude weight of the infinite system. A ring of free fermions with one impurity shows this. The impurity lifts the degeneracies of the levels, so $\bar{C}_{JJ}(T)=0$ at finite volume, and $D_s(T)\to0$ for $T>0$ as $L\to\infty$. The missing weight sits at positive frequencies that tend to zero as $L\to\infty$. If the volume goes to infinity first, this weight is the Drude weight of the ring without the impurity. What survives in infinite volume is the ceiling formed with the limits of $\mathbf{b}$ and $\mathbf{M}$, as in Theorem~\ref{thm:transverse}. Let $T>0$, and suppose that $V^{-1}\langle K_{xx}\rangle_\beta$, $\mathbf{b}$ and $\mathbf{M}$ have finite limits as $V\to\infty$ and that the static susceptibilities per unit volume of $J_x$ and of the test operators stay bounded. Then $V^{-1}\langle K_{xx}\rangle_\beta^{\TD}-\mathbf{b}_{\TD}^T\mathbf{M}_{\TD}^+\mathbf{b}_{\TD}$ also bounds the Drude weight $D_{\Drude}^{\TD}(T)$, for which the volume goes to infinity before the frequency goes to zero. The proof is in Appendix~\ref{app:zeroT}. For the ring with an impurity the operator $\mathcal{O}_*$ gives nothing here: when it is normalized to a bounded susceptibility, $b$ and $M$ tend to zero.
+\end{remark}
+
+\subsection{Transverse response and infinite volume}\label{sec:thm3}
+
+A superconductor expels a magnetic field. This is its response to a vector potential that varies slowly in a direction across its own, so in infinite volume we define the stiffness with a small transverse wavevector and not with a uniform twist. It is this stiffness that limits the transition temperature, and Theorem~\ref{thm:schur}, which is about the uniform twist, does not cover it. One takes the volume to infinity first and the wavevector to zero afterwards~\cite{ScalapinoWhiteZhang1993}: $D_s^{\TD}(T) = \lim_{q_y\to 0}\lim_{V\to\infty}[V^{-1}\langle K_{xx}\rangle_\beta - \Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0)]$, where $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},\omega)$ is the connected correlation function of the current. The Drude weight $D_{\Drude}^{\TD}(T)$ takes $\mathbf{q}=\mathbf{0}$ first and $\omega\to 0$ afterwards.
+
+Let $J_x=\sum_{\mathbf{r}}j_x(\mathbf{r})$ with Hermitian local currents $j_x(\mathbf{r})$, and let $\mathbf{q}=(0,q_y,0,\dots)$ be a transverse wavevector. We write $J_x(\mathbf{q})=\sum_{\mathbf{r}}e^{-i\mathbf{q}\cdot\mathbf{r}}j_x(\mathbf{r})$ and $\delta J_x(\mathbf{q})=J_x(\mathbf{q})-\langle J_x(\mathbf{q})\rangle_\beta\mathbf{1}$, so that $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0)=\langle\delta J_x(\mathbf{q}),\delta J_x(\mathbf{q})\rangle_{\BKM}$. The test operators are $\mathcal{O}_\mu(\mathbf{q})=\sum_{\mathbf{r}}e^{-i\mathbf{q}\cdot\mathbf{r}}o_\mu(\mathbf{r})$, where the $o_\mu(\mathbf{r})$ are Hermitian and have a fixed finite support. For fermions they have even parity, so that operators with disjoint supports commute. Put
+\begin{equation}\label{eq:bq_Mq}
+b_\mu(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle i[J_x(\mathbf{q}), \mathcal{O}_\mu(-\mathbf{q})]\rangle_\beta \in \mathbb{C}, \qquad M_{\mu\nu}(\mathbf{q}) \;\equiv\; \frac{1}{V}\langle [\mathcal{O}_\mu(-\mathbf{q}), [H, \mathcal{O}_\nu(\mathbf{q})]]\rangle_\beta.
+\end{equation}
+The matrix $\mathbf{M}(\mathbf{q})$ is Hermitian and positive semidefinite.
+
+\begin{theorem}[Transverse response]\label{thm:transverse}
+Let $j_x(\mathbf{r})$ and $o_\mu(\mathbf{r})$ be as above.
+\begin{enumerate}
+\item For every finite $V$, every $\mathbf{q}\ne\mathbf{0}$ and every $\mathbf{c}\in\mathbb{C}^K$,
+\begin{align}\label{eq:thm3_finite}
+\frac{1}{V}\langle K_{xx}\rangle_\beta - \Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) \;&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mathbf{b}(\mathbf{q})^\dagger \mathbf{M}(\mathbf{q})^{+} \mathbf{b}(\mathbf{q}) \nonumber\\
+&\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - 2\RePart\big(\mathbf{c}^\dagger\mathbf{b}(\mathbf{q})\big) + \mathbf{c}^\dagger\mathbf{M}(\mathbf{q})\mathbf{c}.
+\end{align}
+\item Suppose that there is a summable function $g$ of the displacement, the same for all volumes, with
+\[
+|\langle[j_x(\mathbf{r}),o_\mu(\mathbf{r}')]\rangle_\beta|\le g(\mathbf{r}-\mathbf{r}'),\qquad
+|\langle[o_\mu(\mathbf{r}),[H,o_\nu(\mathbf{r}')]]\rangle_\beta|\le g(\mathbf{r}-\mathbf{r}').
+\]
+Suppose also that $V^{-1}\langle K_{xx}\rangle_\beta$, $\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0)$, $\mathbf{b}(\mathbf{q})$ and $\mathbf{M}(\mathbf{q})$ have finite limits as $V\to\infty$, the last two also at $\mathbf{q}=\mathbf{0}$, and that $D_s^{\TD}(T)$ exists and is larger than $-\infty$. For each $\mathbf{q}$ the limit is taken along volumes that allow this wavevector. Then
+\begin{equation}\label{eq:thm3_TD}
+D_s^{\TD}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta^{\TD} - \mathbf{b}_{\TD}(\beta)^T \mathbf{M}_{\TD}(\beta)^{+} \mathbf{b}_{\TD}(\beta),
+\end{equation}
+where $\mathbf{b}_{\TD}(\beta)$ and $\mathbf{M}_{\TD}(\beta)$ are the limits at $\mathbf{q}=\mathbf{0}$.
+\end{enumerate}
+\end{theorem}
+
+Such a function $g$ exists when $H=\sum_{\mathbf{r}}h(\mathbf{r})$ and the operators $h(\mathbf{r})$, $j_x(\mathbf{r})$ and $o_\mu(\mathbf{r})$ have one common range and one common bound on their norms, because then the commutators vanish at large distance. It also exists for interactions that decay exponentially, with a rate and a prefactor that do not depend on the volume. The proof is in Appendix~\ref{app:zeroT}. It takes the infinite volume first, at fixed coefficients $\mathbf{c}$, because the rank of $\mathbf{M}(\mathbf{q})$ can drop at $\mathbf{q}=\mathbf{0}$, and it optimizes over $\mathbf{c}$ at the end.
+
+\section{Four choices of the test operator}\label{sec:applications}
+
+Theorem~\ref{thm:schur} holds for every choice of the operators $\mathcal{O}_\mu$. We look for operators that undo as much of the twist as possible and whose correlations can be computed or measured, and we discuss four choices. The proofs of Theorems~\ref{thm:continuum}--\ref{thm:multiband} and of Proposition~\ref{prop:uemura} are in Appendices~\ref{app:continuum} and~\ref{app:lattice}.
+
+\subsection{Phases of the wave function}\label{sec:thm4}
+
+The oldest choice is a function $\Phi$ of the positions of the particles, for which the unitary $e^{-i\theta\Phi}$ multiplies the wave function by a phase. Since $\Phi$ commutes with every potential, the interaction drops out of $b$ and $M$, and only first derivatives of $\Phi$ remain. Leggett used phases that depend on one particle at a time, and his bound needs only the density. Phases of pairs also see the correlations between particles, and Theorem~\ref{thm:continuum} says exactly when they help.
+
+Consider $N$ interacting continuum bosons or fermions of mass $m$ on a periodic torus $\mathbb{T}^d$ of volume $V$:
+\[
+H(\theta) = \sum_{j=1}^N \frac{(\mathbf{p}_j - \theta\hat{\mathbf{e}}_x)^2}{2m} + V_{\ext}(\mathbf{r}_1,\dots,\mathbf{r}_N) + \sum_{1 \le j < k \le N} v(\mathbf{r}_j - \mathbf{r}_k),
+\]
+so that $J_x = -\frac{1}{m}\sum_{j=1}^N p_{jx}$, $K_{xx} = \frac{N}{m}$, and the superfluid fraction is $f_s(T) \equiv \frac{mV}{N}D_s(T)$. In the same way we put $f_{\Drude}(T) \equiv \frac{mV}{N}D_{\Drude}(T)$.
+
+We allow every symmetric periodic potential $V_{\mathrm{tot}} \equiv V_{\ext} + V_{\mathrm{int}}$, $V_{\mathrm{int}} = \sum_{j<k} v(\mathbf{r}_j - \mathbf{r}_k)$, that is form-bounded relative to the kinetic energy $T_0 = -\frac{1}{2m}\sum_{j=1}^N \Delta_j$ with bound less than one:
+\begin{equation}\label{eq:form_bound}
+|\langle u, V_{\mathrm{tot}} u\rangle| \;\le\; a\langle u, T_0 u\rangle + b\|u\|^2 \qquad\text{for all } u\in\mathcal{Q}(H),\quad\text{with some } 0\le a<1,\ b\ge0,
+\end{equation}
+where $\mathcal{Q}(H) = H^1_{\mathrm{sym/asym}}((\mathbb{T}^d)^N)$ is the bosonic or fermionic Sobolev space of order one. This excludes a strongly attractive $-c/r^2$ in $d\ge3$. The potential of Aziz et al.~\cite{Aziz1979}, which is standard for helium, is finite at $r=0$ and is allowed. A hard core and the repulsion $r^{-12}$ of the Lennard-Jones potential are excluded, but the proof extends to such repulsive cores (Appendix~\ref{app:continuum}). Under~\eqref{eq:form_bound}, $H(\theta)$ is bounded below, its form domain $\mathcal{Q}(H)$ does not depend on $\theta$, its resolvent is compact, and $e^{-\beta H(\theta)}$ is trace class for every $\beta>0$.
+
+\begin{theorem}[Phases of one and two particles]\label{thm:continuum}
+Assume~\eqref{eq:form_bound}, and let $\Phi$ be a smooth, real, periodic function on $(\mathbb{T}^d)^N$ that is symmetric in the particles. Then $\Phi$ commutes with $V_{\mathrm{tot}}$, and at every temperature $T>0$, as well as in the limit $T\to0^+$,
+\[
+b(\Phi) = -\frac{1}{mV}\Big\langle \sum_{j=1}^N \partial_{x_j}\Phi\Big\rangle_\beta,\qquad M(\Phi,\Phi) = \frac{1}{mV}\Big\langle \sum_{j=1}^N |\nabla_j\Phi|^2\Big\rangle_\beta,
+\]
+and therefore
+\begin{equation}\label{eq:continuum_bound}
+f_s(T) \;\le\; f_{\Drude}(T) \;\le\; \frac{1}{N}\left\langle \sum_{j=1}^N \left|\nabla_j\Phi(\mathbf{r}_1,\dots,\mathbf{r}_N) + \hat{\mathbf{e}}_x\right|^2 \right\rangle_\beta .
+\end{equation}
+\begin{enumerate}
+\item \emph{One particle.} The infimum over the phases $\Phi_1 = \sum_{j} \phi_1(\mathbf{r}_j)$ is Saslow's bound~\cite{Saslow1976}, which depends only on the density $\rho$ and lies below Leggett's~\cite{Leggett1970,Leggett1998}. Hence $f_s(T) \le f_s^{\mathrm{Saslow}}(\rho) \le f_s^{\mathrm{Leggett}}(\rho)$ at all $T \ge 0$.
+\item \emph{Pairs.} Let $\mathcal{V}_1$ be a finite-dimensional space of one-particle phases, and let $\Phi_1^* \in \mathcal{V}_1$ be optimal, that is, $M(\Phi_1^*,\Psi)=b(\Psi)$ for all $\Psi\in\mathcal{V}_1$. For a smooth periodic phase of pairs $\Phi_2 = \frac{1}{2}\sum_{j\ne k}\phi_2(\mathbf{r}_j,\mathbf{r}_k)$ let $\widetilde\Phi_2$ be its part that is $M$-orthogonal to $\mathcal{V}_1$, and put
+\[
+r(\Phi_2) = b(\Phi_2) - M(\Phi_2, \Phi_1^*),\qquad s(\Phi_2) = M(\widetilde\Phi_2,\widetilde\Phi_2)\ge0 .
+\]
+When $\Phi_2$ is added to $\mathcal{V}_1$, the best bound in~\eqref{eq:continuum_bound} decreases by $\frac{mV}{N}\, r(\Phi_2)^2 s(\Phi_2)^{+}$. This is positive if and only if $r(\Phi_2) \ne 0$, and $r(\Phi_2)\ne0$ implies $s(\Phi_2) > 0$.
+\end{enumerate}
+\end{theorem}
+
+Pairs help exactly when the best one-particle phase leaves a residual $r$. To compute $b$ and $M$ for pairs one needs only the densities of two and three particles. At $T=0$ these are the phases of Saslow, Galli and Reatto~\cite{SaslowGalliReatto2007}. Without an external potential the total momentum is conserved, $b$ vanishes, and nothing can be gained. If $\mathcal{V}_1$ is small, $r$ can also contain one-particle phases that were left out. If $\mathcal{V}_1$ already contains the best one-particle phase, $r$ comes from correlations that the density does not show.
+
+\subsection{Mott insulators}\label{sec:thm5}
+
+In a Mott insulator the sum rule gives too high a ceiling, because even in the ground state the particles make virtual hops: a particle visits its neighbor and returns, and for a moment there is a doubly occupied site (a doublon) beside an empty one (a holon). These hops lower the energy by an amount of order $t^2/U$, so they count in $\langle K_{xx}\rangle$, but they carry no current around the system.
+
+A twist gives a hop to the right and a hop to the left opposite phases. An operator that reads the direction of the pair can remove these phases. This is the operator $\mathcal{O}_1$ in~\eqref{eq:O1_def} below. It counts the pairs with the doublon on the right and subtracts those with the doublon on the left. Tamura and Yokoyama~\cite{TamuraYokoyama2015} used such phases in variational wave functions and found that they remove the Drude weight in the Mott state.
+
+Consider the $d$-dimensional Fermi--Hubbard or Bose--Hubbard Hamiltonian on a hypercubic lattice, with hopping $t$ between nearest neighbors and an interaction that is a function of the occupation numbers:
+\[
+H(\theta) = H_{\kin}(\theta) + H_{\mathrm{int}}(\hat{\mathbf{n}}), \qquad H_{\kin,x}(\theta) = -t\sum_{i,\sigma}\big(e^{-i\theta} c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} + e^{i\theta} c_{i\sigma}^\dagger c_{i+\hat{x},\sigma}\big).
+\]
+Here $K_{xx} = -H_{\kin,x}$ and $J_x = it\sum_{i,\sigma}(c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} - \text{h.c.})$, and similarly for bosons. In this section $\theta$ has the opposite sign compared with Section~\ref{sec:setup}. This changes the sign of $J_x$ and of $\mathbf{b}$, and it changes no bound. At half filling, for $H_{\mathrm{int}} = U\sum_i n_{i\uparrow}n_{i\downarrow}$ with $U \gg t$, the Hellmann--Feynman theorem shows that the ceiling from the sum rule is of order $t^2/U$. It equals $\frac{8t^2}{U}\alpha_1 + O(t^4/U^3)$, where $\alpha_1 = \langle\frac{1}{4} - \mathbf{S}_i\cdot\mathbf{S}_{i+\hat{x}}\rangle$.
+
+\begin{theorem}[Mott insulators]\label{thm:mott}
+Let $H(\theta)$ be as above.
+\begin{enumerate}
+\item \emph{The interaction drops out.} Functions $\mathcal{O}_\mu(\hat{\mathbf{n}})$ of the occupation numbers commute with $H_{\mathrm{int}}$, whatever the repulsion on a site, the repulsion $V_{ij}$ between sites and the potential $\mu_i$ are. Hence the operators $i[J_x, \mathcal{O}_\mu]$ and $[\mathcal{O}_\mu, [H, \mathcal{O}_\nu]] = [\mathcal{O}_\mu, [H_{\kin}, \mathcal{O}_\nu]]$ do not contain the interaction. It enters $b_\mu(\beta)$ and $M_{\mu\nu}(\beta)$ only through the state $\rho_\beta$.
+\item \emph{The leading order cancels.} Let the interaction be the repulsion on a site alone, $U\sum_i n_{i\uparrow}n_{i\downarrow}$ for fermions and $\frac U2\sum_i n_i(n_i-1)$ for bosons, and let $U\gg t>0$. If the boundary conditions are periodic, let every side of the lattice be even and $L_x\ge4$. If they are open, let $L_x\ge2$. Fix the number of particles, $N=V$ for fermions and $N=n_0V$ for bosons with an integer $n_0\ge1$, and let the ground state be non-degenerate. Put
+\begin{equation}\label{eq:O1_def}
+\mathcal{O}_1 \;\equiv\; \sum_i \big(h_i d_{i+\hat{x}} - d_i h_{i+\hat{x}}\big),
+\end{equation}
+where $d_i = n_{i\uparrow}n_{i\downarrow}$ and $h_i = (1-n_{i\uparrow})(1-n_{i\downarrow})$ for fermions, and $d_i = \mathbf{1}_{n_i=n_0+1}$ and $h_i = \mathbf{1}_{n_i=n_0-1}$ for bosons. Then, at $T=0$ and at fixed volume, the numbers $\frac1V\langle K_{xx}\rangle$, $b_1$ and $M_{11}$ have the same leading term $A$, that is,
+\begin{equation}\label{eq:mott_cancel}
+\frac{1}{V}\langle K_{xx}\rangle,\; b_1,\; M_{11} \;=\; A + O\!\left(\frac{t^4}{U^3}\right), \qquad A = \frac{2}{VU}\langle\Psi_0|H_{\kin,x} P_1 H_{\kin,x}|\Psi_0\rangle .
+\end{equation}
+Here $\Psi_0$ is the ground state to leading order, which has no doublons and holons, and $P_1$ projects onto the states with one neighboring doublon--holon pair. Consequently
+\begin{equation}\label{eq:mott_residual}
+D_s(0) \;\le\; \frac{1}{V}\langle K_{xx}\rangle - b_1^2 M_{11}^{+} \;=\; O\!\left(\frac{t^4}{U^3}\right).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The ground state is in fact non-degenerate on these lattices: for fermions, when the number of sites is even, by a theorem of Lieb~\cite{Lieb1989}, and for bosons always, by the Perron--Frobenius theorem.
+
+In the words of Section~\ref{sec:idea}, the price of the twist is $A$ to leading order, the gain is $2A$ and the cost is $A$, each per unit volume. So nothing is left at this order, as in Example~\ref{ex:dimer}, and only the next order survives. Remark~\ref{rem:mott_caveats} in Appendix~\ref{app:lattice} discusses other lattices and further interactions.
+
+Away from half filling the holes move with amplitude $t$, and we do not expect a small ceiling. A simple bound that is linear in the number of holes remains. In two dimensions every ceiling on the stiffness also gives one on the transition temperature.
+
+\begin{proposition}[Holes, and the transition temperature]\label{prop:uemura}
+\leavevmode
+\begin{enumerate}
+\item \emph{Holes.} Consider the spin-$\frac12$ Fermi--Hubbard model on a periodic hypercubic lattice of volume $V$ with $L_x\ge 2$ and $t\ge 0$. Every normalized state $\Psi_0$ without doubly occupied sites and with $\delta V$ holes, $\delta \in [0,1]$, satisfies
+\begin{equation}\label{eq:nodoublon_kin}
+\frac{1}{V}\langle\Psi_0| K_{xx} |\Psi_0\rangle \;\le\; 2\delta t.
+\end{equation}
+At every filling and every $T \ge 0$, Theorem~\ref{thm:schur} gives $D_s(T) \le D_{\Drude}(T) \le V^{-1}\langle K_{xx}\rangle_\beta - b_1(\beta)^2 M_{11}(\beta)^{+}$.
+\item \emph{Transition temperature in two dimensions.} Let $D_s^{\TD}(T) \le B^{\TD}(T)$ for all $T>0$, with $B^{\TD}$ bounded above uniformly in $T$. Consider an isotropic superfluid or superconductor in two dimensions with $T_{\BKT}>0$ and $T_{\BKT} = c_{\mathrm{NK}} D_s^{\TD}(T_{\BKT}^-)$~\cite{NelsonKosterlitz1977,HazraVermaRanderia2019}, where $c_{\mathrm{NK}} = \frac{\pi}{8}$ for fermions paired to charge $2e$ and $c_{\mathrm{NK}} = \frac{\pi}{2}$ for bosons of charge one. Then
+\begin{align}\label{eq:bkt_sup}
+T_{\BKT} \;&\le\; c_{\mathrm{NK}} \limsup_{T'\to T_{\BKT}^-} B^{\TD}(T'), \nonumber\\
+T_{\BKT} \;&\le\; T_{\BKT}^{\max} \;\equiv\; \sup\!\left(\{0\} \cup \left\{T > 0 \;:\; T \le c_{\mathrm{NK}} \limsup_{T'\to T^-} B^{\TD}(T')\right\}\right) \;<\; \infty .
+\end{align}
+If $B^{\TD}$ is continuous and there is a $T^*$ with $T^* = c_{\mathrm{NK}} B^{\TD}(T^*)$ and $T > c_{\mathrm{NK}} B^{\TD}(T)$ for all $T > T^*$, then $T_{\BKT} \le T^*$.
+\end{enumerate}
+\end{proposition}
+
+\subsection{Moments of the optical conductivity}\label{sec:thm6}
+
+We can also take test operators from the current itself. For $\mathcal{O}=i[H,J_x]$ the numbers $b$ and $M$ are, up to sign, the second and the fourth frequency moment of the regular part of the optical conductivity. Repeated commutators give the higher moments. Each moment is an equal-time average, so finitely many of them already give a ceiling. Such nested commutators also occur in approximate adiabatic gauge potentials~\cite{SelsPolkovnikov2017,Claeys2019}, and moments have been used to bound static susceptibilities~\cite{DalfovoStringari1992}.
+
+\begin{theorem}[Moments of the conductivity]\label{thm:krylov}
+Let $H$ be a lattice Hamiltonian in finite volume with a finite-dimensional Hilbert space, let $K \ge 1$, and put $\mathcal{O}_k \equiv i\ad_H^{2k-1}(J_x)$ for $k=1,\dots,K$. These operators are Hermitian, and
+\begin{equation}\label{eq:krylov_moments}
+b_k(\beta) = -\mu_{2k}(T), \qquad M_{kl}(\beta) = +\mu_{2k+2l}(T),
+\end{equation}
+where $\mu_{2k}(T) \equiv \frac{2}{\pi}\int_{0^+}^\infty \omega^{2k}\RePart\sigma_{xx}^{\reg}(\omega,T)\,d\omega = \frac{1}{V}\langle [J_x, \ad_H^{2k-1}(J_x)]\rangle_\beta \ge 0$. With $\boldsymbol{\mu}_K=(\mu_2,\dots,\mu_{2K})$ and the Hankel matrix $\mathbf{H}_K = (\mu_{2k+2l})_{k,l=1}^K \succeq 0$ this gives
+\begin{equation}\label{eq:krylov_bound}
+D_s(T) \;\le\; D_{\Drude}(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \boldsymbol{\mu}_K(T)^T \mathbf{H}_K(T)^{+} \boldsymbol{\mu}_K(T) \;\le\; \frac{1}{V}\langle K_{xx}\rangle_\beta - \mu_2(T)^2\mu_4(T)^{+}.
+\end{equation}
+\begin{enumerate}
+\item \emph{Fixed volume.} The bound with $K$ operators does not increase with $K$, and it equals $D_{\Drude}(T)$ as soon as $K$ is at least the number of distinct nonzero transition frequencies.
+\item \emph{Infinite volume.} Suppose that in infinite volume there is a symmetric measure $d\rho(\omega) = \frac{1}{\pi}\RePart\sigma_{xx}^{\reg,\TD}(|\omega|,T)\,d\omega$ with finite mass $\mu_0^{\TD}(T)=\chi_{JJ}^{\mathrm{neq},\TD}(T) \le V^{-1}\langle K_{xx}\rangle_\beta^{\TD}$ and finite even moments $\mu_{2k}^{\TD}(T) \le C\,(2k)!\,\omega_0^{2k}$. Then the bounds formed with these moments decrease, as $K\to\infty$, to $V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - \mu_0^{\TD}(T) \equiv D_{\Drude}^{\TD}(T)$.
+\end{enumerate}
+\end{theorem}
+
+In item~2 the numbers $\mu_{2k}^{\TD}$ are the moments of the limiting measure. If they are also the limits of the equal-time averages $V^{-1}\langle[J_x,\ad_H^{2k-1}(J_x)]\rangle_\beta$ as $V\to\infty$, then the ceilings follow from correlations of the infinite system. The growth condition on the moments is what one expects from the growth of local operators under commutators with a local Hamiltonian~\cite{Parker2019,AvdoshkinDymarsky2020}. For the current, which is a sum over the whole lattice, we take it as a hypothesis.
+
+The first ceiling $V^{-1}\langle K_{xx}\rangle_\beta-\mu_2^2/\mu_4$ has a simple meaning. The total weight at positive frequencies is at least $\mu_2^2/\mu_4$ by the Cauchy--Schwarz inequality, and what is left for zero frequency is at most the rest. More moments locate the weight more precisely.
+
+\subsection{Several bands}\label{sec:thm7}
+
+In a crystal with several bands, one part of the current moves electrons from band to band. This part counts in $\langle K_{xx}\rangle$, and in a flat band nothing else does. It is there because the band projectors $P_n(\mathbf{k})$ rotate as the momentum changes. The operator $\mathcal{O}_{\inter}$ in~\eqref{eq:O_inter} generates this rotation and removes the part between the bands.
+
+Let $H(\theta) = H_0(\theta) + H_{\mathrm{int}}$ with $H_0(\theta) = \sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger h(\mathbf{k}-\theta\hat{\mathbf{e}}_x) c_{\mathbf{k}}$, for fixed positions $\boldsymbol{\tau}_\alpha$ of the orbitals in the unit cell. We assume that $h(\mathbf{k}) = \sum_n \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$ with energies $\varepsilon_n$ and mutually orthogonal projectors $P_n$ that add up to one, all of them smooth on the whole Brillouin zone. This holds for bands that do not cross, and also for bands that coincide everywhere. It also holds for bands with nonzero Chern number, although smooth Bloch vectors do not exist there. Put
+\begin{equation}\label{eq:O_inter}
+\mathcal{O}_{\inter} \;\equiv\; +i\sum_{\mathbf{k},n} c_{\mathbf{k}}^\dagger P_n(\mathbf{k})\big(\partial_{k_x} P_n(\mathbf{k})\big) c_{\mathbf{k}}.
+\end{equation}
+
+\begin{theorem}[Several bands]\label{thm:multiband}
+Under these assumptions $\mathcal{O}_{\inter}$ is Hermitian and does not depend on the choice of Bloch vectors. Theorem~\ref{thm:schur} holds for $\mathcal{O}_{\inter}$, alone or together with further operators, for every interaction $H_{\mathrm{int}}$ and every $T \ge 0$. If $H_{\mathrm{int}} = 0$, the coefficient $c_{\inter} = 1$ removes the whole contribution between the bands at every $T\ge0$:
+\begin{equation}\label{eq:intraband_exact}
+\frac{1}{V}\left\langle K_{xx}^{(0)} - 2i[J_x^{(0)}, \mathcal{O}_{\inter}] + [\mathcal{O}_{\inter}, [H_0, \mathcal{O}_{\inter}]]\right\rangle_\beta \;=\; \frac{1}{V}\sum_{\mathbf{k},n}\big(\partial_{k_x}^2\varepsilon_n(\mathbf{k})\big)\,\langle c_{\mathbf{k}n}^\dagger c_{\mathbf{k}n}\rangle_\beta,
+\end{equation}
+where $c_{\mathbf{k}n}^\dagger c_{\mathbf{k}n}$ stands for $c_{\mathbf{k}}^\dagger P_n(\mathbf{k})c_{\mathbf{k}}$, the total occupation of the band when it is degenerate.
+\end{theorem}
+
+For flat bands without interaction the right side is zero, so the ceiling drops from the full kinetic term to zero. That only the curvature of the bands remains for free electrons is well known; see~\cite[Section~2.2]{MaoChowdhury2024}. Here one explicit operator achieves this, and the same operator gives a ceiling for every interaction.
+
+\section{How sharp is the ceiling?}\label{sec:numerics}
+
+To see how sharp the ceiling is, we computed the exact stiffness and Drude weight of small systems by diagonalization and compared them with the ceiling of Theorem~\ref{thm:schur} for a few test operators. The exact values obey every bound, as they must. Appendix~\ref{app:numerics} describes the models, the operators and the accuracy, and it contains the results for bosons, for doped systems and for the continuum.
+
+\subsection{Spin chains: both sides at once}\label{sec:num_drude}
+
+In the XXZ chain the energy current $Q_E$ is conserved. At magnetization $S^z\ne0$ it overlaps with the spin current, and Mazur's inequality gives a floor. Table~\ref{tab:xxz_brackets} and Figure~\ref{fig:front_drude} compare this floor with our ceiling. The stiffness $D_s(T)$ is positive in all these cases, so~\eqref{eq:two_sided_bracket} applies.
+
+\begin{table}[htbp]
+\centering
+\caption{The two bounds for the spin-$\frac12$ XXZ chain at $S^z=-2$. Mazur's floor uses the conserved energy current. The sum rule is the ceiling without a test operator, the next ceiling uses the first commutator of Theorem~\ref{thm:krylov}, and the last one uses all ten operators. Floors are rounded down and ceilings up. The half-width is half the distance between the floor and the last ceiling, relative to the exact value.}
+\label{tab:xxz_brackets}
+\begin{tabular}{@{}rrrcccccc@{}}
+\toprule
+& & & & & \multicolumn{3}{c}{ceilings} & \\
+\cmidrule(lr){6-8}
+$L$ & $\Delta$ & $\beta$ & Mazur's floor & exact $D_{\Drude}$ & sum rule & one operator & ten operators & half-width \\
+\midrule
+$12$ & $0.5$ & $1.5$ & $0.06109$ & $0.13727$ & $0.16589$ & $0.16014$ & $0.14775$ & $31.56\%$ \\
+$12$ & $1.5$ & $1.5$ & $0.10882$ & $0.13040$ & $0.16911$ & $0.14915$ & $0.13395$ & $9.63\%$ \\
+$12$ & $4.0$ & $1.5$ & $0.12804$ & $0.13167$ & $0.15307$ & $0.13435$ & $0.13195$ & $1.48\%$ \\
+$12$ & $6.0$ & $1.5$ & $0.12810$ & $0.12973$ & $0.14500$ & $0.13066$ & $0.12984$ & $0.67\%$ \\
+$12$ & $6.0$ & $2.0$ & $0.15746$ & $0.15931$ & $0.17128$ & $0.16005$ & $0.15941$ & $0.61\%$ \\
+$14$ & $1.5$ & $1.5$ & $0.09742$ & $0.12247$ & $0.17555$ & $0.15107$ & $0.12919$ & $12.96\%$ \\
+$14$ & $4.0$ & $1.5$ & $0.12149$ & $0.12550$ & $0.15443$ & $0.12960$ & $0.12594$ & $1.77\%$ \\
+$14$ & $6.0$ & $1.5$ & $0.12144$ & $0.12319$ & $0.14370$ & $0.12456$ & $0.12331$ & $0.76\%$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $\Delta=6$, $\beta=2$ and $L=12$ the two bounds leave an uncertainty of $\pm0.61\%$ in the Drude weight, and they use equal-time correlations only. At $\Delta=0.5$ they leave $\pm31.6\%$, mostly because the floor is low. At $S^z=0$ the energy current does not overlap with the spin current and this floor is zero, but the ceiling remains useful: at $\Delta=6$, $\beta=1.5$ and $L=12$ it is $171$ times lower than the ceiling from the sum rule.
+
+\subsection{The half-filled Hubbard model}\label{sec:num_fh}
+
+Table~\ref{tab:fh_3x4} belongs to Figure~\ref{fig:front_hubbard}. The torus has a side of length three, so it is not bipartite and Theorem~\ref{thm:mott} does not apply to it literally. Nevertheless the single operator $\mathcal{O}_1$ already changes the decay from $1/U$ to $1/U^3$. Further local operators and two commutators bring the ceiling close to the exact stiffness. At $U/t=32$ the ceiling from the sum rule is $28.8$ times higher than ours. The exact value is then $97.8\%$ of our ceiling, but this says something about the small torus and not about large systems. Four hops lead once around the side of length four, so the exact stiffness is itself of order $t^4/U^3$.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact stiffness and ceilings for the half-filled Hubbard model on the $3\times4$ torus at $T=0$, with $t=1$ and antiperiodic boundary conditions along $\hat{x}$. The sum rule is the ceiling without a test operator. The next ones use $\mathcal{O}_1$ alone, then six functions of the occupation numbers, and then one more such function and two commutators. Ceilings are rounded up. The ratio is the sum rule divided by the last ceiling.}
+\label{tab:fh_3x4}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+& & \multicolumn{4}{c}{ceilings} & \\
+\cmidrule(lr){3-6}
+$U/t$ & exact $D_s(0)$ & sum rule & one operator & six operators & nine operators & ratio \\
+\midrule
+$2.0$ & $0.426213$ & $0.470379$ & $0.467045$ & $0.464357$ & $0.441555$ & $1.07$ \\
+$4.0$ & $0.040350$ & $0.830368$ & $0.609715$ & $0.607278$ & $0.411429$ & $2.02$ \\
+$6.0$ & $0.145221$ & $0.707643$ & $0.411262$ & $0.408213$ & $0.271840$ & $2.60$ \\
+$8.0$ & $0.125650$ & $0.593128$ & $0.267610$ & $0.264644$ & $0.176532$ & $3.36$ \\
+$12.0$ & $0.067584$ & $0.430340$ & $0.118212$ & $0.116327$ & $0.078774$ & $5.46$ \\
+$16.0$ & $0.036137$ & $0.331800$ & $0.058709$ & $0.057655$ & $0.039449$ & $8.41$ \\
+$24.0$ & $0.012820$ & $0.225127$ & $0.019698$ & $0.019325$ & $0.013340$ & $16.88$ \\
+$32.0$ & $0.005772$ & $0.169783$ & $0.008693$ & $0.008527$ & $0.005905$ & $28.76$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The gain persists at positive temperature. On the $2\times4$ ladder with $U/t=24$ our ceiling is $100$ times lower than the one from the sum rule at $T=2t$, and $44$ times lower at $T=t/4$ (Figure~\ref{fig:thermal}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_thermal.pdf}
+\caption{Ceilings at positive temperature on the $2\times4$ ladder. The dipoles are functions of the occupation numbers like $\mathcal{O}_1$. (a) Half filling, $U/t=24$. (b) The attractive model with three electrons of each spin, see Appendix~\ref{app:numerics}; the curves are $\frac\pi8$ times the ceilings.}
+\label{fig:thermal}
+\end{figure}
+
+\subsection{Where the ceiling is loose}\label{sec:loose}
+
+Two examples show where our few local operators are not enough. At $U/t=4$ the exact stiffness on the $3\times4$ torus is $0.040$, and our best ceiling is $0.411$, ten times higher. This point lies close to a zero of the exact stiffness. Between $U/t=2$ and $2.25$ the ground state changes from total spin two to total spin zero. With antiperiodic boundary conditions the stiffness of the new ground state is negative at first. It is $-0.21$ at $U/t=3$ and $-0.05$ at $U/t=3.5$, and it becomes positive just before $U/t=4$. There the kinetic term $0.830$ and the sum $\chi_{JJ}^{\mathrm{neq}}=0.790$ nearly cancel. Most of this sum, $0.566$, comes from a single excited state, and our operators recover only $0.419$ of the whole.
+
+The half-filled Hubbard ring with eight sites is a second example, because there the exact stiffness needs eight hops. At $U/t=200$ and $T=0$ it is $1.0\times10^{-11}$, and our ceiling is $4.5\times10^{-9}$. This is six million times below the ceiling from the sum rule and still hundreds of times too high. In both cases the operators that would lower the ceiling further are not among the few that we tried. By Theorem~\ref{thm:duality} they exist, but they may be spread over the whole system.
+
+\section{Relation to earlier work}\label{sec:earlier}
+
+\emph{Bounds from below.} Mazur's bound~\cite{Mazur1969} and Suzuki's equality~\cite{Suzuki1971} concern the part of a correlation that never decays; see~\cite{DharKunduSaito2021} for a recent account. Castella, Zotos and Prelov\v{s}ek~\cite{CastellaZotosPrelovsek1995} expressed the Drude weight at positive temperature through the curvature of the energy levels, and Zotos, Naef and Prelov\v{s}ek~\cite{ZotosNaefPrelovsek1997} brought Mazur's bound into the theory of transport. The identity~\eqref{eq:Drude_identity} between the Drude weight, the curvature of the free energy and the part of the current that never decays goes back to them. Prosen~\cite{Prosen1999,Prosen2011} and Ilievski and Prosen~\cite{IlievskiProsen2013} extended the method to quasilocal conserved quantities; see~\cite{Bertini2021} for a review. A floor alone does not tell how much is missing. The ceiling proved here does, and it also applies to systems without useful conserved quantities.
+
+\emph{Bounds from above.} For a superfluid at $T=0$, Leggett~\cite{Leggett1970,Leggett1998} and Saslow~\cite{Saslow1976} bounded the superfluid fraction by the density alone, and Saslow, Galli and Reatto~\cite{SaslowGalliReatto2007} used phases of pairs. The bounds from one-body phases are accurate for a dipolar supersolid~\cite{Biagioni2024}, for dilute gases in external potentials~\cite{PerezCruz2025} and even for some strongly interacting gases~\cite{PizzinoGiamarchiYao2025}. They fail when something other than the density blocks the flow. Pizzino et al.~\cite{PizzinoGiamarchiYao2025} show this at a Mott transition in a shallow one-dimensional lattice. In solid helium the one-body bound allows a superfluid fraction of about $20\%$~\cite{GalliReattoSaslow2007}, while experiment finds less than $4\times10^{-6}$~\cite{KimChan2014}.
+
+On lattices, Paramekanti, Trivedi and Randeria~\cite{Paramekanti1998} bounded the stiffness by the kinetic energy, also at positive temperature, and turned the bound into one on the transition temperature in two dimensions. They also used one-body phases there. Hazra, Verma and Randeria~\cite{HazraVermaRanderia2019} extended the kinetic bound to several bands and applied it to twisted bilayer graphene and to cold atoms. Bruno~\cite{Bruno2013} proved Leggett's bound for a ring at positive temperature and without time-reversal symmetry. For flat bands there are lower bounds from the geometry of the Bloch states and from reduced density matrices~\cite{PeottaTorma2015,XieBernevig2020,HerzogArbeitman2022,GaoHanKhalaf2026,PrijonHuberHuhtinen2026}. There are also ceilings for narrow isolated bands, after projection to these bands~\cite{VermaHazraRanderia2021,MaoChowdhury2023,MaoChowdhury2024}. For the Drude weight at positive temperature, upper bounds were known for the Heisenberg chain and for the half-filled Hubbard chain~\cite{CarmeloProsenCampbell2015,CarmeloNematiProsen2018}, from the exact solution of these models. For a general Hamiltonian we know of none beyond the sum rule.
+
+\emph{The method.} The projection behind Theorem~\ref{thm:schur} is elementary, and for a single operator it is the classical inequality of Bogoliubov for static susceptibilities~\cite{GiulianiVignale2005}. The identity behind Lemma~\ref{lem:static_collapse} is due to Kubo~\cite{Kubo1957}. Variational problems with commutators $i[H,\mathcal{O}]$ have been studied for time-averaged density matrices~\cite{Nebendahl2015} and for adiabatic gauge potentials~\cite{SelsPolkovnikov2017,Claeys2019}. We combine the projection with the sum rule, and this step is new. It turns the projection into a ceiling for the Drude weight and the stiffness with any number of operators, it shows that this ceiling is the exact dual of Mazur's inequality, and it leads to the operators of Section~\ref{sec:applications}.
+
+\section{Discussion}\label{sec:discussion}
+
+Mazur's inequality and Theorem~\ref{thm:schur} look at the two halves of the same current, and at fixed volume the two halves are complete. Three limits of the result should be kept in mind.
+
+First, the exactness in Theorem~\ref{thm:duality} belongs to a fixed volume. The limits of long time and of large volume need not commute (Remark~\ref{rem:limit_order}). In infinite volume we have ceilings for the stiffness (Theorem~\ref{thm:transverse}) and for the Drude weight (Remark~\ref{rem:limit_order}), but we do not know in general whether the best one is exact. Second, the two bounds enclose the Drude weight only when $D_s(T)\ge0$. Small rings can have $D_s(T)<0$, and then only the separate bounds~\eqref{eq:split_bracket} hold. Third, our computations are for small systems. They give the ceiling for the stiffness of these systems, and not a transition temperature, which requires the ceiling in infinite volume at all temperatures (Proposition~\ref{prop:uemura}).
+
+We close with four problems.
+
+\begin{conjecture}[Chains that are not integrable]\label{conj:nonint}
+Consider the spin-$\frac12$ Heisenberg chain with couplings $J_1\ne0$ and $J_2\ne0$ between nearest and next-nearest neighbors, in the Gibbs state at a temperature $T>0$ and without a magnetic field. Take the sums of translates of operators on $R$ neighboring sites as test operators for the spin Drude weight, and let $B_R(T)$ be the best ceiling from them, formed with the limits of $V^{-1}\langle K_{xx}\rangle_\beta$, $\mathbf{b}$ and $\mathbf{M}$ for periodic chains of growing length. Then $B_R(T)\to0$ as $R\to\infty$.
+\end{conjecture}
+
+The Drude weight of such chains is expected to vanish at every positive temperature~\cite{Bertini2021}, although a perturbative argument points the other way for some low-energy theories~\cite{FujimotoKawakami2003}. For this chain Shiraishi~\cite{Shiraishi2024} proved that there is no local conserved quantity except the obvious ones, so Mazur's inequality gives no floor from local quantities. Conjecture~\ref{conj:nonint} says that the ceiling comes down as well. By Theorem~\ref{thm:schur} the Drude weights of the finite chains then have no positive limit point as their length grows. Correlations in an infinite chain at positive temperature decay exponentially~\cite{Araki1969}, and in finite open chains they do so uniformly in the length~\cite{BluhmCapelPerezHernandez2022}. We therefore expect for our rings that the stiffness $D_s(T)$ tends to zero and that the condition of Remark~\ref{rem:limit_order} holds. Since $D_s(T)\le D_{\Drude}(T)$, the conjecture then implies that the Drude weights of the finite chains tend to zero and that the Drude weight of the infinite chain is zero, and it says that local operators are enough to see this. A bound on the speed of the decay in $R$ would already be of interest, also for metals in two dimensions.
+
+\begin{question}[Mott insulators in large volume]\label{q:mott}
+Do the constants in Theorem~\ref{thm:mott} depend on the volume, and do more local operators remove every order $t^{2k}/U^{2k-1}$ as long as $L_x$ is large enough?
+\end{question}
+
+We expect that they do not depend on the volume and that every order can be removed. A local change of basis of Schrieffer--Wolff type removes the doublon--holon pairs order by order in $t/U$, and in the new basis the twist disappears until a particle can travel around the whole system. Such changes of basis have been controlled uniformly in the volume~\cite{DattaFernandezFrohlich1999}; see also~\cite{BravyiDiVincenzoLoss2011}. The derivative of this one in $\theta$ should be the right test operator.
+
+\begin{question}[Supersolids of dipolar atoms]\label{q:dipolar}
+How much do pair phases lower the ceiling on the superfluid fraction of a three-dimensional dipolar gas, at positive temperature, from the superfluid through the supersolid to the crystal of droplets? By Theorem~\ref{thm:continuum} only the densities of two and three particles are needed, and path-integral Monte Carlo provides them. The dipolar attraction alone violates~\eqref{eq:form_bound}. When the atoms repel each other more strongly than this at short distance, the potential is bounded from below, and the extension in Appendix~\ref{app:continuum} covers it.
+\end{question}
+
+\begin{question}[Measuring the ceiling]\label{q:measure}
+Can $b_1$ and $M_{11}$ for the operator $\mathcal{O}_1$ be measured in a quantum gas microscope, or computed by quantum Monte Carlo without a sign problem at half filling, for systems large enough to bound the transition temperature through Proposition~\ref{prop:uemura}?
+\end{question}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\appendix
+
+\section{Zero temperature and transverse response}\label{app:zeroT}
+
+\subsection*{Degenerate ground states}
+
+At $T=0$, we define $D_s(0) \equiv \lim_{T\to 0^+} D_s(T)$ and $D_{\Drude}(0) \equiv \lim_{T\to 0^+} D_{\Drude}(T)$ in the equal-weight ground-state Gibbs limit $\rho_0 = P_0 / d_0$ ($P_0$ the ground-space projector of degeneracy $d_0$). Here $D_s(0)=-\infty$ is allowed; it occurs exactly when $P_0J_xP_0$ has nonzero variance in $\rho_0$, for example for $H(\theta)=\theta\sigma_z$. Whenever the ground state is \emph{non-degenerate} ($d_0 = 1$, or more generally when $P_0 J_x P_0 = 0$ and all degenerate ground-state branches share identical second-order curvature $P_0[K_{xx} - 2 J_x Q_0(H-E_0)^{-1}Q_0 J_x]P_0 = c_0 P_0$), the Gibbs limit agrees with the lowest-eigenvalue curvature: $D_s(0) = V^{-1}\partial_\theta^2 E_0(0) = D_{\Drude}(0)$. If degenerate branches have different second-order curvatures, the limit $T\to0^+$ and the lowest eigenvalue give different curvatures. For $H(\theta)=\operatorname{diag}(0,\theta^2)$ we have $P_0 J_x P_0=0$. The thermal limit gives the average of the two curvatures, $\lim_{\beta\to\infty} F_\beta''(0) = 1$, while the lowest eigenvalue has $E_0''(0) = 0$. If $P_0 J_x P_0$ has nonzero variance, then $\bar{C}_{JJ}(T)$ grows in proportion to $\beta$, while $D_{\Drude}(0)$ remains finite.
+
+\subsection*{A second proof for the stiffness}
+
+\begin{proof}[Second proof of the bound on $D_s(T)$ in Theorem~\ref{thm:schur}]
+
+For any $\mathbf{c}\in\mathbb{R}^K$, apply the unitary transformation $U(\theta) = e^{-i\theta\mathcal{O}_{\mathbf{c}}}$ to $H(\theta)$. Unitary invariance preserves $F(\theta) = -\beta^{-1}\ln\Tr(e^{-\beta U(\theta)^\dagger H(\theta) U(\theta)})$, while the Baker--Campbell--Hausdorff expansion gives
+\[
+U(\theta)^\dagger H(\theta) U(\theta) = H + \theta\big(J_x - i[H,\mathcal{O}_{\mathbf{c}}]\big) + \frac{\theta^2}{2}\Big(K_{xx} - 2i[J_x,\mathcal{O}_{\mathbf{c}}] + [\mathcal{O}_{\mathbf{c}},[H,\mathcal{O}_{\mathbf{c}}]]\Big) + O(\theta^3).
+\]
+By concavity of the Helmholtz free energy $F(H)$ in the Hamiltonian (the Peierls--Bogoliubov inequality $F(A+B) \le F(A) + \langle B\rangle_A$), together with $F'(0) = \langle J_x\rangle_\beta$ and $\langle i[H,\mathcal{O}_{\mathbf{c}}]\rangle_\beta = 0$,
+\[
+F(\theta) - F(0) - \theta F'(0) \;\le\; \frac{\theta^2 V}{2}\left[\frac{1}{V}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b}(\beta) + \mathbf{c}^T\mathbf{M}(\beta)\mathbf{c}\right] + O(\theta^3).
+\]
+Dividing by $\frac{1}{2}\theta^2 V$ and letting $\theta\to 0$ yields $D_s(T) \le V^{-1}\langle K_{xx}\rangle_\beta - 2\mathbf{c}^T\mathbf{b} + \mathbf{c}^T\mathbf{M}\mathbf{c}$, also when $\langle J_x\rangle_\beta \ne 0$.
+\end{proof}
+
+\subsection*{Transverse response}
+
+\begin{proof}[Proof of Theorem~\ref{thm:transverse}]
+
+Using the sesquilinear BKM inner product~\eqref{eq:BKM_def}, we have
+\[
+\Lambda_{xx}^{\mathrm{conn}}(\mathbf{q},0) = \|\Pi_{\ker\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2 + \|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2 \ge \|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q})\|_{\BKM}^2.
+\]
+Because $\mathcal{O}_\mu(\mathbf{q})^\dagger = \mathcal{O}_\mu(-\mathbf{q})$ and $\langle i[H,\mathcal{O}_\mu(\mathbf{q})], \mathbf{1}\rangle_{\BKM} = 0$, repeating Lemma~\ref{lem:static_collapse} yields
+\[
+\langle i[H,\mathcal{O}_\mu(\mathbf{q})], \delta J_x(\mathbf{q})\rangle_{\BKM} = b_\mu(\mathbf{q}), \qquad \langle i[H,\mathcal{O}_\mu(\mathbf{q})], i[H,\mathcal{O}_\nu(\mathbf{q})]\rangle_{\BKM} = M_{\mu\nu}(\mathbf{q}) \succeq 0.
+\]
+Expanding $\|\Pi_{\ran\mathcal{L}_H}\delta J_x(\mathbf{q}) - \sum_\mu c_\mu i[H,\mathcal{O}_\mu(\mathbf{q})]\|_{\BKM}^2 \ge 0$ gives Eq.~\eqref{eq:thm3_finite}. By the bound $g$ the sums over $\mathbf{r}-\mathbf{r}'$ that define $\mathbf{b}(\mathbf{q})$ and $\mathbf{M}(\mathbf{q})$ converge uniformly in the volume, so $\mathbf{b}_{\TD}(\mathbf{q})$ and $\mathbf{M}_{\TD}(\mathbf{q})$ are continuous at $\mathbf{q}=\mathbf{0}$. Taking $V\to\infty$ then $q_y\to 0$ at fixed $\mathbf{c}\in\mathbb{R}^K$ gives $D_s^{\TD}(T) \le V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - 2\mathbf{c}^T\mathbf{b}_{\TD} + \mathbf{c}^T\mathbf{M}_{\TD}\mathbf{c}$ for all $\mathbf{c}\in\mathbb{R}^K$. Because $D_s^{\TD}(T) > -\infty$, the quadratic form $2\mathbf{c}^T\mathbf{b}_{\TD} - \mathbf{c}^T\mathbf{M}_{\TD}\mathbf{c}$ is bounded above on $\mathbb{R}^K$. This is possible only if $\mathbf{b}_{\TD}\in\ran\mathbf{M}_{\TD}$, and optimizing over $\mathbf{c}$ yields Eq.~\eqref{eq:thm3_TD}.
+\end{proof}
+
+\subsection*{The Drude weight in infinite volume}
+
+\begin{proof}[Proof of the statement in Remark~\ref{rem:limit_order}]
+Let $T>0$ and $\varepsilon>0$. In the inner product~\eqref{eq:BKM_def} let $P_\varepsilon$ be the orthogonal projection onto the operators whose matrix elements $A_{nm}$ vanish unless $|E_m-E_n|<\varepsilon$, and put $w_V(\varepsilon)=\|(1-P_\varepsilon)\,\delta J_x\|_{\BKM}^2$. This is the weight of the current at frequencies of at least $\varepsilon$, so
+\[
+D_{\Drude}^{\TD}(T)=\lim_{\varepsilon\to0}\limsup_{V\to\infty}\Big[\frac1V\langle K_{xx}\rangle_\beta-w_V(\varepsilon)\Big].
+\]
+The limit $\varepsilon\to0$ exists, because $w_V(\varepsilon)$ does not increase with $\varepsilon$. When the limit $V\to\infty$ exists, too, this is the usual definition. Let $\mathcal{O}$ be a real combination of the test operators, and $\delta\mathcal{O}=\mathcal{O}-\langle\mathcal{O}\rangle_\beta\mathbf{1}$. We expand the square $\|(1-P_\varepsilon)(\delta J_x-i[H,\mathcal{O}])\|_{\BKM}^2\ge0$ and use Lemma~\ref{lem:static_collapse}. This gives
+\begin{align*}
+w_V(\varepsilon)\;&\ge\;2b(\mathcal{O})-M(\mathcal{O},\mathcal{O})-2\big|\langle P_\varepsilon\, i[H,\delta\mathcal{O}],\delta J_x\rangle_{\BKM}\big|\\
+&\ge\;2b(\mathcal{O})-M(\mathcal{O},\mathcal{O})-2\varepsilon\,\|\delta\mathcal{O}\|_{\BKM}\,\|\delta J_x\|_{\BKM},
+\end{align*}
+because the commutator with $H$ multiplies each matrix element by an energy difference, which is smaller than $\varepsilon$ in the range of $P_\varepsilon$. The squares of the two norms are the static susceptibilities per unit volume, and they are bounded by assumption. Let first $V\to\infty$ and then $\varepsilon\to0$, at fixed coefficients. The last term disappears, and $D_{\Drude}^{\TD}(T)$ is at most the limit of $V^{-1}\langle K_{xx}\rangle_\beta-2b(\mathcal{O})+M(\mathcal{O},\mathcal{O})$ for every real combination $\mathcal{O}$. It is not $-\infty$, because $w_V(\varepsilon)\le\|\delta J_x\|_{\BKM}^2$ is bounded. The minimum over the coefficients, as at the end of the proof of Theorem~\ref{thm:transverse}, gives the claim. The order matters: when $\mathbf{M}$ tends to a singular matrix, the ceilings at finite volume can have a smaller limit, and this limit need not bound $D_{\Drude}^{\TD}(T)$.
+\end{proof}
+
+\section{Phases in the continuum}\label{app:continuum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:continuum}]
+
+We first transfer the bound~\eqref{eq:form_bound} to any $\theta \in \mathbb{R}$. For every particle $j$ and every $\epsilon > 0$, Young's inequality gives $p_{jx}^2 = ((p_{jx}-\theta)+\theta)^2 \le (1+\epsilon)(p_{jx}-\theta)^2 + (1+\epsilon^{-1})\theta^2$, and the sum over $j=1,\dots,N$ yields $T_0 \le (1+\epsilon) T_0(\theta) + \frac{N\theta^2}{2m}(1+\epsilon^{-1})$ on $\mathcal{Q}(H)$. Choosing $\epsilon > 0$ so that $a' \equiv a(1+\epsilon) < 1$ (for example $\epsilon = \frac{1-a}{2a}$ when $a>0$, and $a'=0$ when $a=0$) and setting $b'(\theta) \equiv b + a\frac{N\theta^2}{2m}(1+\epsilon^{-1})$ gives
+\[
+(1-a') T_0(\theta) - b'(\theta) \;\le\; H(\theta) \;\le\; (1+a') T_0(\theta) + b'(\theta)
+\]
+on $\mathcal{Q}(H) = H^1_{\mathrm{sym/asym}}((\mathbb{T}^d)^N)$. By the min-max principle and compactness of the embedding $H^1((\mathbb{T}^d)^N) \hookrightarrow L^2((\mathbb{T}^d)^N)$, $H(\theta)$ has compact resolvent with discrete eigenvalues satisfying $E_n(H(\theta)) \ge (1-a')\lambda_n(T_0(\theta)) - b'(\theta)$, where the torus-Laplacian eigenvalues grow as $\lambda_n(T_0(\theta)) \asymp n^{2/(Nd)}$. Consequently $e^{-\beta H(\theta)}$ is trace-class for every $\beta > 0$, and at $\theta=0$ the bound $\langle n|T_0|n\rangle \le (1-a)^{-1}(E_n + b)$ yields $\sum_n p_n \langle n|T_0|n\rangle < \infty$.
+
+Because $\Phi \in C^\infty((\mathbb{T}^d)^N;\mathbb{R})$ is periodic and permutation-symmetric, $\nabla_j\Phi \in L^\infty$, so $U(\theta) = e^{-i\theta\Phi}$ is a unitary bijection of $\mathcal{Q}(H)$ onto itself that commutes with $V_{\mathrm{tot}}$ and shifts $\mathbf{p}_j - \theta\hat{\mathbf{e}}_x \mapsto \mathbf{p}_j - \theta(\nabla_j\Phi + \hat{\mathbf{e}}_x)$ in the sense of quadratic forms:
+\[
+U(\theta)^\dagger H(\theta) U(\theta) = H + \theta\big(J_x - A_\Phi\big) + \frac{\theta^2}{2m}\sum_{j=1}^N |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2,
+\]
+where $A_\Phi \equiv \frac{1}{2m}\sum_j (\mathbf{p}_j\cdot\nabla_j\Phi + \nabla_j\Phi\cdot\mathbf{p}_j)$ satisfies $\langle n|A_\Phi|m\rangle = i(E_n - E_m)\langle n|\Phi|m\rangle$ for all eigenstates $|n\rangle, |m\rangle \in \mathcal{Q}(H)$ (hence $\langle A_\Phi\rangle_\beta = 0$).
+
+The forms of $H(\theta)$ have a common domain and are quadratic in $\theta$, so by $a<1$ they are a self-adjoint holomorphic family of type (B)~\cite{Kato}. With the compact resolvent and the eigenvalue growth above, $\Tr e^{-\beta H(\theta)}$ is real-analytic near $\theta=0$. Hence $F''(0)$ exists, and $F'(0)=\langle J_x\rangle_\beta$. The Peierls--Bogoliubov inequality gives $F(\theta) \le F(0) + \theta\langle J_x\rangle_\beta + \frac{\theta^2}{2m}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$ for all $\theta \in \mathbb{R}$, and therefore $f_s(T) \le \frac{1}{N}\langle\sum_j |\nabla_j\Phi + \hat{\mathbf{e}}_x|^2\rangle_\beta$.
+
+The same argument gives $f_s(T)\le f_{\Drude}(T)$. For an energy $E$ let $\mathcal{O}_E$ be the operator with matrix elements $i\langle n|J_x|m\rangle/(E_m-E_n)$ between eigenstates with $E_n\ne E_m$ and $E_n,E_m\le E$, and zero otherwise. It is Hermitian, has finite rank and maps into $\mathcal{Q}(H)$, so $e^{-i\theta\mathcal{O}_E}$ may take the place of $U(\theta)$. For $\mathcal{O}_E$ both $b$ and $M$ are equal to the part of the sum $\chi_{JJ}^{\mathrm{neq}}(T)$ with $E_n,E_m\le E$. Hence $D_s(T)$ is at most $\frac{N}{mV}$ minus this part, and $E\to\infty$ gives $D_s(T)\le D_{\Drude}(T)$.
+
+It remains to bound $f_{\Drude}(T)$ itself. Because $\sum_n p_n \langle n|T_0|n\rangle < \infty$, both $\chi_{JJ}^{\mathrm{neq}}(T)$ and the positive spectral sum $\|A_\Phi\|_{\BKM}^2 = \frac{1}{V}\sum_{E_n\ne E_m}\frac{p_n-p_m}{E_m-E_n}|\langle n|A_\Phi|m\rangle|^2 = \frac{1}{mV}\langle\sum_j |\nabla_j\Phi|^2\rangle_\beta < \infty$ converge absolutely. Monotone convergence over finite spectral truncations $P_{\le E}$ gives $\|\Pi_{\overline{\ran\mathcal{L}_H}}\delta J_x - A_\Phi\|_{\BKM}^2 = \chi_{JJ}^{\mathrm{neq}}(T) - 2b(\Phi) + M(\Phi,\Phi) \ge 0$, where $b(\Phi) = -\frac{1}{mV}\langle\sum_j \partial_{x_j}\Phi\rangle_\beta$. Hence $\chi_{JJ}^{\mathrm{neq}}(T)\ge2b(\Phi)-M(\Phi,\Phi)$. We subtract this from $K_{xx}/V = N/(mV)$ and multiply by $mV/N$, and Eq.~\eqref{eq:continuum_bound} is proved.
+
+For item 1, insert $\Phi_1=\sum_j\phi_1(\mathbf{r}_j)$ into~\eqref{eq:continuum_bound}. The right side becomes $\frac1N\int\rho\,|\nabla\phi_1+\hat{\mathbf{e}}_x|^2\,d\mathbf{r}$, and its infimum over $\phi_1$ is Saslow's bound. Leggett's bound is the infimum over the functions $\phi_1$ of the coordinate $x$ alone, so it is not lower.
+
+For item 2, write $\Phi_2 = \Pi_{\mathcal{V}_1}\Phi_2 + \widetilde{\Phi}_2$ with $\Pi_{\mathcal{V}_1}\Phi_2\in\mathcal{V}_1$ and $\widetilde{\Phi}_2 \perp_M \mathcal{V}_1$. In this decomposition the Gram matrix over $\mathcal{V}_1 \oplus \mathbb{R}\widetilde{\Phi}_2$ has no entries between the two parts. The optimality of $\Phi_1^*$ gives $b(\widetilde{\Phi}_2) = b(\Phi_2) - M(\Pi_{\mathcal{V}_1}\Phi_2, \Phi_1^*) = b(\Phi_2) - M(\Phi_2, \Phi_1^*) = r(\Phi_2)$. By Cauchy--Schwarz in $\mathcal{H}_{\BKM}$, $|r(\Phi_2)|^2 \le \chi_{JJ}^{\mathrm{neq}} s(\Phi_2)$, so $s(\Phi_2)=0$ implies $r(\Phi_2)=0$. With $\widetilde{\Phi}_2$ the bound on $D_{\Drude}(T)$ decreases by $r(\Phi_2)^2 s(\Phi_2)^+$, which is positive if and only if $r(\Phi_2) \ne 0$. The factor $mV/N$ turns this into the statement for the superfluid fraction.
+\end{proof}
+
+\subsection*{Repulsive cores}
+The same proof covers repulsive potentials that~\eqref{eq:form_bound} excludes. Let $V_{\mathrm{tot}}=V_++V_-$, where $V_-$ satisfies~\eqref{eq:form_bound} and $V_+\ge0$ is a symmetric, periodic and measurable function, which may be infinite where two particles come too close. The form domain $\mathcal{Q}(H)$ now consists of the functions $u$ in the Sobolev space with $\langle u,V_+u\rangle<\infty$. We assume that it contains more than the zero function. The Hilbert space is its closure. The form of $H(\theta)$ is closed on $\mathcal{Q}(H)$, because it is the sum of the closed form of $T_0(\theta)+V_-$ and the closed form of $V_+\ge0$. The lower bound $H(\theta)\ge(1-a')T_0(\theta)-b'(\theta)$ and the bound on $\langle n|T_0|n\rangle$ remain true, because $V_+\ge0$. So the eigenvalues grow at least as fast as before. Multiplication by $e^{-i\theta\Phi}$ maps $\mathcal{Q}(H)$ onto itself and commutes with $V_+$. The rest of the proof does not change.
+
+\section{Lattice proofs}\label{app:lattice}
+
+\subsection*{Mott insulators}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mott}]
+
+Item 1 holds because every function of the occupation numbers commutes with $H_{\mathrm{int}}(\hat{\mathbf{n}})$.
+
+For item 2, write the strong-coupling ground state as $|\Psi_{\mathrm{GS}}\rangle = |\Psi_0\rangle - U^{-1} P_1 H_{\kin}|\Psi_0\rangle + O(t^2/U^2)$, where $P_0|\Psi_0\rangle = |\Psi_0\rangle$ has uniform filling ($d_i=h_i=0$) and $P_1$ projects onto single nearest-neighbor doublon-holon pairs of energy $U$. Writing $H_{\kin,x} = -t\sum_i(T_{i,x}^+ + T_{i,x}^-)$ with $T_{i,x}^+ = \sum_\sigma c_{i+\hat{x},\sigma}^\dagger c_{i\sigma}$ and $J_x = it\sum_i(T_{i,x}^+ - T_{i,x}^-)$, the forward hop $T_{i,x}^+$ acting on $|\Psi_0\rangle$ creates a holon at $i$ and a doublon at $i+\hat{x}$ ($h_i d_{i+\hat{x}} = 1$). With periodic boundary conditions $L_x\ge4$, so the two neighbors $i\pm\hat{x}$ of a site are different, and with open ones no bond leads around the lattice. Each pair therefore enters $\mathcal{O}_1$ with one sign only. Hence $\mathcal{O}_1 P_0 = 0$, $\mathcal{O}_1 T_{i,x}^\pm|\Psi_0\rangle = \pm T_{i,x}^\pm|\Psi_0\rangle$, and for every transverse bond $\alpha \ne x$, a transverse dipole in $P_1 H_{\kin,\alpha}|\Psi_0\rangle$ has separation $\pm\hat{\mathbf{e}}_\alpha \ne \pm\hat{\mathbf{e}}_x$, so $\mathcal{O}_1 P_1 H_{\kin,\alpha}|\Psi_0\rangle = 0$. To order $t^2/U$ the numbers $V^{-1}\langle K_{xx}\rangle$, $b_1 = V^{-1}\langle i[J_x,\mathcal{O}_1]\rangle$ and $M_{11} = V^{-1}\langle[\mathcal{O}_1,[H_{\kin},\mathcal{O}_1]]\rangle$ are therefore all equal to $A$. On a bipartite lattice $P_1 H_{\kin} P_1 = 0$, so there are no terms of order $t^3/U^2$, and this proves Eq.~\eqref{eq:mott_cancel}.
+
+At fixed volume the leading term is at least a positive multiple of $t^2/U$: if the hops along $x$ annihilated $|\Psi_0\rangle$, rotating the spins on every other layer perpendicular to $x$ by $\pi$ about a suitable axis would lower the second-order energy; for bosons every hop acts nontrivially on the uniform state. So $b_1^2M_{11}^{+}$ equals $V^{-1}\langle K_{xx}\rangle$ up to $O(t^4/U^3)$, which proves Eq.~\eqref{eq:mott_residual}.
+\end{proof}
+
+\begin{remark}[Other lattices and further interactions]\label{rem:mott_caveats}
+(a) If the lattice has triangles of nearest neighbors that contain bonds along $\hat{x}$, then $P_1 H_{\kin} P_1 \ne 0$, and a term of order $t^3/U^2$ can appear. (b) A uniform repulsion $V_{\mathrm{nn}}$ between neighbors or a weak potential $\mu_i$ does not spoil the cancellation of the leading order at $c_1=1$, as long as two conditions hold. The uniformly occupied states must remain the only ground states at $t=0$, which is true, for example, for $V_{\mathrm{nn}} < U/(2z)$ on a lattice where each site has $z$ neighbors. And each pair on a bond along $\hat{x}$ must cost much energy in both orientations, $U - V_{\mathrm{nn}} \pm (\mu_{i+\hat{x}} - \mu_i) \gg t$. Each of these denominators then enters $\langle K_{xx}\rangle$, $b_1$ and $M_{11}$ in the same way. When $V_{\mathrm{nn}}$ is so large that doublons and holons form a pattern, for example $V_{\mathrm{nn}}=0.75\,U$, the argument fails. (c) Dipoles along $\hat{x}$ alone do not remove the order $t^4/U^3$, because some virtual paths bend and because neighboring pairs influence each other. This is why our computations use further operators.
+\end{remark}
+
+\begin{proof}[Proof of Proposition~\ref{prop:uemura}]
+
+For item 1, inside the no-doublon subspace $P_0$ every site is either empty ($h_i=1$) or singly occupied ($\sum_\sigma n_{i\sigma} = 1 - h_i$). Writing $A_{i\sigma} \equiv P_0 c_{i+\hat{x},\sigma}^\dagger c_{i\sigma} P_0$, a hop within $P_0$ moves a spin-$\sigma$ electron from $i$ into a hole at $i+\hat{x}$, so $A_{i\sigma} = P_0 (h_i n_{i+\hat{x},\sigma}) A_{i\sigma} (n_{i\sigma} h_{i+\hat{x}}) P_0$ with $\|A_{i\sigma}\| \le 1$. By Cauchy--Schwarz and AM--GM,
+\[
+\langle\Psi_0|A_{i\sigma} + A_{i\sigma}^\dagger|\Psi_0\rangle \;\le\; 2\sqrt{\langle h_i n_{i+\hat{x},\sigma}\rangle \langle h_{i+\hat{x}} n_{i\sigma}\rangle} \;\le\; \langle h_i n_{i+\hat{x},\sigma}\rangle + \langle h_{i+\hat{x}} n_{i\sigma}\rangle.
+\]
+Summing over $\sigma\in\{\uparrow,\downarrow\}$ uses $\sum_\sigma n_{j\sigma} = 1 - h_j \le 1$ inside $P_0$, yielding $\sum_\sigma \langle A_{i\sigma} + A_{i\sigma}^\dagger\rangle \le \langle h_i\rangle + \langle h_{i+\hat{x}}\rangle$. Summing over all $V$ sites and multiplying by $t/V$ proves Eq.~\eqref{eq:nodoublon_kin} (for even $L_x$ there is equality, for example, for one hole in a fully polarized background from which an electron with $k_x=\pi$ is missing).
+
+For item 2, $T_{\BKT} = c_{\mathrm{NK}} D_s^{\TD}(T_{\BKT}^-) \le c_{\mathrm{NK}}\limsup_{T'\to T_{\BKT}^-} B^{\TD}(T')$ is the first inequality. It also shows that $T_{\BKT}$ belongs to the set in Eq.~\eqref{eq:bkt_sup}. The supremum $T_{\BKT}^{\max}$ of this set is finite because $B^{\TD}(T)$ is bounded above uniformly in $T$.
+\end{proof}
+
+\begin{remark}[Doping and temperature]\label{rem:doped_thermal_scaling}
+The proof of Theorem~\ref{thm:mott} does not extend directly to doped systems. There $P_0 H_{\kin} P_0 \ne 0$, the holes already move at order $t$, and a remainder of order $\delta t^2/U$ that is uniform in the volume would need a separate argument. At $U/t=24$ our best ceiling grows almost linearly with $\delta$ up to $\delta=\frac12$ (Table~\ref{tab:doped}). In underdoped cuprates the transition temperature is proportional to the measured stiffness~\cite{Uemura1989}. At positive temperature thermally excited doublons contribute at order $e^{-\beta\Delta_{\mathrm{charge}}}$, where $\Delta_{\mathrm{charge}}$ is the energy of the lowest state with a doublon above the ground state. This gap is in general not equal to $U$.
+\end{remark}
+
+\subsection*{Moments}
+
+\begin{proof}[Proof of Theorem~\ref{thm:krylov}]
+
+Since $(\ad_H^{2k-1}(J_x))^\dagger = (-1)^{2k-1}\ad_H^{2k-1}(J_x) = -\ad_H^{2k-1}(J_x)$, each $\mathcal{O}_k$ is Hermitian with eigenbasis elements $(\mathcal{O}_k)_{nm} = -i E_{mn}^{2k-1}(J_x)_{nm}$. Thus $(i[H,\mathcal{O}_k])_{mn} = -E_{mn}^{2k}(J_x)_{mn}$, and Lemma~\ref{lem:static_collapse} yields $b_k = -\frac{1}{V}\sum_{n,m}(p_n-p_m)E_{mn}^{2k-1}|(J_x)_{nm}|^2 = -\mu_{2k}(T)$ and $M_{kl} = +\frac{1}{V}\sum_{n,m}(p_n-p_m)E_{mn}^{2k+2l-1}|(J_x)_{nm}|^2 = +\mu_{2k+2l}(T)$. Theorem~\ref{thm:schur} gives Eq.~\eqref{eq:krylov_bound}.
+
+For item 1, at finite $V$ the measure $d\rho_V$ is supported on finitely many nonzero transition frequencies $\{\pm\omega_r\}_{r=1}^R$, and the polynomial $q(\omega^2) = \prod_{r=1}^R (1 - \omega^2/\omega_r^2)$ has $q(0)=1$ and vanishes at all of them. So the remainder $\int |q(\omega^2)|^2 d\rho_V(\omega)$ is zero.
+
+For item 2, by symmetry $d\rho(-\omega) = d\rho(\omega)$, odd powers of $\omega$ are orthogonal to even powers in $L^2(\mathbb{R}, d\rho)$, so
+\begin{align*}
+\mu_0^{\TD} - (\boldsymbol{\mu}_K^{\TD})^T (\mathbf{H}_K^{\TD})^+ \boldsymbol{\mu}_K^{\TD}
+&\;=\; \inf_{\deg q \le K,\, q(0)=1} \int_{\mathbb{R}} |q(\omega^2)|^2\,d\rho(\omega) \\
+&\;=\; \inf_{\deg p \le 2K,\, p(0)=1} \int_{\mathbb{R}} |p(\omega)|^2\,d\rho(\omega) \;\equiv\; \lambda_{2K}(0; d\rho),
+\end{align*}
+the Christoffel function of $d\rho$ at $\omega = 0$. Every positive representing measure $d\sigma$ sharing the moments $\{\mu_r^{\TD}\}$ obeys $d\sigma(\{0\}) \le \lambda_{2K}(0; d\rho)$ for all $K$, and by the classical Riesz--Nevanlinna maximum-mass theorem for the Hamburger moment problem (see Ref.~\cite{BSimonMoment1998}), the monotonic limit $c \equiv \lim_{K\to\infty}\lambda_{2K}(0; d\rho)$ equals the maximum point mass at $0$ attained by a representing measure $d\sigma_*$ sharing all moments of $d\rho$. Because $\mu_{2k}^{\TD} \le C(2k)!\,\omega_0^{2k}$ satisfies Carleman's condition $\sum_{k=1}^\infty (\mu_{2k}^{\TD})^{-1/(2k)} = \infty$, $d\rho$ is Hamburger-determinate (the unique representing measure), forcing $d\sigma_* = d\rho$ and hence $c = d\rho(\{0\}) = 0$. Subtracting from $V^{-1}\langle K_{xx}\rangle_\beta^{\TD}$ yields monotonic convergence to $V^{-1}\langle K_{xx}\rangle_\beta^{\TD} - \mu_0^{\TD}(T)$. Here the volume goes to infinity in the moments, before the bounds are formed, so no limit of a pseudoinverse is needed.
+\end{proof}
+
+\subsection*{Several bands}
+
+\begin{proof}[Proof of Theorem~\ref{thm:multiband}]
+
+Since $P_n(\mathbf{k})^2 = P_n(\mathbf{k})$ implies $P_n(\partial_{k_x} P_n) P_n = 0$ and $(P_n \partial_{k_x} P_n)^\dagger = (\partial_{k_x} P_n) P_n = -P_n(\partial_{k_x} P_n) + \partial_{k_x} P_n$, summing over $n$ ($\sum_n \partial_{k_x} P_n = 0$) gives $\mathcal{O}_{\inter}^\dagger = \mathcal{O}_{\inter}$. The operator $\mathcal{O}_{\inter}$ contains the projectors $P_n(\mathbf{k})$ and no Bloch vectors. So it does not depend on the choice of these vectors, and it is smooth on the whole Brillouin zone also when a Chern number is nonzero. Theorem~\ref{thm:schur} applies to it for every $H_{\mathrm{int}}$ and every $T \ge 0$.
+
+For $H_{\mathrm{int}}=0$, writing $h(\mathbf{k}) = \sum_n \varepsilon_n(\mathbf{k}) P_n(\mathbf{k})$ and differentiating gives $J_x^{(0)} = -\sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger (\partial_{k_x} h) c_{\mathbf{k}}$ and $K_{xx}^{(0)} = \sum_{\mathbf{k}} c_{\mathbf{k}}^\dagger (\partial_{k_x}^2 h) c_{\mathbf{k}}$. Using $P_n(\partial_{k_x} P_n) P_n = 0$, we find for the matrix elements between every two bands $i[H_0, \mathcal{O}_{\inter}] = +(J_x^{(0)})_{\inter} = -\sum_{\mathbf{k}, n\ne m} c_{\mathbf{k}}^\dagger P_n (\partial_{k_x} h) P_m c_{\mathbf{k}}$. Differentiating $h = \sum_n \varepsilon_n P_n$ twice and expanding $K_{xx}^{(0)} - 2i[J_x^{(0)}, \mathcal{O}_{\inter}] + [\mathcal{O}_{\inter}, [H_0, \mathcal{O}_{\inter}]]$ yields the one-body operator $\sum_{\mathbf{k},n} (\partial_{k_x}^2 \varepsilon_n(\mathbf{k})) c_{\mathbf{k}}^\dagger P_n(\mathbf{k}) c_{\mathbf{k}}$ plus the term $-i[H_0, \partial_{k_x}\mathcal{O}_{\inter}]$ between the bands. In a thermal state of $H_0$ the average of every commutator with $H_0$ is zero, and this proves Eq.~\eqref{eq:intraband_exact}.
+\end{proof}
+
+\begin{remark}[Crossing bands, positions of the orbitals, and an isolated band]\label{rem:multiband_caveats}
+(a) If bands cross inside a group of bands, one can use the projector $P_{\mathrm{act}}(\mathbf{k})$ of the whole group and $1-P_{\mathrm{act}}(\mathbf{k})$. The bound still holds. It removes the transitions between the group and the other bands, and the transitions inside the group remain. (b) If the positions of the orbitals are shifted by a diagonal matrix $X$, then $P_n$ becomes $W^\dagger P_n W$ with $W(k_x) = e^{-i k_x X}$, and $\mathcal{O}_{\inter}$ becomes $W^\dagger(\mathcal{O}_{\inter} + X - \sum_n P_n X P_n)W$. With interactions the bound can therefore depend on the positions. One may minimize over them, or add the operators $\sum_n P_n X_\alpha P_n$ to the test operators. (c) For a narrow band that is separated from the others by a gap much larger than $U$, $T$ and its own width, the coefficient $c_{\inter}=1$ removes the part of the ceiling that is of the order of the gap. Besides the curvature of the bands, the averages of $[\mathcal{O}_{\inter}, [H_{\mathrm{int}}, \mathcal{O}_{\inter}]]$ and of $-i[H_0, \partial_{k_x}\mathcal{O}_{\inter}]$ remain. A comparison with the formula of Mao and Chowdhury~\cite{MaoChowdhury2023,MaoChowdhury2024} would need a Schrieffer--Wolff expansion, and we do not carry it out.
+\end{remark}
+
+\section{Numerical details and further results}\label{app:numerics}
+
+\subsection*{Models}
+All Hubbard models have hopping $t=1$. The spin chains have the Hamiltonian
+\[
+H=\sum_i\Big[\tfrac12\big(S_i^+S_{i+1}^-+S_i^-S_{i+1}^+\big)+\Delta S_i^zS_{i+1}^z\Big]+J_2\sum_i\Big[\tfrac12\big(S_i^+S_{i+2}^-+S_i^-S_{i+2}^+\big)+\Delta S_i^zS_{i+2}^z\Big]
+\]
+with periodic boundary conditions, and $J_x$ is the spin current. The energy current $Q_E$ is conserved for $J_2=0$. The Bose--Hubbard models allow at most $n_{\max}$ particles on a site, with $n_{\max}=3$ on the $3\times3$ torus and the $2\times4$ ladder and $n_{\max}=2$ for the extended model on the ladder. The ladder has two legs of length four along $\hat{x}$, and each rung is counted once. The continuum bosons have $m=\hbar=1$ and mean density one, on a ring of length $L=N$ with $N=2$ or $3$. They move in the potential $V_0\cos(2\pi x)$ and repel each other through $g\sum_{j<k}\delta(x_j-x_k)$, in a basis of plane waves with $|k|\le K_{\max}$. The Hubbard ladder and the Hubbard ring have antiperiodic boundary conditions along $\hat{x}$.
+
+\subsection*{Test operators}
+We write $\mathcal{O}_k=i\ad_H^{2k-1}(J_x)$ for the commutators of Theorem~\ref{thm:krylov}.
+\begin{itemize}
+\item \emph{Fermi--Hubbard model.} The single operator is $\mathcal{O}_1$ of~\eqref{eq:O1_def}. The six operators are $\mathcal{O}_1$ and five more functions of the occupation numbers: the dipole between diagonal neighbors, the dipole between sites at distance two along $\hat{x}$ with a singly occupied site between them, the nearest-neighbor dipole weighted with the densities or with the spins of the sites beside it, and the product $n_in_{i+\hat{x}}(n_{i+\hat{x}}-n_i)$. The nine operators contain in addition a dipole between a singly occupied site and a doubly occupied or empty neighbor, and the first two commutators.
+\item \emph{Spin chains.} The single operator is the first commutator. The ten operators are the first five commutators and five local operators, which are diagonal or move a spin within three neighboring sites.
+\item \emph{Extended Bose--Hubbard model.} We start with the densities on the eight sites, which are phases of one particle. We then add products of two densities on nearest and diagonal neighbors, then dipoles of the local occupation numbers, and finally the first two commutators.
+\item \emph{Continuum bosons.} We use phases of pairs, expanded in a few harmonics of the two positions and projected to the plane-wave basis. All commutators are formed with the truncated Hamiltonian, so Theorem~\ref{thm:schur} holds literally for the truncated model.
+\end{itemize}
+
+\subsection*{Accuracy}
+All calculations are in double precision. In the tables, ceilings are rounded up and floors are rounded down. Ground states of the $3\times4$ torus, of dimension $853{,}776$ at half filling, were computed by the Lanczos method, and $D_s(0)$ by solving a linear equation for the response. The residuals are below $6\times10^{-10}$. The smaller systems were diagonalized completely. A second, independent program repeated representative cases of each family except the $3\times4$ torus, and the differences were below $2\times10^{-13}$. A third program repeated all $25$ calculations on the $3\times4$ torus. The energies, the kinetic terms and the values of $D_s(0)$ agreed to $2\times10^{-11}$. These are floating-point computations and not certified enclosures. In particular, the ceilings of order $10^{-9}$ below are at the limit of double precision.
+
+\subsection*{Fermi--Hubbard model}
+The $3\times4$ torus has antiperiodic boundary conditions along $\hat{x}$ in Table~\ref{tab:fh_3x4}. Its side of length three makes it non-bipartite, so Theorem~\ref{thm:schur} applies to it, but Theorem~\ref{thm:mott} does not. With periodic boundary conditions the exact stiffness is negative at $U/t=12$ and $24$, and the ceiling is negative as well. For doped systems the ceiling stays finite, as it should (Table~\ref{tab:doped}). At $U/t=24$ it grows almost linearly with the density $\delta$ of holes. It is loose at the lowest doping, where it is $2.8$ times the exact value. At $U/t=12$ the value at $\delta=\frac12$ falls out of line. There the ground state of this small torus has spin one. At $\delta=\frac16$ the ground state is doubly degenerate, and by symmetry both states give the same values.
+
+\begin{table}[htbp]
+\centering
+\caption{Stiffness and ceilings of the $3\times4$ torus of Table~\ref{tab:fh_3x4} at different densities $\delta$ of holes. The last ceiling uses nine operators. Ceilings are rounded up.}
+\label{tab:doped}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+& & \multicolumn{3}{c}{$U/t=12$} & \multicolumn{3}{c}{$U/t=24$}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$\delta$ & electrons & exact $D_s(0)$ & sum rule & new ceiling & exact $D_s(0)$ & sum rule & new ceiling\\
+\midrule
+$0$ & $12$ & $0.0676$ & $0.4304$ & $0.0788$ & $0.0128$ & $0.2252$ & $0.0134$\\
+$1/6$ & $10$ & $0.0682$ & $0.3430$ & $0.2420$ & $0.0819$ & $0.2781$ & $0.2274$\\
+$1/3$ & $8$ & $0.3902$ & $0.4447$ & $0.4187$ & $0.3764$ & $0.4300$ & $0.4142$\\
+$1/2$ & $6$ & $0.2312$ & $0.2819$ & $0.2589$ & $0.5707$ & $0.6064$ & $0.5935$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The lower panel of Figure~\ref{fig:thermal} shows the attractive model on the $2\times4$ ladder with three electrons of each spin. We plot $\frac\pi8$ times the ceiling, which in infinite volume would be compared with the temperature as in Proposition~\ref{prop:uemura}. A cluster of eight sites has no phase transition, so these curves illustrate the size of the ceiling and do not bound a transition temperature. At $U/t=-12$ the ceiling is $4.7$ times lower than the one from the sum rule at $T=2t$, and $1.4$ times lower at $T=t/4$.
+
+\subsection*{Chains}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_rings.pdf}
+\caption{(a) Half the distance between the two bounds, relative to the exact Drude weight, for the XXZ chain with $L=12$ and $S^z=-2$. (b) Hubbard ring with eight sites at $\beta=1.5$, at half filling and with three electrons of each spin.}
+\label{fig:rings}
+\end{figure}
+Figure~\ref{fig:rings}(a) shows how the gap between the two bounds of the XXZ chain closes when the temperature falls or the anisotropy grows. For the chain with $J_2=0.5$, which is not integrable, there is no floor, and at $S^z=0$ and $T=0$ the ceiling is $56$ times lower than the one from the sum rule at $\Delta=1.5$, and $46$ times lower at $\Delta=2.5$ ($0.005417$ against $0.250734$, for $L=12$). For $L=14$ and $\Delta=2.5$ the values are $0.005493$ and $0.250184$. The ground state is doubly degenerate here, and we use $\rho_0=P_0/2$.
+
+Figure~\ref{fig:rings}(b) shows the Hubbard ring with eight sites. For infinite $U$ and few holes a closed formula for its Drude weight at every temperature was found recently~\cite{LiuBernevig2026}. At half filling and $U/t=200$ the ceiling is $4.51\times10^{-9}$ at $T=0$, against $0.02825$ from the sum rule. With three electrons of each spin and $T=2t$ the exact Drude weight is $0.196659$ and the ceiling is $0.196662$.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_moments.pdf}
+\caption{The ceilings of Theorem~\ref{thm:krylov} with up to five commutators. (a) Remaining share of the gap between the ceiling from the sum rule and the exact Drude weight, for $L=14$, $S^z=-2$ and $\beta=1.5$. (b) Ceilings at $S^z=0$ and $L=12$; the last point adds the local operators.}
+\label{fig:moments}
+\end{figure}
+Figure~\ref{fig:moments} shows the hierarchy of Theorem~\ref{thm:krylov} for the same chains, from no commutator to five.
+
+\FloatBarrier
+\subsection*{Bosons on a lattice}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_bosons.pdf}
+\caption{Lattice bosons at $T=0$. (a) One boson per site on the $3\times3$ torus. (b) Extended model with four bosons on the $2\times4$ ladder, $U=20t$.}
+\label{fig:bosons}
+\end{figure}
+On the $3\times3$ torus with one boson per site the exact stiffness is between $97.88\%$ and $100\%$ of the ceiling for all $U/t$ from $1$ to $40$ (Figure~\ref{fig:bosons}(a)). At $U/t=40$ the values are $0.076281$ and $0.077704$, and the sum rule gives $0.234118$. On the $2\times4$ ladder at $\beta=1.5$ and $U/t=40$ the ceiling is $16.2$ times lower than the one from the sum rule, and the exact value is $94.6\%$ of it. For the bound of Theorem~\ref{thm:transverse} at $q_y=\pi$ on the $2\times3$ ladder the exact value is $98.4\%$ of the ceiling at $U/t=40$.
+
+The extended model has a repulsion $V$ between neighbors, and we add a staggered field of strength $0.05$. With $4$ bosons on the $2\times4$ ladder a checkerboard forms at large $V$ (Figure~\ref{fig:bosons}(b)). Phases of single particles do not see it: at $V=12$ they leave the ceiling at the value $0.0885$ of the sum rule. Products of two densities lower it to $0.0096$, and all operators together to $0.0064$, where the exact value is $0.0062$. Table~\ref{tab:bose_cont} also contains the case of $6$ bosons.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Extended Bose--Hubbard model on the $2\times4$ ladder at $T=0$, with $U=20$, $N$ bosons and repulsion $V$ between neighbors, all in units of the hopping. One particle: phases built from the densities. Pairs: products of two densities added. Dipoles: local dipoles added. All: two commutators added. The ceilings are rounded up, and the last column is the exact stiffness divided by the last ceiling.}
+\label{tab:bose_cont}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$N$ & $V$ & exact $D_s(0)$ & one particle & pairs & dipoles & all & exact/all\\
+\midrule
+$4$ & $8$ & $0.022614$ & $0.141752$ & $0.037349$ & $0.034586$ & $0.022982$ & $98.4\%$\\
+$4$ & $12$ & $0.006233$ & $0.088417$ & $0.009514$ & $0.007895$ & $0.006304$ & $98.9\%$\\
+$6$ & $8$ & $0.601425$ & $0.654227$ & $0.628628$ & $0.628099$ & $0.603791$ & $99.6\%$\\
+$6$ & $12$ & $0.197322$ & $0.243935$ & $0.201862$ & $0.201260$ & $0.197668$ & $99.8\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+\subsection*{Bosons in the continuum}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\textwidth]{figures/fig_continuum.pdf}
+\caption{Superfluid fraction in the continuum. (a) Two and three bosons on a ring, against the repulsion $g$; the case $g=0$ is drawn at $0.1$. (b) One-body bounds for a model density of Gaussian droplets in two dimensions.}
+\label{fig:continuum}
+\end{figure}
+\begin{table}[htbp]
+\centering\small
+\caption{Superfluid fraction of $N$ bosons on a ring of length $N$ in the potential $V_0\cos(2\pi x)$, with repulsion $g$, for $K_{\max}=18$ ($N=2$) and $K_{\max}=8$ ($N=3$). The ceilings from phases of one particle and of pairs are rounded up. The last column is the share of the gap between the one-particle ceiling and the exact value that pairs close.}
+\label{tab:continuum}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$N$ & $V_0$ & $g$ & exact $f_s$ & one particle & pairs & gap closed\\
+\midrule
+$2$ & $4$ & $0$ & $0.923338$ & $0.923339$ & $0.923339$ & ---\\
+$2$ & $4$ & $64$ & $0.738990$ & $0.877479$ & $0.739462$ & $99.7\%$\\
+$2$ & $8$ & $64$ & $0.355802$ & $0.636081$ & $0.362906$ & $97.5\%$\\
+$3$ & $4$ & $4$ & $0.830998$ & $0.918390$ & $0.862522$ & $63.9\%$\\
+$3$ & $4$ & $32$ & $0.538890$ & $0.855354$ & $0.634924$ & $69.7\%$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:continuum} and Figure~\ref{fig:continuum}(a) concern Theorem~\ref{thm:continuum}. At $g=0$ phases of one particle are exact. When $g$ grows they are not, and phases of pairs close most of the gap. For $N=2$ they close more than $97\%$ in every case with $g>0$ that we computed. For $N=3$ the share is not monotone in $g$, and it is lowest at $g=4$, with $63.9\%$. The truncation spoils the exact commutation of the phases with the potential, so for one particle, too, we use the ceiling that Theorem~\ref{thm:schur} gives in the truncated model. Leggett's integral over the density gives nearly the same values. For $N=2$, $V_0=4$ and $g=64$ we varied the truncation (Table~\ref{tab:cutoff}). The share of the gap that is closed is stable, but the values themselves still move by about $5\times10^{-3}$. They describe the truncated model and not yet the continuum limit.
+
+\begin{table}[htbp]
+\centering\small
+\caption{The superfluid fraction for $N=2$, $V_0=4$ and $g=64$ with plane waves up to $K_{\max}$. The last two columns are the ceilings from phases of pairs and of one particle.}
+\label{tab:cutoff}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$K_{\max}$ & dimension & exact $f_s$ & pairs & one particle\\
+\midrule
+$12$ & $325$ & $0.73631$ & $0.73680$ & $0.87630$\\
+$18$ & $703$ & $0.73899$ & $0.73947$ & $0.87748$\\
+$24$ & $1{,}225$ & $0.74035$ & $0.74082$ & $0.87809$\\
+$30$ & $1{,}891$ & $0.74118$ & $0.74164$ & $0.87845$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:continuum}(b) shows the one-body bound for a model density in two dimensions, a lattice of Gaussian droplets. Saslow's equation, solved on a grid of $128\times128$ points, gives a lower ceiling than Leggett's one-dimensional integral. At density contrast $0.98$ the values are $0.536$ and $0.910$.
+
+\clearpage
+\begin{thebibliography}{47}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Hofmann et~al.(2022)Hofmann, Chowdhury, Kivelson, and
+  Berg]{Hofmann2022}
+Johannes~S. Hofmann, Debanjan Chowdhury, Steven~A. Kivelson, and Erez Berg.
+\newblock {Heuristic bounds on superconductivity and how to exceed them}.
+\newblock \emph{npj Quantum Materials}, 7:\penalty0 83, 2022.
+\newblock \doi{10.1038/s41535-022-00491-1}.
+
+\bibitem[Ginzburg(2004)]{Ginzburg2004}
+Vitaly~L. Ginzburg.
+\newblock {Nobel Lecture: On superconductivity and superfluidity (what I have
+  and have not managed to do) as well as on the ``physical minimum'' at the
+  beginning of the XXI century}.
+\newblock \emph{Reviews of Modern Physics}, 76:\penalty0 981--998, 2004.
+\newblock \doi{10.1103/RevModPhys.76.981}.
+
+\bibitem[Emery and Kivelson(1995)]{EmeryKivelson1995}
+V.~J. Emery and S.~A. Kivelson.
+\newblock {Importance of phase fluctuations in superconductors with small
+  superfluid density}.
+\newblock \emph{Nature}, 374:\penalty0 434--437, 1995.
+\newblock \doi{10.1038/374434a0}.
+
+\bibitem[Hazra et~al.(2019)Hazra, Verma, and Randeria]{HazraVermaRanderia2019}
+Tamaghna Hazra, Nishchhal Verma, and Mohit Randeria.
+\newblock {Bounds on the Superconducting Transition Temperature: Applications
+  to Twisted Bilayer Graphene and Cold Atoms}.
+\newblock \emph{Physical Review X}, 9:\penalty0 031049, 2019.
+\newblock \doi{10.1103/PhysRevX.9.031049}.
+
+\bibitem[Nelson and Kosterlitz(1977)]{NelsonKosterlitz1977}
+David~R. Nelson and J.~M. Kosterlitz.
+\newblock {Universal Jump in the Superfluid Density of Two-Dimensional
+  Superfluids}.
+\newblock \emph{Physical Review Letters}, 39:\penalty0 1201--1205, 1977.
+\newblock \doi{10.1103/PhysRevLett.39.1201}.
+
+\bibitem[Gao et~al.(2026)Gao, Han, and Khalaf]{GaoHanKhalaf2026}
+Qiang Gao, Zhaoyu Han, and Eslam Khalaf.
+\newblock {Bootstrapping Flatband Superconductors: Rigorous Lower Bounds on
+  Superfluid Stiffness}.
+\newblock \emph{Physical Review Letters}, 136:\penalty0 076503, 2026.
+\newblock \doi{10.1103/gw85-5r92}.
+
+\bibitem[Kohn(1964)]{Kohn1964}
+Walter Kohn.
+\newblock {Theory of the Insulating State}.
+\newblock \emph{Physical Review}, 133:\penalty0 A171--A181, 1964.
+\newblock \doi{10.1103/PhysRev.133.A171}.
+
+\bibitem[Shastry and Sutherland(1990)]{ShastrySutherland1990}
+B.~Sriram Shastry and Bill Sutherland.
+\newblock {Twisted boundary conditions and effective mass in Heisenberg-Ising
+  and Hubbard rings}.
+\newblock \emph{Physical Review Letters}, 65:\penalty0 243--246, 1990.
+\newblock \doi{10.1103/PhysRevLett.65.243}.
+
+\bibitem[Scalapino et~al.(1992)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1992}
+D.~J. Scalapino, S.~R. White, and S.~C. Zhang.
+\newblock {Superfluid density and the Drude weight of the Hubbard model}.
+\newblock \emph{Physical Review Letters}, 68:\penalty0 2830--2833, 1992.
+\newblock \doi{10.1103/PhysRevLett.68.2830}.
+
+\bibitem[Scalapino et~al.(1993)Scalapino, White, and
+  Zhang]{ScalapinoWhiteZhang1993}
+Douglas~J. Scalapino, Steven~R. White, and Shoucheng Zhang.
+\newblock {Insulator, metal, or superconductor: The criteria}.
+\newblock \emph{Physical Review B}, 47:\penalty0 7995--8007, 1993.
+\newblock \doi{10.1103/PhysRevB.47.7995}.
+
+\bibitem[Bertini et~al.(2021)Bertini, Heidrich-Meisner, Karrasch, Prosen,
+  Steinigeweg, and {\v{Z}}nidari{\v{c}}]{Bertini2021}
+B.~Bertini, F.~Heidrich-Meisner, C.~Karrasch, T.~Prosen, R.~Steinigeweg, and
+  M.~{\v{Z}}nidari{\v{c}}.
+\newblock {Finite-temperature transport in one-dimensional quantum lattice
+  models}.
+\newblock \emph{Reviews of Modern Physics}, 93:\penalty0 025003, 2021.
+\newblock \doi{10.1103/RevModPhys.93.025003}.
+
+\bibitem[Mazur(1969)]{Mazur1969}
+P.~Mazur.
+\newblock {Non-ergodicity of phase functions in certain systems}.
+\newblock \emph{Physica}, 43:\penalty0 533--545, 1969.
+\newblock \doi{10.1016/0031-8914(69)90185-2}.
+
+\bibitem[Suzuki(1971)]{Suzuki1971}
+M.~Suzuki.
+\newblock {Ergodicity, constants of motion, and bounds for susceptibilities}.
+\newblock \emph{Physica}, 51:\penalty0 277--291, 1971.
+\newblock \doi{10.1016/0031-8914(71)90226-6}.
+
+\bibitem[Dhar et~al.(2021)Dhar, Kundu, and Saito]{DharKunduSaito2021}
+Abhishek Dhar, Aritra Kundu, and Keiji Saito.
+\newblock {Revisiting the Mazur bound and the Suzuki equality}.
+\newblock \emph{Chaos, Solitons \& Fractals}, 144:\penalty0 110618, 2021.
+\newblock \doi{10.1016/j.chaos.2020.110618}.
+
+
+\bibitem[Zotos et~al.(1997)Zotos, Naef, and Prelovsek]{ZotosNaefPrelovsek1997}
+X.~Zotos, F.~Naef, and P.~Prelovsek.
+\newblock {Transport and conservation laws}.
+\newblock \emph{Physical Review B}, 55:\penalty0 11029--11032, 1997.
+\newblock \doi{10.1103/PhysRevB.55.11029}.
+
+\bibitem[Carmelo et~al.(2015)Carmelo, Prosen, and
+  Campbell]{CarmeloProsenCampbell2015}
+J.~M.~P. Carmelo, T.~Prosen, and D.~K. Campbell.
+\newblock {Vanishing spin stiffness in the spin-$\frac12$ Heisenberg chain for
+  any nonzero temperature}.
+\newblock \emph{Physical Review B}, 92:\penalty0 165133, 2015.
+\newblock \doi{10.1103/PhysRevB.92.165133}.
+
+\bibitem[Carmelo et~al.(2018)Carmelo, Nemati, and
+  Prosen]{CarmeloNematiProsen2018}
+J.~M.~P. Carmelo, S.~Nemati, and T.~Prosen.
+\newblock {Absence of ballistic charge transport in the half-filled 1D Hubbard
+  model}.
+\newblock \emph{Nuclear Physics B}, 930:\penalty0 418--498, 2018.
+\newblock \doi{10.1016/j.nuclphysb.2018.03.011}.
+
+\bibitem[Paramekanti et~al.(1998)Paramekanti, Trivedi, and
+  Randeria]{Paramekanti1998}
+Arun Paramekanti, Nandini Trivedi, and Mohit Randeria.
+\newblock {Upper bounds on the superfluid stiffness of disordered systems}.
+\newblock \emph{Physical Review B}, 57:\penalty0 11639--11647, 1998.
+\newblock \doi{10.1103/PhysRevB.57.11639}.
+
+\bibitem[Leggett(1970)]{Leggett1970}
+A.~J. Leggett.
+\newblock {Can a Solid Be ``Superfluid''?}
+\newblock \emph{Physical Review Letters}, 25:\penalty0 1543--1546, 1970.
+\newblock \doi{10.1103/PhysRevLett.25.1543}.
+
+\bibitem[Saslow(1976)]{Saslow1976}
+W.~M. Saslow.
+\newblock {Superfluidity of Periodic Solids}.
+\newblock \emph{Physical Review Letters}, 36:\penalty0 1151--1154, 1976.
+\newblock \doi{10.1103/PhysRevLett.36.1151}.
+
+\bibitem[Saslow et~al.(2007)Saslow, Galli, and Reatto]{SaslowGalliReatto2007}
+W.~M. Saslow, D.~E. Galli, and L.~Reatto.
+\newblock {Two-Body Correlations and the Superfluid Fraction for Nonuniform
+  Systems}.
+\newblock \emph{Journal of Low Temperature Physics}, 149:\penalty0 53--63,
+  2007.
+\newblock \doi{10.1007/s10909-007-9501-z}.
+
+\bibitem[Verma et~al.(2021)Verma, Hazra, and Randeria]{VermaHazraRanderia2021}
+Nishchhal Verma, Tamaghna Hazra, and Mohit Randeria.
+\newblock {Optical spectral weight, phase stiffness, and $T_c$ bounds for
+  trivial and topological flat band superconductors}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118:\penalty0
+  e2106744118, 2021.
+\newblock \doi{10.1073/pnas.2106744118}.
+
+\bibitem[Mao and Chowdhury(2023)]{MaoChowdhury2023}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Diamagnetic response and phase stiffness for interacting isolated
+  narrow bands}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 120:\penalty0
+  e2217816120, 2023.
+\newblock \doi{10.1073/pnas.2217816120}.
+
+\bibitem[Kubo(1957)]{Kubo1957}
+Ryogo Kubo.
+\newblock {Statistical-Mechanical Theory of Irreversible Processes. I. General
+  Theory and Simple Applications to Magnetic and Conduction Problems}.
+\newblock \emph{Journal of the Physical Society of Japan}, 12:\penalty0
+  570--586, 1957.
+\newblock \doi{10.1143/jpsj.12.570}.
+
+\bibitem[Rigol and Shastry(2008)]{RigolShastry2008}
+Marcos Rigol and B.~Sriram Shastry.
+\newblock {Drude weight in systems with open boundary conditions}.
+\newblock \emph{Physical Review B}, 77:\penalty0 161101, 2008.
+\newblock \doi{10.1103/PhysRevB.77.161101}.
+
+\bibitem[Ilievski and Prosen(2013)]{IlievskiProsen2013}
+Enej Ilievski and Toma{\v{z}} Prosen.
+\newblock {Thermodyamic Bounds on Drude Weights in Terms of Almost-conserved
+  Quantities}.
+\newblock \emph{Communications in Mathematical Physics}, 318:\penalty0
+  809--830, 2013.
+\newblock \doi{10.1007/s00220-012-1599-4}.
+
+\bibitem[Takasan et~al.(2023)Takasan, Oshikawa, and
+  Watanabe]{TakasanOshikawaWatanabe2023}
+Kazuaki Takasan, Masaki Oshikawa, and Haruki Watanabe.
+\newblock {Drude weights in one-dimensional systems with a single defect}.
+\newblock \emph{Physical Review B}, 107:\penalty0 075141, 2023.
+\newblock \doi{10.1103/PhysRevB.107.075141}.
+
+\bibitem[Aziz et~al.(1979)Aziz, Nain, Carley, Taylor, and
+  McConville]{Aziz1979}
+R.~A. Aziz, V.~P.~S. Nain, J.~S. Carley, W.~L. Taylor, and G.~T. McConville.
+\newblock {An accurate intermolecular potential for helium}.
+\newblock \emph{The Journal of Chemical Physics}, 70:\penalty0 4330--4342, 1979.
+\newblock \doi{10.1063/1.438007}.
+
+
+\bibitem[Leggett(1998)]{Leggett1998}
+A.~J. Leggett.
+\newblock {On the Superfluid Fraction of an Arbitrary Many-Body System at T=0}.
+\newblock \emph{Journal of Statistical Physics}, 93:\penalty0 927--941, 1998.
+\newblock \doi{10.1023/b:joss.0000033170.38619.6c}.
+
+\bibitem[Tamura and Yokoyama(2015)]{TamuraYokoyama2015}
+Shun Tamura and Hisatoshi Yokoyama.
+\newblock {Drude and Superconducting Weights and Mott Transitions in Variation
+  Theory}.
+\newblock \emph{Journal of the Physical Society of Japan}, 84:\penalty0 064707,
+  2015.
+\newblock \doi{10.7566/JPSJ.84.064707}.
+
+\bibitem[Lieb(1989)]{Lieb1989}
+Elliott~H. Lieb.
+\newblock {Two theorems on the Hubbard model}.
+\newblock \emph{Physical Review Letters}, 62:\penalty0 1201--1204, 1989.
+\newblock \doi{10.1103/PhysRevLett.62.1201}.
+\newblock Erratum: 62:\penalty0 1927.
+
+
+
+\bibitem[Sels and Polkovnikov(2017)]{SelsPolkovnikov2017}
+Dries Sels and Anatoli Polkovnikov.
+\newblock {Minimizing irreversible losses in quantum systems by local
+  counterdiabatic driving}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114, 2017.
+\newblock \doi{10.1073/pnas.1619826114}.
+
+\bibitem[Claeys et~al.(2019)Claeys, Pandey, Sels, and Polkovnikov]{Claeys2019}
+Pieter~W. Claeys, Mohit Pandey, Dries Sels, and Anatoli Polkovnikov.
+\newblock {Floquet-Engineering Counterdiabatic Protocols in Quantum Many-Body
+  Systems}.
+\newblock \emph{Physical Review Letters}, 123:\penalty0 090602, 2019.
+\newblock \doi{10.1103/PhysRevLett.123.090602}.
+
+\bibitem[Dalfovo and Stringari(1992)]{DalfovoStringari1992}
+F.~Dalfovo and S.~Stringari.
+\newblock {Static response function for longitudinal and transverse excitations
+  in superfluid helium}.
+\newblock \emph{Physical Review B}, 46:\penalty0 13991--13996, 1992.
+\newblock \doi{10.1103/PhysRevB.46.13991}.
+
+\bibitem[Parker et~al.(2019)Parker, Cao, Avdoshkin, Scaffidi, and
+  Altman]{Parker2019}
+Daniel~E. Parker, Xiangyu Cao, Alexander Avdoshkin, Thomas Scaffidi, and Ehud
+  Altman.
+\newblock {A Universal Operator Growth Hypothesis}.
+\newblock \emph{Physical Review X}, 9:\penalty0 041017, 2019.
+\newblock \doi{10.1103/PhysRevX.9.041017}.
+
+\bibitem[Avdoshkin and Dymarsky(2020)]{AvdoshkinDymarsky2020}
+Alexander Avdoshkin and Anatoly Dymarsky.
+\newblock {Euclidean operator growth and quantum chaos}.
+\newblock \emph{Physical Review Research}, 2:\penalty0 043234, 2020.
+\newblock \doi{10.1103/PhysRevResearch.2.043234}.
+
+\bibitem[Mao and Chowdhury(2024)]{MaoChowdhury2024}
+Dan Mao and Debanjan Chowdhury.
+\newblock {Upper bounds on superconducting and excitonic phase stiffness for
+  interacting isolated narrow bands}.
+\newblock \emph{Physical Review B}, 109:\penalty0 024507, 2024.
+\newblock \doi{10.1103/PhysRevB.109.024507}.
+
+\bibitem[Castella et~al.(1995)Castella, Zotos, and
+  Prelov{\v{s}}ek]{CastellaZotosPrelovsek1995}
+H.~Castella, X.~Zotos, and P.~Prelov{\v{s}}ek.
+\newblock {Integrability and Ideal Conductance at Finite Temperatures}.
+\newblock \emph{Physical Review Letters}, 74:\penalty0 972--975, 1995.
+\newblock \doi{10.1103/PhysRevLett.74.972}.
+
+\bibitem[Prosen(1999)]{Prosen1999}
+Toma{\v{z}} Prosen.
+\newblock {Ergodic properties of a generic nonintegrable quantum many-body
+  system in the thermodynamic limit}.
+\newblock \emph{Physical Review E}, 60:\penalty0 3949--3968, 1999.
+\newblock \doi{10.1103/PhysRevE.60.3949}.
+
+\bibitem[Prosen(2011)]{Prosen2011}
+Toma{\v{z}} Prosen.
+\newblock {Open $XXZ$ Spin Chain: Nonequilibrium Steady State and a Strict
+  Bound on Ballistic Transport}.
+\newblock \emph{Physical Review Letters}, 106:\penalty0 217206, 2011.
+\newblock \doi{10.1103/PhysRevLett.106.217206}.
+
+\bibitem[Biagioni et~al.(2024)Biagioni, Antolini, Donelli, Pezz{\`e}, Smerzi,
+  Fattori, Fioretti, Gabbanini, Inguscio, Tanzi, and Modugno]{Biagioni2024}
+G.~Biagioni, N.~Antolini, B.~Donelli, L.~Pezz{\`e}, A.~Smerzi, M.~Fattori,
+  A.~Fioretti, C.~Gabbanini, M.~Inguscio, L.~Tanzi, and G.~Modugno.
+\newblock {Measurement of the superfluid fraction of a supersolid by Josephson
+  effect}.
+\newblock \emph{Nature}, 629:\penalty0 773--777, 2024.
+\newblock \doi{10.1038/s41586-024-07361-9}.
+
+\bibitem[P{\'e}rez-Cruz et~al.(2025)P{\'e}rez-Cruz, Astrakharchik, and
+  Massignan]{PerezCruz2025}
+Daniel P{\'e}rez-Cruz, Grigori~E. Astrakharchik, and Pietro Massignan.
+\newblock {Superfluid fraction of interacting bosonic gases}.
+\newblock \emph{Physical Review A}, 111:\penalty0 L011302, 2025.
+\newblock \doi{10.1103/PhysRevA.111.L011302}.
+
+\bibitem[Pizzino et~al.(2026)Pizzino, Pan, Giamarchi, and
+  Yao]{PizzinoGiamarchiYao2025}
+Lorenzo Pizzino, Haocong Pan, Thierry Giamarchi, and Hepeng Yao.
+\newblock {Leggett's bound and superfluidity in strongly interacting bosons}.
+\newblock \emph{Physical Review Letters}, 2026.
+\newblock \doi{10.1103/tj35-9zz4}.
+
+\bibitem[Galli et~al.(2007)Galli, Reatto, and Saslow]{GalliReattoSaslow2007}
+D.~E. Galli, L.~Reatto, and W.~M. Saslow.
+\newblock {Bounds for the superfluid fraction from exact quantum Monte Carlo
+  local densities}.
+\newblock \emph{Physical Review B}, 76:\penalty0 052503, 2007.
+\newblock \doi{10.1103/PhysRevB.76.052503}.
+
+\bibitem[Kim and Chan(2014)]{KimChan2014}
+Duk~Y. Kim and Moses H.~W. Chan.
+\newblock {Upper limit of supersolidity in solid helium}.
+\newblock \emph{Physical Review B}, 90:\penalty0 064503, 2014.
+\newblock \doi{10.1103/PhysRevB.90.064503}.
+
+
+\bibitem[Bruno(2013)]{Bruno2013}
+Patrick Bruno.
+\newblock {Impossibility of Spontaneously Rotating Time Crystals: A No-Go
+  Theorem}.
+\newblock \emph{Physical Review Letters}, 111:\penalty0 070402, 2013.
+\newblock \doi{10.1103/PhysRevLett.111.070402}.
+
+\bibitem[Peotta and T{\"o}rm{\"a}(2015)]{PeottaTorma2015}
+Sebastiano Peotta and P{\"a}ivi T{\"o}rm{\"a}.
+\newblock {Superfluidity in topologically nontrivial flat bands}.
+\newblock \emph{Nature Communications}, 6:\penalty0 8944, 2015.
+\newblock \doi{10.1038/ncomms9944}.
+
+\bibitem[Xie et~al.(2020)Xie, Song, Lian, and Bernevig]{XieBernevig2020}
+Fang Xie, Zhida Song, Biao Lian, and B.~Andrei Bernevig.
+\newblock {Topology-Bounded Superfluid Weight in Twisted Bilayer Graphene}.
+\newblock \emph{Physical Review Letters}, 124:\penalty0 167002, 2020.
+\newblock \doi{10.1103/PhysRevLett.124.167002}.
+
+\bibitem[Herzog-Arbeitman et~al.(2022)Herzog-Arbeitman, Peri, Schindler, Huber,
+  and Bernevig]{HerzogArbeitman2022}
+Jonah Herzog-Arbeitman, Valerio Peri, Frank Schindler, Sebastian~D. Huber, and
+  B.~Andrei Bernevig.
+\newblock {Superfluid Weight Bounds from Symmetry and Quantum Geometry in Flat
+  Bands}.
+\newblock \emph{Physical Review Letters}, 128:\penalty0 087002, 2022.
+\newblock \doi{10.1103/PhysRevLett.128.087002}.
+
+\bibitem[Prijon et~al.(2026)Prijon, Huber, and
+  Huhtinen]{PrijonHuberHuhtinen2026}
+Tijan Prijon, Sebastian~D. Huber, and Kukka-Emilia Huhtinen.
+\newblock {Superfluid stiffness of superconductors with delicate topology}.
+\newblock \emph{Physical Review B}, 113:\penalty0 064504, 2026.
+\newblock \doi{10.1103/mxk6-mmym}.
+
+\bibitem[Giuliani and Vignale(2005)]{GiulianiVignale2005}
+Gabriele Giuliani and Giovanni Vignale.
+\newblock \emph{{Quantum Theory of the Electron Liquid}}.
+\newblock Cambridge University Press, 2005.
+\newblock \doi{10.1017/CBO9780511619915}.
+
+\bibitem[Nebendahl(2015)]{Nebendahl2015}
+Volckmar Nebendahl.
+\newblock {Time Averaged Density Matrix as an Optimization Problem}.
+\newblock Preprint, 2015, arXiv:\href{https://arxiv.org/abs/1503.01658}{1503.01658}
+
+\bibitem[Fujimoto and Kawakami(2003)]{FujimotoKawakami2003}
+Satoshi Fujimoto and Norio Kawakami.
+\newblock {Drude Weight at Finite Temperatures for Some Nonintegrable Quantum
+  Systems in One Dimension}.
+\newblock \emph{Physical Review Letters}, 90:\penalty0 197202, 2003.
+\newblock \doi{10.1103/PhysRevLett.90.197202}.
+
+
+\bibitem[Shiraishi(2024)]{Shiraishi2024}
+Naoto Shiraishi.
+\newblock {Absence of Local Conserved Quantity in the Heisenberg Model with
+  Next-Nearest-Neighbor Interaction}.
+\newblock \emph{Journal of Statistical Physics}, 191:\penalty0 114, 2024.
+\newblock \doi{10.1007/s10955-024-03326-4}.
+
+
+\bibitem[Araki(1969)]{Araki1969}
+Huzihiro Araki.
+\newblock {Gibbs states of a one dimensional quantum lattice}.
+\newblock \emph{Communications in Mathematical Physics}, 14:\penalty0 120--157,
+  1969.
+\newblock \doi{10.1007/BF01645134}.
+
+\bibitem[Bluhm et~al.(2022)Bluhm, Capel, and
+  P\'erez-Hern\'andez]{BluhmCapelPerezHernandez2022}
+Andreas Bluhm, \'Angela Capel, and Antonio P\'erez-Hern\'andez.
+\newblock {Exponential decay of mutual information for Gibbs states of local
+  Hamiltonians}.
+\newblock \emph{Quantum}, 6:\penalty0 650, 2022.
+\newblock \doi{10.22331/q-2022-02-10-650}.
+
+\bibitem[Datta et~al.(1999)Datta, Fern\'andez, and
+  Fr\"ohlich]{DattaFernandezFrohlich1999}
+Nilanjana Datta, Roberto Fern\'andez, and J\"urg Fr\"ohlich.
+\newblock {Effective Hamiltonians and Phase Diagrams for Tight-Binding Models}.
+\newblock \emph{Journal of Statistical Physics}, 96:\penalty0 545--611, 1999.
+\newblock \doi{10.1023/A:1004594122474}.
+
+\bibitem[Bravyi et~al.(2011)Bravyi, DiVincenzo, and
+  Loss]{BravyiDiVincenzoLoss2011}
+Sergey Bravyi, David~P. DiVincenzo, and Daniel Loss.
+\newblock {Schrieffer--Wolff transformation for quantum many-body systems}.
+\newblock \emph{Annals of Physics}, 326:\penalty0 2793--2826, 2011.
+\newblock \doi{10.1016/j.aop.2011.06.004}.
+
+
+\bibitem[Kato(1976)]{Kato}
+Tosio Kato.
+\newblock \emph{{Perturbation Theory for Linear Operators}}.
+\newblock Springer-Verlag, Berlin, 2nd edition, 1976.
+\newblock \doi{10.1007/978-3-642-66282-9}.
+\newblock Chapter VII, Section 4.2.
+
+\bibitem[Uemura et~al.(1989)Uemura, Luke, Sternlieb, Brewer, Carolan, Hardy,
+  Kadono, Kempton, Kiefl, Kreitzman, Mulhern, Riseman, Williams, Yang, Uchida,
+  Takagi, Gopalakrishnan, Sleight, Subramanian, Chien, Cieplak, Xiao, Lee,
+  Statt, Stronach, Kossler, and Yu]{Uemura1989}
+Y.~J. Uemura, G.~M. Luke, B.~J. Sternlieb, J.~H. Brewer, J.~F. Carolan, W.~N.
+  Hardy, R.~Kadono, J.~R. Kempton, R.~F. Kiefl, S.~R. Kreitzman, P.~Mulhern,
+  T.~M. Riseman, D.~Ll. Williams, B.~X. Yang, S.~Uchida, H.~Takagi,
+  J.~Gopalakrishnan, A.~W. Sleight, M.~A. Subramanian, C.~L. Chien, M.~Z.
+  Cieplak, Gang Xiao, V.~Y. Lee, B.~W. Statt, C.~E. Stronach, W.~J. Kossler,
+  and X.~H. Yu.
+\newblock {Universal Correlations between $T_c$ and $n_s/m^*$ (Carrier Density
+  over Effective Mass) in High-$T_c$ Cuprate Superconductors}.
+\newblock \emph{Physical Review Letters}, 62:\penalty0 2317--2320, 1989.
+\newblock \doi{10.1103/PhysRevLett.62.2317}.
+
+\bibitem[Simon(1998)]{BSimonMoment1998}
+Barry Simon.
+\newblock {The Classical Moment Problem as a Self-Adjoint Finite Difference
+  Operator}.
+\newblock \emph{Advances in Mathematics}, 137:\penalty0 82--203, 1998.
+\newblock \doi{10.1006/aima.1998.1728}.
+
+\bibitem[Liu et~al.(2026)Liu, Ma, Changlani, Phillips, and
+  Bernevig]{LiuBernevig2026}
+Shuo Liu, Yuhao Ma, Hitesh~J. Changlani, Philip~W. Phillips, and B.~Andrei
+  Bernevig.
+\newblock {Transport and Temperature: Exact Spectrum and Drude Weight for the
+  One-Dimensional Infinite-$U$ Hubbard Model}.
+\newblock \emph{Physical Review Letters}, 137:\penalty0 166501, 2026.
+\newblock \doi{10.1103/2fwz-cw5h}.
+
+\end{thebibliography}
+
+\end{document}
