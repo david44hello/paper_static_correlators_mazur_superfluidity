@@ -2,9 +2,9 @@ paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
 Second derivative of the free energy as a sum over pairs of levels	Section 2.1	MazurDual.stiffness_eq	PROVED	Every twice continuously differentiable family of Hermitian matrices, beta > 0 and V > 0.	yes
 Drude identity, the Drude weight is the stiffness plus the plateau	Section 2.1	MazurDual.drude_eq_stiffness_add_plateau	PROVED	For a Hermitian twist of class C^2, beta > 0 and V > 0.	yes
 The plateau as the long-time average of the current correlations	Section 2.1	MazurDual.EigenBasis.tendsto_average_currentCorrelation	PROVED		no
-Growth of the plateau and limit of the Drude weight at low temperature	Section 2.1	MazurDual.EigenBasis.tendsto_plateau_div	PROVED		no
-Degenerate ground states whose branches share one curvature	Section 2.1	MazurDual.degenerate_ground_state; MazurDual.EigenBasis.ground_relations	PROVED	The ground energy has an expansion to second order. Its second derivative is given wherever it exists.	no
-The example diag(0, theta^2)	Section 2.1	MazurDual.TwoBranch.isTwist; MazurDual.TwoBranch.two_branches	PROVED		no
+Growth of the plateau and limit of the Drude weight at low temperature	Section 2.1, Appendix A	MazurDual.EigenBasis.tendsto_plateau_div	PROVED		no
+Degenerate ground states whose branches share one curvature	Appendix A	MazurDual.degenerate_ground_state; MazurDual.EigenBasis.ground_relations	PROVED	The ground energy has an expansion to second order. Its second derivative is given wherever it exists.	no
+The example diag(0, theta^2)	Appendix A	MazurDual.TwoBranch.isTwist; MazurDual.TwoBranch.two_branches	PROVED		no
 The inner product of Bogoliubov, Kubo and Mori as a sum over pairs of levels	Section 2.2	MazurDual.EigenBasis.bkm_eq	PROVED		no
 The pseudoinverse and the four equations of Penrose	Section 2.2	MazurDual.eq_pinv_iff	PROVED	Not in the paper. It shows that the definition is the usual one.	no
 Lemma 1, static collapse at positive temperature	Section 2.2	MazurDual.lemma_1	PROVED		yes
@@ -17,11 +17,11 @@ Theorem 2, item 1, zero gap and the optimal test operator	Section 2.3	MazurDual.
 Theorem 2, item 1, simple ground state	Section 2.3	MazurDual.theorem_2_simple_ground_state	PROVED	For a Hermitian twist of class C^2.	yes
 Theorem 2, item 2, the two-sided bracket	Section 2.3	MazurDual.theorem_2_bracket	PROVED	For a Hermitian twist of class C^2, conserved Hermitian charges and Hermitian test operators.	yes
 Theorem 2, item 2, nonnegative stiffness at a minimum of the free energy	Section 2.3	MazurDual.stiffness_nonneg_of_isLocalMin	PROVED	For a Hermitian twist of class C^2. If theta = 0 is a local minimum.	yes
-Theorem 2, item 2, closing the bracket	Section 2.3	MazurDual.theorem_2_closing	PROVED	For a Hermitian twist of class C^2, conserved Hermitian charges and Hermitian test operators.	yes
+Theorem 2, item 2, closing the bracket	Section 2.3	MazurDual.theorem_2_closing	PROVED	For a Hermitian twist of class C^2, conserved Hermitian charges and Hermitian test operators. Proves both outer equalities and D_s = 0 -> coincidence; with drude_eq_stiffness_add_plateau this gives the iff.	yes
 Theorem 3, item 1, transverse bound in finite volume	Section 2.4	MazurDual.theorem_3_finite	PROVED	Hermitian local test operators, every wavevector.	yes
-Theorem 3, item 2, large volume first and small wavevector second	Section 2.4	MazurDual.theorem_3_limit	PROVED	The limits exist by hypothesis, as in the paper. Continuity at wavevector zero is proved from the summable bound. This bound is a hypothesis here, the next row proves it for finite range.	yes
-Theorem 3, item 2, finite range gives the summable bound	Section 2.4	MazurDual.theorem_3_finite_range	PROVED	For beta > 0. For fermions take the even observables. One bound on the norms and one radius for all lattices.	yes
-Theorem 4, discrete spectrum and convergent partition function	Section 3.1	MazurDual.Continuum.theorem_4_spectrum	PROVED	Every twist, bosons and fermions. Positive lengths and mass, a measurable symmetric potential with relative form bound below one, called admissible in the rows below.	yes
+Theorem 3, item 2, large volume first and small wavevector second	Section 2.4	MazurDual.theorem_3_limit	PROVED	The summable bound g and the limits exist by hypothesis, as in version 3 of the paper. Continuity at wavevector zero is proved from the summable bound. The next row proves the summable bound for finite range.	yes
+Sentence after Theorem 3, finite range gives the summable bound	Section 2.4	MazurDual.theorem_3_finite_range	PROVED	For beta > 0. For fermions take the even observables. One bound on the norms and one radius for all lattices.	yes
+Theorem 4, discrete spectrum and convergent partition function	Section 3.1	MazurDual.Continuum.theorem_4_spectrum	PROVED	Every twist, bosons and fermions. Positive lengths and mass, a measurable symmetric potential with relative form bound below one, called admissible in the rows below (excludes contact interactions and singular repulsive cores of Appendix B).	yes
 Theorem 4, the correlators of a phase	Section 3.1	MazurDual.Continuum.theorem_4_correlators	PROVED	For an admissible system. In the sense of forms, at every temperature T >= 0.	yes
 Theorem 4, the phase bound at positive temperature	Section 3.1	MazurDual.Continuum.theorem_4	PROVED	For an admissible system. The stiffness is the upper curvature of the free energy, and the second derivative where it exists.	yes
 Theorem 4 at temperature zero	Section 3.1	MazurDual.Continuum.theorem_4_zero	PROVED	For an admissible system. Bounds the upper limit of the superfluid fraction. The Drude weight and the phase bounds converge.	yes
